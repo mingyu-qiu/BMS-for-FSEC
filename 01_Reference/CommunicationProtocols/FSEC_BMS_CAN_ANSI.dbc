@@ -1,0 +1,2344 @@
+VERSION "FSEC BMS CAN DBC v1.0 - generated 2026-12-05"
+
+
+NS_ :
+	NS_DESC_
+	CM_
+	BA_DEF_
+	BA_
+	VAL_
+	CAT_DEF_
+	CAT_
+	FILTER
+	BA_DEF_DEF_
+	EV_DATA_
+	ENVVAR_DATA_
+	SGTYPE_
+	SGTYPE_VAL_
+	BA_DEF_SGTYPE_
+	BA_SGTYPE_
+	SIG_TYPE_REF_
+	VAL_TABLE_
+	SIG_GROUP_
+	SIG_VALTYPE_
+	SIGTYPE_VALTYPE_
+	BO_TX_BU_
+	BA_DEF_REL_
+	BA_REL_
+	BA_DEF_DEF_REL_
+	BU_SG_REL_
+	BU_EV_REL_
+	BU_BO_REL_
+	SG_MUL_VAL_
+BS_:
+BU_: BMS HCU CCS
+BO_ 408961267 BMS_HCU_INFO: 8 BMS
+ SG_ BatVoltage : 7|16@0+ (0.1,0) [0|900] "V" HCU
+ SG_ BatCurrent : 23|16@0+ (0.1,-1000) [-1000|1000] "A" HCU
+ SG_ BatSoc : 39|8@0+ (1,0) [0|100] "%" HCU
+ SG_ BatSoh : 47|8@0+ (1,0) [0|100] "%" HCU
+ SG_ BatState : 55|4@0+ (1,0) [1|7] "" HCU
+ SG_ BatAlmLv : 51|4@0+ (1,0) [0|3] "" HCU
+ SG_ BatLife : 63|8@0+ (1,0) [0|255] "" HCU
+BO_ 409026803 BMS_HCU_MAXV: 8 BMS
+ SG_ MaxCellVolt : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ MinCellVolt : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ MaxCellVoltNo : 39|8@0+ (1,0) [0|255] "" HCU
+ SG_ MinCellVoltNo : 47|8@0+ (1,0) [0|255] "" HCU
+BO_ 409092339 BMS_HCU_MAXT: 8 BMS
+ SG_ MaxTemp : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ MinTemp : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ MaxTempNo : 23|8@0+ (1,0) [0|255] "" HCU
+ SG_ MinTempNo : 31|8@0+ (1,0) [0|255] "" HCU
+ SG_ CoolingCtl : 39|8@0+ (1,0) [0|1] "" HCU
+ SG_ HeatingCtl : 47|8@0+ (1,0) [0|1] "" HCU
+BO_ 409157875 BMS_HCU_RELAY: 8 BMS
+ SG_ PosRlyStr : 7|2@0+ (1,0) [0|2] "" HCU
+ SG_ NegRlyStr : 5|2@0+ (1,0) [0|2] "" HCU
+ SG_ PreRlyStr : 3|2@0+ (1,0) [0|2] "" HCU
+ SG_ OnChrRlyStr : 1|2@0+ (1,0) [0|2] "" HCU
+ SG_ OffChrRlyStr : 15|2@0+ (1,0) [0|2] "" HCU
+ SG_ ChrState : 23|4@0+ (1,0) [0|4] "" HCU
+ SG_ ChrCommunication : 19|1@0+ (1,0) [0|1] "" HCU
+ SG_ ChrOFFCC2 : 18|1@0+ (1,0) [0|1] "" HCU
+ SG_ ChrONCC : 17|2@0+ (1,0) [0|3] "" HCU
+ SG_ ChrReqVolt : 39|16@0+ (0.1,0) [0|900] "V" HCU
+ SG_ ChrReqCurr : 55|16@0+ (0.1,0) [0|60] "A" HCU
+BO_ 409223411 BMS_HCU_POWER: 8 BMS
+ SG_ MaxChrCurtLimit : 7|16@0+ (1,0) [0|1000] "A" HCU
+ SG_ MaxDisCurtLimit : 23|16@0+ (1,0) [0|1000] "A" HCU
+ SG_ MaxChrPowerLimit : 39|16@0+ (0.1,0) [0|300] "kW" HCU
+ SG_ MaxDisPowerLimit : 55|16@0+ (0.1,0) [0|300] "kW" HCU
+BO_ 409288947 BMS_HCU_ALARM: 8 BMS
+ SG_ ALM_CELL_OV : 7|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_CELL_UV : 5|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_CELL_OT : 3|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_CELL_UT : 1|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_CELL_LBK : 15|1@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_CELL_TBK : 14|1@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_BATT_DV : 13|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_BATT_DT : 11|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_BATT_OV : 9|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_BATT_UV : 23|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_BATT_OC : 21|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_BATT_UC : 19|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_CHRG_OCS : 17|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_DSCH_OCS : 31|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_CHRG_OCT : 29|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_DSCH_OCT : 27|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_BSU_OFFLINE : 25|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_BSU_FAULT : 39|1@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_LEAK_OC : 38|1@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_PRECHRG_FAIL : 37|2@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_AUX_FAIL : 35|1@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_BMU_FAIL : 34|1@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_VCU_OFFLINE : 33|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_HVREL_FAIL : 47|1@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_HALL_BREAK : 46|1@0+ (1,0) [0|1] "" HCU
+BO_ 402673907 BMS_HCU_CELLV_01: 8 BMS
+ SG_ CellVolt01_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt01_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt01_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt01_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 402739443 BMS_HCU_CELLV_02: 8 BMS
+ SG_ CellVolt02_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt02_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt02_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt02_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 402804979 BMS_HCU_CELLV_03: 8 BMS
+ SG_ CellVolt03_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt03_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt03_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt03_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 402870515 BMS_HCU_CELLV_04: 8 BMS
+ SG_ CellVolt04_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt04_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt04_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt04_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 402936051 BMS_HCU_CELLV_05: 8 BMS
+ SG_ CellVolt05_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt05_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt05_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt05_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403001587 BMS_HCU_CELLV_06: 8 BMS
+ SG_ CellVolt06_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt06_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt06_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt06_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403067123 BMS_HCU_CELLV_07: 8 BMS
+ SG_ CellVolt07_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt07_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt07_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt07_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403132659 BMS_HCU_CELLV_08: 8 BMS
+ SG_ CellVolt08_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt08_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt08_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt08_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403198195 BMS_HCU_CELLV_09: 8 BMS
+ SG_ CellVolt09_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt09_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt09_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt09_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403263731 BMS_HCU_CELLV_10: 8 BMS
+ SG_ CellVolt10_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt10_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt10_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt10_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403329267 BMS_HCU_CELLV_11: 8 BMS
+ SG_ CellVolt11_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt11_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt11_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt11_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403394803 BMS_HCU_CELLV_12: 8 BMS
+ SG_ CellVolt12_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt12_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt12_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt12_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403460339 BMS_HCU_CELLV_13: 8 BMS
+ SG_ CellVolt13_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt13_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt13_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt13_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403525875 BMS_HCU_CELLV_14: 8 BMS
+ SG_ CellVolt14_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt14_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt14_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt14_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403591411 BMS_HCU_CELLV_15: 8 BMS
+ SG_ CellVolt15_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt15_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt15_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt15_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403656947 BMS_HCU_CELLV_16: 8 BMS
+ SG_ CellVolt16_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt16_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt16_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt16_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403722483 BMS_HCU_CELLV_17: 8 BMS
+ SG_ CellVolt17_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt17_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt17_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt17_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403788019 BMS_HCU_CELLV_18: 8 BMS
+ SG_ CellVolt18_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt18_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt18_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt18_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403853555 BMS_HCU_CELLV_19: 8 BMS
+ SG_ CellVolt19_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt19_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt19_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt19_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403919091 BMS_HCU_CELLV_20: 8 BMS
+ SG_ CellVolt20_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt20_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt20_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt20_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 403984627 BMS_HCU_CELLV_21: 8 BMS
+ SG_ CellVolt21_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt21_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt21_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt21_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404050163 BMS_HCU_CELLV_22: 8 BMS
+ SG_ CellVolt22_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt22_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt22_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt22_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404115699 BMS_HCU_CELLV_23: 8 BMS
+ SG_ CellVolt23_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt23_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt23_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt23_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404181235 BMS_HCU_CELLV_24: 8 BMS
+ SG_ CellVolt24_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt24_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt24_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt24_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404246771 BMS_HCU_CELLV_25: 8 BMS
+ SG_ CellVolt25_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt25_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt25_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt25_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404312307 BMS_HCU_CELLV_26: 8 BMS
+ SG_ CellVolt26_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt26_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt26_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt26_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404377843 BMS_HCU_CELLV_27: 8 BMS
+ SG_ CellVolt27_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt27_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt27_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt27_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404443379 BMS_HCU_CELLV_28: 8 BMS
+ SG_ CellVolt28_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt28_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt28_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt28_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404508915 BMS_HCU_CELLV_29: 8 BMS
+ SG_ CellVolt29_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt29_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt29_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt29_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404574451 BMS_HCU_CELLV_30: 8 BMS
+ SG_ CellVolt30_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt30_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt30_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt30_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404639987 BMS_HCU_CELLV_31: 8 BMS
+ SG_ CellVolt31_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt31_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt31_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt31_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404705523 BMS_HCU_CELLV_32: 8 BMS
+ SG_ CellVolt32_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt32_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt32_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt32_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404771059 BMS_HCU_CELLV_33: 8 BMS
+ SG_ CellVolt33_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt33_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt33_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt33_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404836595 BMS_HCU_CELLV_34: 8 BMS
+ SG_ CellVolt34_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt34_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt34_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt34_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404902131 BMS_HCU_CELLV_35: 8 BMS
+ SG_ CellVolt35_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt35_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt35_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt35_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 404967667 BMS_HCU_CELLV_36: 8 BMS
+ SG_ CellVolt36_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt36_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt36_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt36_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405033203 BMS_HCU_CELLV_37: 8 BMS
+ SG_ CellVolt37_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt37_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt37_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt37_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405098739 BMS_HCU_CELLV_38: 8 BMS
+ SG_ CellVolt38_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt38_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt38_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt38_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405164275 BMS_HCU_CELLV_39: 8 BMS
+ SG_ CellVolt39_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt39_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt39_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt39_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405229811 BMS_HCU_CELLV_40: 8 BMS
+ SG_ CellVolt40_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt40_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt40_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt40_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405295347 BMS_HCU_CELLV_41: 8 BMS
+ SG_ CellVolt41_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt41_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt41_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt41_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405360883 BMS_HCU_CELLV_42: 8 BMS
+ SG_ CellVolt42_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt42_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt42_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt42_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405426419 BMS_HCU_CELLV_43: 8 BMS
+ SG_ CellVolt43_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt43_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt43_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt43_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405491955 BMS_HCU_CELLV_44: 8 BMS
+ SG_ CellVolt44_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt44_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt44_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt44_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405557491 BMS_HCU_CELLV_45: 8 BMS
+ SG_ CellVolt45_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt45_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt45_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt45_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405623027 BMS_HCU_CELLV_46: 8 BMS
+ SG_ CellVolt46_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt46_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt46_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt46_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405688563 BMS_HCU_CELLV_47: 8 BMS
+ SG_ CellVolt47_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt47_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt47_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt47_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405754099 BMS_HCU_CELLV_48: 8 BMS
+ SG_ CellVolt48_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt48_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt48_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt48_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405819635 BMS_HCU_CELLV_49: 8 BMS
+ SG_ CellVolt49_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt49_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt49_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt49_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405885171 BMS_HCU_CELLV_50: 8 BMS
+ SG_ CellVolt50_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt50_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt50_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt50_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 405950707 BMS_HCU_CELLV_51: 8 BMS
+ SG_ CellVolt51_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt51_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt51_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt51_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406016243 BMS_HCU_CELLV_52: 8 BMS
+ SG_ CellVolt52_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt52_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt52_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt52_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406081779 BMS_HCU_CELLV_53: 8 BMS
+ SG_ CellVolt53_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt53_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt53_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt53_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406147315 BMS_HCU_CELLV_54: 8 BMS
+ SG_ CellVolt54_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt54_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt54_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt54_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406212851 BMS_HCU_CELLV_55: 8 BMS
+ SG_ CellVolt55_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt55_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt55_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt55_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406278387 BMS_HCU_CELLV_56: 8 BMS
+ SG_ CellVolt56_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt56_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt56_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt56_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406343923 BMS_HCU_CELLV_57: 8 BMS
+ SG_ CellVolt57_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt57_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt57_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt57_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406409459 BMS_HCU_CELLV_58: 8 BMS
+ SG_ CellVolt58_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt58_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt58_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt58_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406474995 BMS_HCU_CELLV_59: 8 BMS
+ SG_ CellVolt59_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt59_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt59_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt59_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406540531 BMS_HCU_CELLV_60: 8 BMS
+ SG_ CellVolt60_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt60_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt60_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt60_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406606067 BMS_HCU_CELLV_61: 8 BMS
+ SG_ CellVolt61_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt61_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt61_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt61_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406671603 BMS_HCU_CELLV_62: 8 BMS
+ SG_ CellVolt62_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt62_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt62_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt62_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406737139 BMS_HCU_CELLV_63: 8 BMS
+ SG_ CellVolt63_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt63_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt63_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt63_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406802675 BMS_HCU_CELLV_64: 8 BMS
+ SG_ CellVolt64_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt64_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt64_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt64_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406868211 BMS_HCU_CELLV_65: 8 BMS
+ SG_ CellVolt65_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt65_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt65_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt65_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406933747 BMS_HCU_CELLV_66: 8 BMS
+ SG_ CellVolt66_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt66_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt66_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt66_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 406999283 BMS_HCU_CELLV_67: 8 BMS
+ SG_ CellVolt67_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt67_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt67_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt67_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407064819 BMS_HCU_CELLV_68: 8 BMS
+ SG_ CellVolt68_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt68_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt68_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt68_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407130355 BMS_HCU_CELLV_69: 8 BMS
+ SG_ CellVolt69_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt69_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt69_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt69_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407195891 BMS_HCU_CELLV_70: 8 BMS
+ SG_ CellVolt70_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt70_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt70_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt70_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407261427 BMS_HCU_CELLV_71: 8 BMS
+ SG_ CellVolt71_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt71_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt71_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt71_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407326963 BMS_HCU_CELLV_72: 8 BMS
+ SG_ CellVolt72_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt72_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt72_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt72_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407392499 BMS_HCU_CELLV_73: 8 BMS
+ SG_ CellVolt73_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt73_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt73_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt73_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407458035 BMS_HCU_CELLV_74: 8 BMS
+ SG_ CellVolt74_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt74_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt74_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt74_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407523571 BMS_HCU_CELLV_75: 8 BMS
+ SG_ CellVolt75_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt75_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt75_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt75_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407589107 BMS_HCU_CELLV_76: 8 BMS
+ SG_ CellVolt76_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt76_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt76_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt76_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407654643 BMS_HCU_CELLV_77: 8 BMS
+ SG_ CellVolt77_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt77_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt77_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt77_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407720179 BMS_HCU_CELLV_78: 8 BMS
+ SG_ CellVolt78_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt78_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt78_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt78_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407785715 BMS_HCU_CELLV_79: 8 BMS
+ SG_ CellVolt79_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt79_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt79_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt79_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407851251 BMS_HCU_CELLV_80: 8 BMS
+ SG_ CellVolt80_1 : 7|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt80_2 : 23|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt80_3 : 39|16@0+ (1,0) [0|5000] "mV" HCU
+ SG_ CellVolt80_4 : 55|16@0+ (1,0) [0|5000] "mV" HCU
+BO_ 407916787 BMS_HCU_CELLT_01: 8 BMS
+ SG_ CellTemp01_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp01_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp01_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp01_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp01_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp01_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp01_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp01_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 407982323 BMS_HCU_CELLT_02: 8 BMS
+ SG_ CellTemp02_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp02_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp02_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp02_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp02_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp02_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp02_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp02_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408047859 BMS_HCU_CELLT_03: 8 BMS
+ SG_ CellTemp03_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp03_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp03_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp03_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp03_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp03_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp03_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp03_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408113395 BMS_HCU_CELLT_04: 8 BMS
+ SG_ CellTemp04_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp04_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp04_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp04_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp04_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp04_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp04_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp04_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408178931 BMS_HCU_CELLT_05: 8 BMS
+ SG_ CellTemp05_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp05_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp05_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp05_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp05_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp05_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp05_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp05_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408244467 BMS_HCU_CELLT_06: 8 BMS
+ SG_ CellTemp06_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp06_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp06_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp06_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp06_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp06_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp06_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp06_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408310003 BMS_HCU_CELLT_07: 8 BMS
+ SG_ CellTemp07_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp07_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp07_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp07_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp07_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp07_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp07_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp07_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408375539 BMS_HCU_CELLT_08: 8 BMS
+ SG_ CellTemp08_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp08_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp08_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp08_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp08_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp08_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp08_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp08_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408441075 BMS_HCU_CELLT_09: 8 BMS
+ SG_ CellTemp09_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp09_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp09_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp09_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp09_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp09_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp09_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp09_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408506611 BMS_HCU_CELLT_10: 8 BMS
+ SG_ CellTemp10_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp10_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp10_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp10_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp10_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp10_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp10_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp10_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408572147 BMS_HCU_CELLT_11: 8 BMS
+ SG_ CellTemp11_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp11_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp11_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp11_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp11_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp11_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp11_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp11_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408637683 BMS_HCU_CELLT_12: 8 BMS
+ SG_ CellTemp12_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp12_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp12_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp12_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp12_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp12_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp12_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp12_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408703219 BMS_HCU_CELLT_13: 8 BMS
+ SG_ CellTemp13_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp13_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp13_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp13_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp13_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp13_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp13_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp13_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408768755 BMS_HCU_CELLT_14: 8 BMS
+ SG_ CellTemp14_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp14_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp14_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp14_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp14_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp14_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp14_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp14_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408834291 BMS_HCU_CELLT_15: 8 BMS
+ SG_ CellTemp15_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp15_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp15_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp15_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp15_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp15_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp15_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp15_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408899827 BMS_HCU_CELLT_16: 8 BMS
+ SG_ CellTemp16_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp16_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp16_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp16_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp16_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp16_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp16_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp16_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 408965363 BMS_HCU_CELLT_17: 8 BMS
+ SG_ CellTemp17_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp17_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp17_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp17_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp17_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp17_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp17_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp17_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409030899 BMS_HCU_CELLT_18: 8 BMS
+ SG_ CellTemp18_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp18_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp18_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp18_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp18_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp18_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp18_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp18_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409096435 BMS_HCU_CELLT_19: 8 BMS
+ SG_ CellTemp19_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp19_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp19_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp19_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp19_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp19_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp19_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp19_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409161971 BMS_HCU_CELLT_20: 8 BMS
+ SG_ CellTemp20_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp20_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp20_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp20_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp20_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp20_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp20_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp20_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409227507 BMS_HCU_CELLT_21: 8 BMS
+ SG_ CellTemp21_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp21_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp21_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp21_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp21_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp21_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp21_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp21_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409293043 BMS_HCU_CELLT_22: 8 BMS
+ SG_ CellTemp22_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp22_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp22_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp22_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp22_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp22_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp22_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp22_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409358579 BMS_HCU_CELLT_23: 8 BMS
+ SG_ CellTemp23_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp23_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp23_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp23_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp23_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp23_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp23_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp23_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409424115 BMS_HCU_CELLT_24: 8 BMS
+ SG_ CellTemp24_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp24_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp24_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp24_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp24_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp24_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp24_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp24_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409489651 BMS_HCU_CELLT_25: 8 BMS
+ SG_ CellTemp25_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp25_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp25_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp25_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp25_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp25_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp25_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp25_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409555187 BMS_HCU_CELLT_26: 8 BMS
+ SG_ CellTemp26_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp26_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp26_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp26_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp26_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp26_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp26_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp26_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409620723 BMS_HCU_CELLT_27: 8 BMS
+ SG_ CellTemp27_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp27_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp27_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp27_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp27_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp27_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp27_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp27_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409686259 BMS_HCU_CELLT_28: 8 BMS
+ SG_ CellTemp28_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp28_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp28_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp28_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp28_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp28_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp28_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp28_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409751795 BMS_HCU_CELLT_29: 8 BMS
+ SG_ CellTemp29_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp29_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp29_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp29_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp29_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp29_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp29_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp29_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409817331 BMS_HCU_CELLT_30: 8 BMS
+ SG_ CellTemp30_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp30_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp30_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp30_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp30_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp30_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp30_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp30_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409882867 BMS_HCU_CELLT_31: 8 BMS
+ SG_ CellTemp31_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp31_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp31_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp31_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp31_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp31_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp31_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp31_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 409948403 BMS_HCU_CELLT_32: 8 BMS
+ SG_ CellTemp32_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp32_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp32_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp32_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp32_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp32_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp32_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp32_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410013939 BMS_HCU_CELLT_33: 8 BMS
+ SG_ CellTemp33_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp33_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp33_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp33_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp33_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp33_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp33_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp33_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410079475 BMS_HCU_CELLT_34: 8 BMS
+ SG_ CellTemp34_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp34_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp34_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp34_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp34_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp34_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp34_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp34_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410145011 BMS_HCU_CELLT_35: 8 BMS
+ SG_ CellTemp35_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp35_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp35_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp35_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp35_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp35_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp35_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp35_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410210547 BMS_HCU_CELLT_36: 8 BMS
+ SG_ CellTemp36_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp36_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp36_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp36_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp36_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp36_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp36_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp36_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410276083 BMS_HCU_CELLT_37: 8 BMS
+ SG_ CellTemp37_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp37_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp37_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp37_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp37_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp37_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp37_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp37_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410341619 BMS_HCU_CELLT_38: 8 BMS
+ SG_ CellTemp38_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp38_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp38_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp38_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp38_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp38_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp38_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp38_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410407155 BMS_HCU_CELLT_39: 8 BMS
+ SG_ CellTemp39_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp39_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp39_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp39_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp39_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp39_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp39_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp39_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410472691 BMS_HCU_CELLT_40: 8 BMS
+ SG_ CellTemp40_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp40_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp40_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp40_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp40_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp40_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp40_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp40_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410538227 BMS_HCU_CELLT_41: 8 BMS
+ SG_ CellTemp41_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp41_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp41_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp41_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp41_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp41_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp41_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp41_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410603763 BMS_HCU_CELLT_42: 8 BMS
+ SG_ CellTemp42_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp42_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp42_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp42_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp42_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp42_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp42_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp42_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410669299 BMS_HCU_CELLT_43: 8 BMS
+ SG_ CellTemp43_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp43_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp43_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp43_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp43_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp43_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp43_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp43_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410734835 BMS_HCU_CELLT_44: 8 BMS
+ SG_ CellTemp44_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp44_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp44_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp44_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp44_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp44_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp44_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp44_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410800371 BMS_HCU_CELLT_45: 8 BMS
+ SG_ CellTemp45_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp45_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp45_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp45_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp45_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp45_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp45_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp45_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410865907 BMS_HCU_CELLT_46: 8 BMS
+ SG_ CellTemp46_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp46_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp46_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp46_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp46_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp46_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp46_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp46_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410931443 BMS_HCU_CELLT_47: 8 BMS
+ SG_ CellTemp47_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp47_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp47_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp47_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp47_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp47_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp47_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp47_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 410996979 BMS_HCU_CELLT_48: 8 BMS
+ SG_ CellTemp48_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp48_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp48_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp48_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp48_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp48_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp48_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp48_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 411062515 BMS_HCU_CELLT_49: 8 BMS
+ SG_ CellTemp49_1 : 7|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp49_2 : 15|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp49_3 : 23|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp49_4 : 31|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp49_5 : 39|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp49_6 : 47|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp49_7 : 55|8@0+ (1,-40) [-40|120] "degC" HCU
+ SG_ CellTemp49_8 : 63|8@0+ (1,-40) [-40|120] "degC" HCU
+BO_ 402780992 HCU_BMS_CMD: 8 HCU
+ SG_ MainRlyCmd : 7|8@0+ (1,0) [0|1] "" BMS
+ SG_ ShutDownCmd : 15|8@0+ (1,0) [0|1] "" BMS
+BO_ 403105268 BMS_CCS_CMD: 8 BMS
+ SG_ Vset : 7|16@0+ (0.1,0) [0|6553.5] "V" CCS
+ SG_ Iset : 23|16@0+ (0.1,0) [0|6553.5] "A" CCS
+ SG_ ChargeControl : 39|8@0+ (1,0) [0|1] "" CCS
+BO_ 419385573 CCS_STATUS: 8 CCS
+ SG_ Vout : 7|16@0+ (0.1,0) [0|6553.5] "V" BMS,HCU
+ SG_ Iout : 23|16@0- (0.1,0) [-3276.8|3276.7] "A" BMS,HCU
+ SG_ ChargerHWFault : 32|1@0+ (1,0) [0|1] "" BMS,HCU
+ SG_ ChargerOverTemp : 33|1@0+ (1,0) [0|1] "" BMS,HCU
+ SG_ ChargerInputVoltErr : 34|1@0+ (1,0) [0|1] "" BMS,HCU
+ SG_ ChargerStartState : 35|1@0+ (1,0) [0|1] "" BMS,HCU
+ SG_ ChargerCommTimeout : 36|1@0+ (1,0) [0|1] "" BMS,HCU
+CM_ "总线: CAN, 250kbps, 29 位扩展帧, Motorola 大端(高字节在前); 未使用/保留字节置 0xFF。节点: BMS=0xF3, HCU=0x40, 充电机CCS=0xE5, 广播BCA=0x50。依据《科列BMS系统信息服务通信协议V2.2》与《铁城BMS与充电机CAN通讯协议0010 V0A》。";
+CM_ BO_ 408961267 "动力电池基本信息。源地址 BMS=0xF3，PDU2 格式(PF=0x60,PS=0x40)，Motorola 大端。";
+CM_ BO_ 409026803 "最高/最低单体电压及序号。byte6~byte7 保留(置 0xFF)。";
+CM_ BO_ 409092339 "最高/最低温度、序号及冷却加热控制。byte6~byte7 保留(置 0xFF)。";
+CM_ BO_ 409157875 "继电器状态、充电状态及充电请求。byte3 整字节保留。注：OffChrRlyStr 标在 bit15，其后 bit13~8 按原表空白保留；ChrState 占 bit23~20(4bit)。";
+CM_ BO_ 409223411 "当前最大允许充放电电流与功率。信号名 Curt 为原表拼写(Current)，保持原样以免与下游模型不匹配。";
+CM_ BO_ 409288947 "告警报文，发送类型 event(1s 周期/10ms 变化上报)。告警等级统一定义为 0=无告警、1=1级告警(最严重)、2=2级告警、3=3级告警，不定义 4 级告警；byte6~byte7 保留，byte5 的 bit45~40 保留。";
+CM_ BO_ 402673907 "单体电压第 1 帧，PF=0x00，每帧 4 个单体，覆盖单体 1~4。";
+CM_ BO_ 402739443 "单体电压第 2 帧，PF=0x01，每帧 4 个单体，覆盖单体 5~8。";
+CM_ BO_ 402804979 "单体电压第 3 帧，PF=0x02，每帧 4 个单体，覆盖单体 9~12。";
+CM_ BO_ 402870515 "单体电压第 4 帧，PF=0x03，每帧 4 个单体，覆盖单体 13~16。";
+CM_ BO_ 402936051 "单体电压第 5 帧，PF=0x04，每帧 4 个单体，覆盖单体 17~20。";
+CM_ BO_ 403001587 "单体电压第 6 帧，PF=0x05，每帧 4 个单体，覆盖单体 21~24。";
+CM_ BO_ 403067123 "单体电压第 7 帧，PF=0x06，每帧 4 个单体，覆盖单体 25~28。";
+CM_ BO_ 403132659 "单体电压第 8 帧，PF=0x07，每帧 4 个单体，覆盖单体 29~32。";
+CM_ BO_ 403198195 "单体电压第 9 帧，PF=0x08，每帧 4 个单体，覆盖单体 33~36。";
+CM_ BO_ 403263731 "单体电压第 10 帧，PF=0x09，每帧 4 个单体，覆盖单体 37~40。";
+CM_ BO_ 403329267 "单体电压第 11 帧，PF=0x0A，每帧 4 个单体，覆盖单体 41~44。";
+CM_ BO_ 403394803 "单体电压第 12 帧，PF=0x0B，每帧 4 个单体，覆盖单体 45~48。";
+CM_ BO_ 403460339 "单体电压第 13 帧，PF=0x0C，每帧 4 个单体，覆盖单体 49~52。";
+CM_ BO_ 403525875 "单体电压第 14 帧，PF=0x0D，每帧 4 个单体，覆盖单体 53~56。";
+CM_ BO_ 403591411 "单体电压第 15 帧，PF=0x0E，每帧 4 个单体，覆盖单体 57~60。";
+CM_ BO_ 403656947 "单体电压第 16 帧，PF=0x0F，每帧 4 个单体，覆盖单体 61~64。";
+CM_ BO_ 403722483 "单体电压第 17 帧，PF=0x10，每帧 4 个单体，覆盖单体 65~68。";
+CM_ BO_ 403788019 "单体电压第 18 帧，PF=0x11，每帧 4 个单体，覆盖单体 69~72。";
+CM_ BO_ 403853555 "单体电压第 19 帧，PF=0x12，每帧 4 个单体，覆盖单体 73~76。";
+CM_ BO_ 403919091 "单体电压第 20 帧，PF=0x13，每帧 4 个单体，覆盖单体 77~80。";
+CM_ BO_ 403984627 "单体电压第 21 帧，PF=0x14，每帧 4 个单体，覆盖单体 81~84。";
+CM_ BO_ 404050163 "单体电压第 22 帧，PF=0x15，每帧 4 个单体，覆盖单体 85~88。";
+CM_ BO_ 404115699 "单体电压第 23 帧，PF=0x16，每帧 4 个单体，覆盖单体 89~92。";
+CM_ BO_ 404181235 "单体电压第 24 帧，PF=0x17，每帧 4 个单体，覆盖单体 93~96。";
+CM_ BO_ 404246771 "单体电压第 25 帧，PF=0x18，每帧 4 个单体，覆盖单体 97~100。";
+CM_ BO_ 404312307 "单体电压第 26 帧，PF=0x19，每帧 4 个单体，覆盖单体 101~104。";
+CM_ BO_ 404377843 "单体电压第 27 帧，PF=0x1A，每帧 4 个单体，覆盖单体 105~108。";
+CM_ BO_ 404443379 "单体电压第 28 帧，PF=0x1B，每帧 4 个单体，覆盖单体 109~112。";
+CM_ BO_ 404508915 "单体电压第 29 帧，PF=0x1C，每帧 4 个单体，覆盖单体 113~116。";
+CM_ BO_ 404574451 "单体电压第 30 帧，PF=0x1D，每帧 4 个单体，覆盖单体 117~120。";
+CM_ BO_ 404639987 "单体电压第 31 帧，PF=0x1E，每帧 4 个单体，覆盖单体 121~124。";
+CM_ BO_ 404705523 "单体电压第 32 帧，PF=0x1F，每帧 4 个单体，覆盖单体 125~128。";
+CM_ BO_ 404771059 "单体电压第 33 帧，PF=0x20，每帧 4 个单体，覆盖单体 129~132。";
+CM_ BO_ 404836595 "单体电压第 34 帧，PF=0x21，每帧 4 个单体，覆盖单体 133~136。";
+CM_ BO_ 404902131 "单体电压第 35 帧，PF=0x22，每帧 4 个单体，覆盖单体 137~140。";
+CM_ BO_ 404967667 "单体电压第 36 帧，PF=0x23，每帧 4 个单体，覆盖单体 141~144。";
+CM_ BO_ 405033203 "单体电压第 37 帧，PF=0x24，每帧 4 个单体，覆盖单体 145~148。";
+CM_ BO_ 405098739 "单体电压第 38 帧，PF=0x25，每帧 4 个单体，覆盖单体 149~152。";
+CM_ BO_ 405164275 "单体电压第 39 帧，PF=0x26，每帧 4 个单体，覆盖单体 153~156。";
+CM_ BO_ 405229811 "单体电压第 40 帧，PF=0x27，每帧 4 个单体，覆盖单体 157~160。";
+CM_ BO_ 405295347 "单体电压第 41 帧，PF=0x28，每帧 4 个单体，覆盖单体 161~164。";
+CM_ BO_ 405360883 "单体电压第 42 帧，PF=0x29，每帧 4 个单体，覆盖单体 165~168。";
+CM_ BO_ 405426419 "单体电压第 43 帧，PF=0x2A，每帧 4 个单体，覆盖单体 169~172。";
+CM_ BO_ 405491955 "单体电压第 44 帧，PF=0x2B，每帧 4 个单体，覆盖单体 173~176。";
+CM_ BO_ 405557491 "单体电压第 45 帧，PF=0x2C，每帧 4 个单体，覆盖单体 177~180。";
+CM_ BO_ 405623027 "单体电压第 46 帧，PF=0x2D，每帧 4 个单体，覆盖单体 181~184。";
+CM_ BO_ 405688563 "单体电压第 47 帧，PF=0x2E，每帧 4 个单体，覆盖单体 185~188。";
+CM_ BO_ 405754099 "单体电压第 48 帧，PF=0x2F，每帧 4 个单体，覆盖单体 189~192。";
+CM_ BO_ 405819635 "单体电压第 49 帧，PF=0x30，每帧 4 个单体，覆盖单体 193~196。";
+CM_ BO_ 405885171 "单体电压第 50 帧，PF=0x31，每帧 4 个单体，覆盖单体 197~200。";
+CM_ BO_ 405950707 "单体电压第 51 帧，PF=0x32，每帧 4 个单体，覆盖单体 201~204。";
+CM_ BO_ 406016243 "单体电压第 52 帧，PF=0x33，每帧 4 个单体，覆盖单体 205~208。";
+CM_ BO_ 406081779 "单体电压第 53 帧，PF=0x34，每帧 4 个单体，覆盖单体 209~212。";
+CM_ BO_ 406147315 "单体电压第 54 帧，PF=0x35，每帧 4 个单体，覆盖单体 213~216。";
+CM_ BO_ 406212851 "单体电压第 55 帧，PF=0x36，每帧 4 个单体，覆盖单体 217~220。";
+CM_ BO_ 406278387 "单体电压第 56 帧，PF=0x37，每帧 4 个单体，覆盖单体 221~224。";
+CM_ BO_ 406343923 "单体电压第 57 帧，PF=0x38，每帧 4 个单体，覆盖单体 225~228。";
+CM_ BO_ 406409459 "单体电压第 58 帧，PF=0x39，每帧 4 个单体，覆盖单体 229~232。";
+CM_ BO_ 406474995 "单体电压第 59 帧，PF=0x3A，每帧 4 个单体，覆盖单体 233~236。";
+CM_ BO_ 406540531 "单体电压第 60 帧，PF=0x3B，每帧 4 个单体，覆盖单体 237~240。";
+CM_ BO_ 406606067 "单体电压第 61 帧，PF=0x3C，每帧 4 个单体，覆盖单体 241~244。";
+CM_ BO_ 406671603 "单体电压第 62 帧，PF=0x3D，每帧 4 个单体，覆盖单体 245~248。";
+CM_ BO_ 406737139 "单体电压第 63 帧，PF=0x3E，每帧 4 个单体，覆盖单体 249~252。";
+CM_ BO_ 406802675 "单体电压第 64 帧，PF=0x3F，每帧 4 个单体，覆盖单体 253~256。";
+CM_ BO_ 406868211 "单体电压第 65 帧，PF=0x40，每帧 4 个单体，覆盖单体 257~260。";
+CM_ BO_ 406933747 "单体电压第 66 帧，PF=0x41，每帧 4 个单体，覆盖单体 261~264。";
+CM_ BO_ 406999283 "单体电压第 67 帧，PF=0x42，每帧 4 个单体，覆盖单体 265~268。";
+CM_ BO_ 407064819 "单体电压第 68 帧，PF=0x43，每帧 4 个单体，覆盖单体 269~272。";
+CM_ BO_ 407130355 "单体电压第 69 帧，PF=0x44，每帧 4 个单体，覆盖单体 273~276。";
+CM_ BO_ 407195891 "单体电压第 70 帧，PF=0x45，每帧 4 个单体，覆盖单体 277~280。";
+CM_ BO_ 407261427 "单体电压第 71 帧，PF=0x46，每帧 4 个单体，覆盖单体 281~284。";
+CM_ BO_ 407326963 "单体电压第 72 帧，PF=0x47，每帧 4 个单体，覆盖单体 285~288。";
+CM_ BO_ 407392499 "单体电压第 73 帧，PF=0x48，每帧 4 个单体，覆盖单体 289~292。";
+CM_ BO_ 407458035 "单体电压第 74 帧，PF=0x49，每帧 4 个单体，覆盖单体 293~296。";
+CM_ BO_ 407523571 "单体电压第 75 帧，PF=0x4A，每帧 4 个单体，覆盖单体 297~300。";
+CM_ BO_ 407589107 "单体电压第 76 帧，PF=0x4B，每帧 4 个单体，覆盖单体 301~304。";
+CM_ BO_ 407654643 "单体电压第 77 帧，PF=0x4C，每帧 4 个单体，覆盖单体 305~308。";
+CM_ BO_ 407720179 "单体电压第 78 帧，PF=0x4D，每帧 4 个单体，覆盖单体 309~312。";
+CM_ BO_ 407785715 "单体电压第 79 帧，PF=0x4E，每帧 4 个单体，覆盖单体 313~316。";
+CM_ BO_ 407851251 "单体电压第 80 帧，PF=0x4F，每帧 4 个单体，覆盖单体 317~320。";
+CM_ BO_ 407916787 "单体温度第 1 帧，PF=0x50，每帧 8 个温度点，覆盖温度点 1~8。";
+CM_ BO_ 407982323 "单体温度第 2 帧，PF=0x51，每帧 8 个温度点，覆盖温度点 9~16。";
+CM_ BO_ 408047859 "单体温度第 3 帧，PF=0x52，每帧 8 个温度点，覆盖温度点 17~24。";
+CM_ BO_ 408113395 "单体温度第 4 帧，PF=0x53，每帧 8 个温度点，覆盖温度点 25~32。";
+CM_ BO_ 408178931 "单体温度第 5 帧，PF=0x54，每帧 8 个温度点，覆盖温度点 33~40。";
+CM_ BO_ 408244467 "单体温度第 6 帧，PF=0x55，每帧 8 个温度点，覆盖温度点 41~48。";
+CM_ BO_ 408310003 "单体温度第 7 帧，PF=0x56，每帧 8 个温度点，覆盖温度点 49~56。";
+CM_ BO_ 408375539 "单体温度第 8 帧，PF=0x57，每帧 8 个温度点，覆盖温度点 57~64。";
+CM_ BO_ 408441075 "单体温度第 9 帧，PF=0x58，每帧 8 个温度点，覆盖温度点 65~72。";
+CM_ BO_ 408506611 "单体温度第 10 帧，PF=0x59，每帧 8 个温度点，覆盖温度点 73~80。";
+CM_ BO_ 408572147 "单体温度第 11 帧，PF=0x5A，每帧 8 个温度点，覆盖温度点 81~88。";
+CM_ BO_ 408637683 "单体温度第 12 帧，PF=0x5B，每帧 8 个温度点，覆盖温度点 89~96。";
+CM_ BO_ 408703219 "单体温度第 13 帧，PF=0x5C，每帧 8 个温度点，覆盖温度点 97~104。";
+CM_ BO_ 408768755 "单体温度第 14 帧，PF=0x5D，每帧 8 个温度点，覆盖温度点 105~112。";
+CM_ BO_ 408834291 "单体温度第 15 帧，PF=0x5E，每帧 8 个温度点，覆盖温度点 113~120。";
+CM_ BO_ 408899827 "单体温度第 16 帧，PF=0x5F，每帧 8 个温度点，覆盖温度点 121~128。";
+CM_ BO_ 408965363 "单体温度第 17 帧，PF=0x60，每帧 8 个温度点，覆盖温度点 129~136。";
+CM_ BO_ 409030899 "单体温度第 18 帧，PF=0x61，每帧 8 个温度点，覆盖温度点 137~144。";
+CM_ BO_ 409096435 "单体温度第 19 帧，PF=0x62，每帧 8 个温度点，覆盖温度点 145~152。";
+CM_ BO_ 409161971 "单体温度第 20 帧，PF=0x63，每帧 8 个温度点，覆盖温度点 153~160。";
+CM_ BO_ 409227507 "单体温度第 21 帧，PF=0x64，每帧 8 个温度点，覆盖温度点 161~168。";
+CM_ BO_ 409293043 "单体温度第 22 帧，PF=0x65，每帧 8 个温度点，覆盖温度点 169~176。";
+CM_ BO_ 409358579 "单体温度第 23 帧，PF=0x66，每帧 8 个温度点，覆盖温度点 177~184。";
+CM_ BO_ 409424115 "单体温度第 24 帧，PF=0x67，每帧 8 个温度点，覆盖温度点 185~192。";
+CM_ BO_ 409489651 "单体温度第 25 帧，PF=0x68，每帧 8 个温度点，覆盖温度点 193~200。";
+CM_ BO_ 409555187 "单体温度第 26 帧，PF=0x69，每帧 8 个温度点，覆盖温度点 201~208。";
+CM_ BO_ 409620723 "单体温度第 27 帧，PF=0x6A，每帧 8 个温度点，覆盖温度点 209~216。";
+CM_ BO_ 409686259 "单体温度第 28 帧，PF=0x6B，每帧 8 个温度点，覆盖温度点 217~224。";
+CM_ BO_ 409751795 "单体温度第 29 帧，PF=0x6C，每帧 8 个温度点，覆盖温度点 225~232。";
+CM_ BO_ 409817331 "单体温度第 30 帧，PF=0x6D，每帧 8 个温度点，覆盖温度点 233~240。";
+CM_ BO_ 409882867 "单体温度第 31 帧，PF=0x6E，每帧 8 个温度点，覆盖温度点 241~248。";
+CM_ BO_ 409948403 "单体温度第 32 帧，PF=0x6F，每帧 8 个温度点，覆盖温度点 249~256。";
+CM_ BO_ 410013939 "单体温度第 33 帧，PF=0x70，每帧 8 个温度点，覆盖温度点 257~264。";
+CM_ BO_ 410079475 "单体温度第 34 帧，PF=0x71，每帧 8 个温度点，覆盖温度点 265~272。";
+CM_ BO_ 410145011 "单体温度第 35 帧，PF=0x72，每帧 8 个温度点，覆盖温度点 273~280。";
+CM_ BO_ 410210547 "单体温度第 36 帧，PF=0x73，每帧 8 个温度点，覆盖温度点 281~288。";
+CM_ BO_ 410276083 "单体温度第 37 帧，PF=0x74，每帧 8 个温度点，覆盖温度点 289~296。";
+CM_ BO_ 410341619 "单体温度第 38 帧，PF=0x75，每帧 8 个温度点，覆盖温度点 297~304。";
+CM_ BO_ 410407155 "单体温度第 39 帧，PF=0x76，每帧 8 个温度点，覆盖温度点 305~312。";
+CM_ BO_ 410472691 "单体温度第 40 帧，PF=0x77，每帧 8 个温度点，覆盖温度点 313~320。";
+CM_ BO_ 410538227 "单体温度第 41 帧，PF=0x78，每帧 8 个温度点，覆盖温度点 321~328。";
+CM_ BO_ 410603763 "单体温度第 42 帧，PF=0x79，每帧 8 个温度点，覆盖温度点 329~336。";
+CM_ BO_ 410669299 "单体温度第 43 帧，PF=0x7A，每帧 8 个温度点，覆盖温度点 337~344。";
+CM_ BO_ 410734835 "单体温度第 44 帧，PF=0x7B，每帧 8 个温度点，覆盖温度点 345~352。";
+CM_ BO_ 410800371 "单体温度第 45 帧，PF=0x7C，每帧 8 个温度点，覆盖温度点 353~360。";
+CM_ BO_ 410865907 "单体温度第 46 帧，PF=0x7D，每帧 8 个温度点，覆盖温度点 361~368。";
+CM_ BO_ 410931443 "单体温度第 47 帧，PF=0x7E，每帧 8 个温度点，覆盖温度点 369~376。";
+CM_ BO_ 410996979 "单体温度第 48 帧，PF=0x7F，每帧 8 个温度点，覆盖温度点 377~384。";
+CM_ BO_ 411062515 "单体温度第 49 帧，PF=0x80，每帧 8 个温度点，覆盖温度点 385~392。";
+CM_ BO_ 402780992 "HCU 下发给 BMS 的控制命令（原表标注预留）。PDU1 格式，目的地址 BMS=0xF3，源 HCU=0x40。byte2~byte7 保留(置 0xFF)。";
+CM_ BO_ 403105268 "BMS->充电机(CCS) 控制报文。优先级 6，PF=0x06，目的地址 0xE5，源 BMS=0xF4。BMS 固定 1s 发送；充电机 5s 收不到则进入通信错误状态并关闭输出。byte6~byte8 保留。";
+CM_ BO_ 419385573 "充电机广播状态。优先级 6，PF=0xFF，PS=0x50(广播地址)，源 0xE5。STATUS 字节(BYTE5)按位拆为 5 个单 bit 信号，bit5~bit7 未定义。byte6~byte8 保留。";
+CM_ SG_ 408961267 BatVoltage "动力电池总电压，0.1V/bit，偏移 0；原始范围 0x0~0x2328";
+CM_ SG_ 408961267 BatCurrent "动力电池总电流，0.1A/bit；物理值=原始值*0.1-1000，原始 0x0~0x4E20；按项目经验约定充电为正、放电为负";
+CM_ SG_ 408961267 BatSoc "动力电池SOC，1%/bit，0x0~0x64";
+CM_ SG_ 408961267 BatSoh "动力电池SOH，1%/bit，0x0~0x64";
+CM_ SG_ 408961267 BatState "动力电池状态，占 bit55~52(4bit)，取值 1~7";
+CM_ SG_ 408961267 BatAlmLv "动力电池告警级别，占 bit51~48(4bit)，仅定义 0~3 三级告警";
+CM_ SG_ 408961267 BatLife "通信生命信息，循环递增 0-255";
+CM_ SG_ 409026803 MaxCellVolt "最高单体电压，1mV/bit，0x0~0x1388";
+CM_ SG_ 409026803 MinCellVolt "最低单体电压，1mV/bit，0x0~0x1388";
+CM_ SG_ 409026803 MaxCellVoltNo "最高单体电压序号，0x0~0xFF";
+CM_ SG_ 409026803 MinCellVoltNo "最低单体电压序号，0x0~0xFF";
+CM_ SG_ 409092339 MaxTemp "最高温度，1degC/bit，偏移 -40，原始 0x0~0xA0(即 -40~120degC)，8bit";
+CM_ SG_ 409092339 MinTemp "最低温度，1degC/bit，偏移 -40，原始 0x0~0xA0(即 -40~120degC)，8bit";
+CM_ SG_ 409092339 MaxTempNo "最高温度序号，0x0~0xFF";
+CM_ SG_ 409092339 MinTempNo "最低温度序号，0x0~0xFF（原表中文名误写为“最高温度序号”）";
+CM_ SG_ 409092339 CoolingCtl "冷却控制（整字节 byte4）";
+CM_ SG_ 409092339 HeatingCtl "加热控制（整字节 byte5）";
+CM_ SG_ 409157875 PosRlyStr "总正继电器状态，bit7~6";
+CM_ SG_ 409157875 NegRlyStr "总负继电器状态，bit5~4";
+CM_ SG_ 409157875 PreRlyStr "预充继电器状态，bit3~2";
+CM_ SG_ 409157875 OnChrRlyStr "车载充电(慢充)继电器状态，bit1~0";
+CM_ SG_ 409157875 OffChrRlyStr "非车载充电(快充)继电器状态，bit15~14（V2.2 新增）";
+CM_ SG_ 409157875 ChrState "充电状态，bit23~20(4bit)；原表列 0~4 共 5 个状态";
+CM_ SG_ 409157875 ChrCommunication "充电机是否在线，bit19";
+CM_ SG_ 409157875 ChrOFFCC2 "非车载充电机连接确认，bit18";
+CM_ SG_ 409157875 ChrONCC "车载充电机连接确认，bit17~16";
+CM_ SG_ 409157875 ChrReqVolt "充电请求电压，0.1V/bit，0x0~0x2328";
+CM_ SG_ 409157875 ChrReqCurr "充电请求电流，0.1A/bit，CAN 范围 0x0~0x258(即 0~60.0A)；原表 Physical Range 栏写 0~600，应为原始值，此处按物理值 60A 处理";
+CM_ SG_ 409223411 MaxChrCurtLimit "当前最大允许充电电流，1A/bit，0x0~0x3E8";
+CM_ SG_ 409223411 MaxDisCurtLimit "当前最大允许放电电流，1A/bit，0x0~0x3E8";
+CM_ SG_ 409223411 MaxChrPowerLimit "当前最大允许充电功率，0.1kW/bit，0x0~0xBB8";
+CM_ SG_ 409223411 MaxDisPowerLimit "当前最大允许放电功率，0.1kW/bit，0x0~0xBB8";
+CM_ SG_ 409288947 ALM_CELL_OV "单体过压，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_CELL_UV "单体欠压，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_CELL_OT "电池高温，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_CELL_UT "电池低温，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_CELL_LBK "单体电压断线，bit15";
+CM_ SG_ 409288947 ALM_CELL_TBK "单体温度断线，bit14";
+CM_ SG_ 409288947 ALM_BATT_DV "单体压差过大，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_BATT_DT "电池温差过大，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_BATT_OV "整组过压，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_BATT_UV "整组欠压，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_BATT_OC "电池组SOC过高，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_BATT_UC "电池组SOC过低，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_CHRG_OCS "稳态充电过流，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_DSCH_OCS "稳态放电过流，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_CHRG_OCT "瞬态充电过流，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_DSCH_OCT "瞬态放电过流，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_BSU_OFFLINE "BSU离线，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_BSU_FAULT "BSU均衡故障，bit39";
+CM_ SG_ 409288947 ALM_LEAK_OC "漏电流超限，bit38";
+CM_ SG_ 409288947 ALM_PRECHRG_FAIL "预充失败，bit37~36";
+CM_ SG_ 409288947 ALM_AUX_FAIL "继电器故障，bit35";
+CM_ SG_ 409288947 ALM_BMU_FAIL "BMU故障，bit34";
+CM_ SG_ 409288947 ALM_VCU_OFFLINE "HCU通信超时，0:无告警 1:1级告警(最严重) 2:2级告警 3:3级告警";
+CM_ SG_ 409288947 ALM_HVREL_FAIL "电池高压异常，bit47";
+CM_ SG_ 409288947 ALM_HALL_BREAK "霍尔断线，bit46";
+CM_ SG_ 402673907 CellVolt01_1 "第 1 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 402673907 CellVolt01_2 "第 2 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 402673907 CellVolt01_3 "第 3 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 402673907 CellVolt01_4 "第 4 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 402739443 CellVolt02_1 "第 5 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 402739443 CellVolt02_2 "第 6 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 402739443 CellVolt02_3 "第 7 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 402739443 CellVolt02_4 "第 8 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 402804979 CellVolt03_1 "第 9 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 402804979 CellVolt03_2 "第 10 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 402804979 CellVolt03_3 "第 11 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 402804979 CellVolt03_4 "第 12 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 402870515 CellVolt04_1 "第 13 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 402870515 CellVolt04_2 "第 14 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 402870515 CellVolt04_3 "第 15 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 402870515 CellVolt04_4 "第 16 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 402936051 CellVolt05_1 "第 17 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 402936051 CellVolt05_2 "第 18 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 402936051 CellVolt05_3 "第 19 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 402936051 CellVolt05_4 "第 20 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403001587 CellVolt06_1 "第 21 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403001587 CellVolt06_2 "第 22 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403001587 CellVolt06_3 "第 23 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403001587 CellVolt06_4 "第 24 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403067123 CellVolt07_1 "第 25 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403067123 CellVolt07_2 "第 26 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403067123 CellVolt07_3 "第 27 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403067123 CellVolt07_4 "第 28 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403132659 CellVolt08_1 "第 29 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403132659 CellVolt08_2 "第 30 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403132659 CellVolt08_3 "第 31 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403132659 CellVolt08_4 "第 32 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403198195 CellVolt09_1 "第 33 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403198195 CellVolt09_2 "第 34 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403198195 CellVolt09_3 "第 35 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403198195 CellVolt09_4 "第 36 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403263731 CellVolt10_1 "第 37 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403263731 CellVolt10_2 "第 38 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403263731 CellVolt10_3 "第 39 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403263731 CellVolt10_4 "第 40 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403329267 CellVolt11_1 "第 41 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403329267 CellVolt11_2 "第 42 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403329267 CellVolt11_3 "第 43 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403329267 CellVolt11_4 "第 44 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403394803 CellVolt12_1 "第 45 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403394803 CellVolt12_2 "第 46 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403394803 CellVolt12_3 "第 47 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403394803 CellVolt12_4 "第 48 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403460339 CellVolt13_1 "第 49 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403460339 CellVolt13_2 "第 50 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403460339 CellVolt13_3 "第 51 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403460339 CellVolt13_4 "第 52 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403525875 CellVolt14_1 "第 53 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403525875 CellVolt14_2 "第 54 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403525875 CellVolt14_3 "第 55 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403525875 CellVolt14_4 "第 56 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403591411 CellVolt15_1 "第 57 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403591411 CellVolt15_2 "第 58 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403591411 CellVolt15_3 "第 59 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403591411 CellVolt15_4 "第 60 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403656947 CellVolt16_1 "第 61 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403656947 CellVolt16_2 "第 62 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403656947 CellVolt16_3 "第 63 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403656947 CellVolt16_4 "第 64 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403722483 CellVolt17_1 "第 65 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403722483 CellVolt17_2 "第 66 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403722483 CellVolt17_3 "第 67 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403722483 CellVolt17_4 "第 68 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403788019 CellVolt18_1 "第 69 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403788019 CellVolt18_2 "第 70 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403788019 CellVolt18_3 "第 71 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403788019 CellVolt18_4 "第 72 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403853555 CellVolt19_1 "第 73 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403853555 CellVolt19_2 "第 74 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403853555 CellVolt19_3 "第 75 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403853555 CellVolt19_4 "第 76 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403919091 CellVolt20_1 "第 77 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403919091 CellVolt20_2 "第 78 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403919091 CellVolt20_3 "第 79 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403919091 CellVolt20_4 "第 80 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 403984627 CellVolt21_1 "第 81 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 403984627 CellVolt21_2 "第 82 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 403984627 CellVolt21_3 "第 83 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 403984627 CellVolt21_4 "第 84 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404050163 CellVolt22_1 "第 85 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404050163 CellVolt22_2 "第 86 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404050163 CellVolt22_3 "第 87 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404050163 CellVolt22_4 "第 88 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404115699 CellVolt23_1 "第 89 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404115699 CellVolt23_2 "第 90 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404115699 CellVolt23_3 "第 91 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404115699 CellVolt23_4 "第 92 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404181235 CellVolt24_1 "第 93 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404181235 CellVolt24_2 "第 94 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404181235 CellVolt24_3 "第 95 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404181235 CellVolt24_4 "第 96 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404246771 CellVolt25_1 "第 97 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404246771 CellVolt25_2 "第 98 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404246771 CellVolt25_3 "第 99 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404246771 CellVolt25_4 "第 100 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404312307 CellVolt26_1 "第 101 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404312307 CellVolt26_2 "第 102 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404312307 CellVolt26_3 "第 103 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404312307 CellVolt26_4 "第 104 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404377843 CellVolt27_1 "第 105 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404377843 CellVolt27_2 "第 106 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404377843 CellVolt27_3 "第 107 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404377843 CellVolt27_4 "第 108 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404443379 CellVolt28_1 "第 109 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404443379 CellVolt28_2 "第 110 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404443379 CellVolt28_3 "第 111 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404443379 CellVolt28_4 "第 112 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404508915 CellVolt29_1 "第 113 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404508915 CellVolt29_2 "第 114 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404508915 CellVolt29_3 "第 115 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404508915 CellVolt29_4 "第 116 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404574451 CellVolt30_1 "第 117 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404574451 CellVolt30_2 "第 118 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404574451 CellVolt30_3 "第 119 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404574451 CellVolt30_4 "第 120 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404639987 CellVolt31_1 "第 121 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404639987 CellVolt31_2 "第 122 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404639987 CellVolt31_3 "第 123 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404639987 CellVolt31_4 "第 124 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404705523 CellVolt32_1 "第 125 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404705523 CellVolt32_2 "第 126 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404705523 CellVolt32_3 "第 127 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404705523 CellVolt32_4 "第 128 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404771059 CellVolt33_1 "第 129 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404771059 CellVolt33_2 "第 130 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404771059 CellVolt33_3 "第 131 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404771059 CellVolt33_4 "第 132 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404836595 CellVolt34_1 "第 133 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404836595 CellVolt34_2 "第 134 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404836595 CellVolt34_3 "第 135 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404836595 CellVolt34_4 "第 136 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404902131 CellVolt35_1 "第 137 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404902131 CellVolt35_2 "第 138 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404902131 CellVolt35_3 "第 139 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404902131 CellVolt35_4 "第 140 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 404967667 CellVolt36_1 "第 141 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 404967667 CellVolt36_2 "第 142 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 404967667 CellVolt36_3 "第 143 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 404967667 CellVolt36_4 "第 144 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405033203 CellVolt37_1 "第 145 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405033203 CellVolt37_2 "第 146 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405033203 CellVolt37_3 "第 147 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405033203 CellVolt37_4 "第 148 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405098739 CellVolt38_1 "第 149 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405098739 CellVolt38_2 "第 150 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405098739 CellVolt38_3 "第 151 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405098739 CellVolt38_4 "第 152 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405164275 CellVolt39_1 "第 153 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405164275 CellVolt39_2 "第 154 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405164275 CellVolt39_3 "第 155 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405164275 CellVolt39_4 "第 156 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405229811 CellVolt40_1 "第 157 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405229811 CellVolt40_2 "第 158 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405229811 CellVolt40_3 "第 159 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405229811 CellVolt40_4 "第 160 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405295347 CellVolt41_1 "第 161 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405295347 CellVolt41_2 "第 162 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405295347 CellVolt41_3 "第 163 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405295347 CellVolt41_4 "第 164 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405360883 CellVolt42_1 "第 165 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405360883 CellVolt42_2 "第 166 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405360883 CellVolt42_3 "第 167 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405360883 CellVolt42_4 "第 168 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405426419 CellVolt43_1 "第 169 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405426419 CellVolt43_2 "第 170 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405426419 CellVolt43_3 "第 171 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405426419 CellVolt43_4 "第 172 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405491955 CellVolt44_1 "第 173 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405491955 CellVolt44_2 "第 174 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405491955 CellVolt44_3 "第 175 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405491955 CellVolt44_4 "第 176 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405557491 CellVolt45_1 "第 177 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405557491 CellVolt45_2 "第 178 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405557491 CellVolt45_3 "第 179 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405557491 CellVolt45_4 "第 180 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405623027 CellVolt46_1 "第 181 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405623027 CellVolt46_2 "第 182 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405623027 CellVolt46_3 "第 183 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405623027 CellVolt46_4 "第 184 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405688563 CellVolt47_1 "第 185 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405688563 CellVolt47_2 "第 186 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405688563 CellVolt47_3 "第 187 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405688563 CellVolt47_4 "第 188 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405754099 CellVolt48_1 "第 189 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405754099 CellVolt48_2 "第 190 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405754099 CellVolt48_3 "第 191 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405754099 CellVolt48_4 "第 192 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405819635 CellVolt49_1 "第 193 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405819635 CellVolt49_2 "第 194 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405819635 CellVolt49_3 "第 195 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405819635 CellVolt49_4 "第 196 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405885171 CellVolt50_1 "第 197 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405885171 CellVolt50_2 "第 198 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405885171 CellVolt50_3 "第 199 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405885171 CellVolt50_4 "第 200 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 405950707 CellVolt51_1 "第 201 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 405950707 CellVolt51_2 "第 202 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 405950707 CellVolt51_3 "第 203 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 405950707 CellVolt51_4 "第 204 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406016243 CellVolt52_1 "第 205 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406016243 CellVolt52_2 "第 206 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406016243 CellVolt52_3 "第 207 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406016243 CellVolt52_4 "第 208 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406081779 CellVolt53_1 "第 209 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406081779 CellVolt53_2 "第 210 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406081779 CellVolt53_3 "第 211 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406081779 CellVolt53_4 "第 212 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406147315 CellVolt54_1 "第 213 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406147315 CellVolt54_2 "第 214 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406147315 CellVolt54_3 "第 215 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406147315 CellVolt54_4 "第 216 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406212851 CellVolt55_1 "第 217 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406212851 CellVolt55_2 "第 218 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406212851 CellVolt55_3 "第 219 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406212851 CellVolt55_4 "第 220 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406278387 CellVolt56_1 "第 221 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406278387 CellVolt56_2 "第 222 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406278387 CellVolt56_3 "第 223 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406278387 CellVolt56_4 "第 224 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406343923 CellVolt57_1 "第 225 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406343923 CellVolt57_2 "第 226 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406343923 CellVolt57_3 "第 227 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406343923 CellVolt57_4 "第 228 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406409459 CellVolt58_1 "第 229 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406409459 CellVolt58_2 "第 230 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406409459 CellVolt58_3 "第 231 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406409459 CellVolt58_4 "第 232 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406474995 CellVolt59_1 "第 233 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406474995 CellVolt59_2 "第 234 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406474995 CellVolt59_3 "第 235 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406474995 CellVolt59_4 "第 236 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406540531 CellVolt60_1 "第 237 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406540531 CellVolt60_2 "第 238 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406540531 CellVolt60_3 "第 239 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406540531 CellVolt60_4 "第 240 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406606067 CellVolt61_1 "第 241 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406606067 CellVolt61_2 "第 242 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406606067 CellVolt61_3 "第 243 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406606067 CellVolt61_4 "第 244 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406671603 CellVolt62_1 "第 245 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406671603 CellVolt62_2 "第 246 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406671603 CellVolt62_3 "第 247 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406671603 CellVolt62_4 "第 248 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406737139 CellVolt63_1 "第 249 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406737139 CellVolt63_2 "第 250 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406737139 CellVolt63_3 "第 251 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406737139 CellVolt63_4 "第 252 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406802675 CellVolt64_1 "第 253 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406802675 CellVolt64_2 "第 254 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406802675 CellVolt64_3 "第 255 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406802675 CellVolt64_4 "第 256 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406868211 CellVolt65_1 "第 257 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406868211 CellVolt65_2 "第 258 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406868211 CellVolt65_3 "第 259 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406868211 CellVolt65_4 "第 260 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406933747 CellVolt66_1 "第 261 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406933747 CellVolt66_2 "第 262 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406933747 CellVolt66_3 "第 263 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406933747 CellVolt66_4 "第 264 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 406999283 CellVolt67_1 "第 265 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 406999283 CellVolt67_2 "第 266 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 406999283 CellVolt67_3 "第 267 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 406999283 CellVolt67_4 "第 268 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407064819 CellVolt68_1 "第 269 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407064819 CellVolt68_2 "第 270 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407064819 CellVolt68_3 "第 271 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407064819 CellVolt68_4 "第 272 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407130355 CellVolt69_1 "第 273 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407130355 CellVolt69_2 "第 274 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407130355 CellVolt69_3 "第 275 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407130355 CellVolt69_4 "第 276 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407195891 CellVolt70_1 "第 277 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407195891 CellVolt70_2 "第 278 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407195891 CellVolt70_3 "第 279 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407195891 CellVolt70_4 "第 280 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407261427 CellVolt71_1 "第 281 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407261427 CellVolt71_2 "第 282 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407261427 CellVolt71_3 "第 283 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407261427 CellVolt71_4 "第 284 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407326963 CellVolt72_1 "第 285 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407326963 CellVolt72_2 "第 286 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407326963 CellVolt72_3 "第 287 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407326963 CellVolt72_4 "第 288 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407392499 CellVolt73_1 "第 289 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407392499 CellVolt73_2 "第 290 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407392499 CellVolt73_3 "第 291 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407392499 CellVolt73_4 "第 292 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407458035 CellVolt74_1 "第 293 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407458035 CellVolt74_2 "第 294 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407458035 CellVolt74_3 "第 295 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407458035 CellVolt74_4 "第 296 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407523571 CellVolt75_1 "第 297 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407523571 CellVolt75_2 "第 298 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407523571 CellVolt75_3 "第 299 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407523571 CellVolt75_4 "第 300 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407589107 CellVolt76_1 "第 301 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407589107 CellVolt76_2 "第 302 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407589107 CellVolt76_3 "第 303 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407589107 CellVolt76_4 "第 304 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407654643 CellVolt77_1 "第 305 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407654643 CellVolt77_2 "第 306 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407654643 CellVolt77_3 "第 307 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407654643 CellVolt77_4 "第 308 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407720179 CellVolt78_1 "第 309 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407720179 CellVolt78_2 "第 310 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407720179 CellVolt78_3 "第 311 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407720179 CellVolt78_4 "第 312 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407785715 CellVolt79_1 "第 313 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407785715 CellVolt79_2 "第 314 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407785715 CellVolt79_3 "第 315 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407785715 CellVolt79_4 "第 316 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407851251 CellVolt80_1 "第 317 号单体电压，1mV/bit，0x0~0x1388（本帧第 1 个）";
+CM_ SG_ 407851251 CellVolt80_2 "第 318 号单体电压，1mV/bit，0x0~0x1388（本帧第 2 个）";
+CM_ SG_ 407851251 CellVolt80_3 "第 319 号单体电压，1mV/bit，0x0~0x1388（本帧第 3 个）";
+CM_ SG_ 407851251 CellVolt80_4 "第 320 号单体电压，1mV/bit，0x0~0x1388（本帧第 4 个）";
+CM_ SG_ 407916787 CellTemp01_1 "第 1 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 407916787 CellTemp01_2 "第 2 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 407916787 CellTemp01_3 "第 3 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 407916787 CellTemp01_4 "第 4 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 407916787 CellTemp01_5 "第 5 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 407916787 CellTemp01_6 "第 6 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 407916787 CellTemp01_7 "第 7 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 407916787 CellTemp01_8 "第 8 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 407982323 CellTemp02_1 "第 9 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 407982323 CellTemp02_2 "第 10 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 407982323 CellTemp02_3 "第 11 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 407982323 CellTemp02_4 "第 12 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 407982323 CellTemp02_5 "第 13 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 407982323 CellTemp02_6 "第 14 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 407982323 CellTemp02_7 "第 15 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 407982323 CellTemp02_8 "第 16 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408047859 CellTemp03_1 "第 17 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408047859 CellTemp03_2 "第 18 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408047859 CellTemp03_3 "第 19 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408047859 CellTemp03_4 "第 20 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408047859 CellTemp03_5 "第 21 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408047859 CellTemp03_6 "第 22 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408047859 CellTemp03_7 "第 23 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408047859 CellTemp03_8 "第 24 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408113395 CellTemp04_1 "第 25 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408113395 CellTemp04_2 "第 26 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408113395 CellTemp04_3 "第 27 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408113395 CellTemp04_4 "第 28 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408113395 CellTemp04_5 "第 29 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408113395 CellTemp04_6 "第 30 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408113395 CellTemp04_7 "第 31 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408113395 CellTemp04_8 "第 32 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408178931 CellTemp05_1 "第 33 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408178931 CellTemp05_2 "第 34 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408178931 CellTemp05_3 "第 35 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408178931 CellTemp05_4 "第 36 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408178931 CellTemp05_5 "第 37 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408178931 CellTemp05_6 "第 38 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408178931 CellTemp05_7 "第 39 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408178931 CellTemp05_8 "第 40 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408244467 CellTemp06_1 "第 41 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408244467 CellTemp06_2 "第 42 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408244467 CellTemp06_3 "第 43 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408244467 CellTemp06_4 "第 44 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408244467 CellTemp06_5 "第 45 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408244467 CellTemp06_6 "第 46 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408244467 CellTemp06_7 "第 47 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408244467 CellTemp06_8 "第 48 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408310003 CellTemp07_1 "第 49 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408310003 CellTemp07_2 "第 50 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408310003 CellTemp07_3 "第 51 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408310003 CellTemp07_4 "第 52 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408310003 CellTemp07_5 "第 53 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408310003 CellTemp07_6 "第 54 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408310003 CellTemp07_7 "第 55 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408310003 CellTemp07_8 "第 56 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408375539 CellTemp08_1 "第 57 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408375539 CellTemp08_2 "第 58 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408375539 CellTemp08_3 "第 59 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408375539 CellTemp08_4 "第 60 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408375539 CellTemp08_5 "第 61 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408375539 CellTemp08_6 "第 62 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408375539 CellTemp08_7 "第 63 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408375539 CellTemp08_8 "第 64 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408441075 CellTemp09_1 "第 65 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408441075 CellTemp09_2 "第 66 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408441075 CellTemp09_3 "第 67 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408441075 CellTemp09_4 "第 68 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408441075 CellTemp09_5 "第 69 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408441075 CellTemp09_6 "第 70 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408441075 CellTemp09_7 "第 71 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408441075 CellTemp09_8 "第 72 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408506611 CellTemp10_1 "第 73 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408506611 CellTemp10_2 "第 74 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408506611 CellTemp10_3 "第 75 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408506611 CellTemp10_4 "第 76 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408506611 CellTemp10_5 "第 77 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408506611 CellTemp10_6 "第 78 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408506611 CellTemp10_7 "第 79 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408506611 CellTemp10_8 "第 80 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408572147 CellTemp11_1 "第 81 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408572147 CellTemp11_2 "第 82 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408572147 CellTemp11_3 "第 83 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408572147 CellTemp11_4 "第 84 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408572147 CellTemp11_5 "第 85 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408572147 CellTemp11_6 "第 86 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408572147 CellTemp11_7 "第 87 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408572147 CellTemp11_8 "第 88 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408637683 CellTemp12_1 "第 89 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408637683 CellTemp12_2 "第 90 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408637683 CellTemp12_3 "第 91 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408637683 CellTemp12_4 "第 92 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408637683 CellTemp12_5 "第 93 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408637683 CellTemp12_6 "第 94 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408637683 CellTemp12_7 "第 95 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408637683 CellTemp12_8 "第 96 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408703219 CellTemp13_1 "第 97 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408703219 CellTemp13_2 "第 98 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408703219 CellTemp13_3 "第 99 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408703219 CellTemp13_4 "第 100 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408703219 CellTemp13_5 "第 101 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408703219 CellTemp13_6 "第 102 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408703219 CellTemp13_7 "第 103 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408703219 CellTemp13_8 "第 104 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408768755 CellTemp14_1 "第 105 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408768755 CellTemp14_2 "第 106 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408768755 CellTemp14_3 "第 107 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408768755 CellTemp14_4 "第 108 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408768755 CellTemp14_5 "第 109 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408768755 CellTemp14_6 "第 110 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408768755 CellTemp14_7 "第 111 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408768755 CellTemp14_8 "第 112 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408834291 CellTemp15_1 "第 113 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408834291 CellTemp15_2 "第 114 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408834291 CellTemp15_3 "第 115 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408834291 CellTemp15_4 "第 116 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408834291 CellTemp15_5 "第 117 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408834291 CellTemp15_6 "第 118 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408834291 CellTemp15_7 "第 119 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408834291 CellTemp15_8 "第 120 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408899827 CellTemp16_1 "第 121 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408899827 CellTemp16_2 "第 122 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408899827 CellTemp16_3 "第 123 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408899827 CellTemp16_4 "第 124 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408899827 CellTemp16_5 "第 125 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408899827 CellTemp16_6 "第 126 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408899827 CellTemp16_7 "第 127 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408899827 CellTemp16_8 "第 128 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 408965363 CellTemp17_1 "第 129 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 408965363 CellTemp17_2 "第 130 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 408965363 CellTemp17_3 "第 131 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 408965363 CellTemp17_4 "第 132 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 408965363 CellTemp17_5 "第 133 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 408965363 CellTemp17_6 "第 134 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 408965363 CellTemp17_7 "第 135 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 408965363 CellTemp17_8 "第 136 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409030899 CellTemp18_1 "第 137 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409030899 CellTemp18_2 "第 138 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409030899 CellTemp18_3 "第 139 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409030899 CellTemp18_4 "第 140 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409030899 CellTemp18_5 "第 141 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409030899 CellTemp18_6 "第 142 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409030899 CellTemp18_7 "第 143 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409030899 CellTemp18_8 "第 144 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409096435 CellTemp19_1 "第 145 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409096435 CellTemp19_2 "第 146 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409096435 CellTemp19_3 "第 147 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409096435 CellTemp19_4 "第 148 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409096435 CellTemp19_5 "第 149 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409096435 CellTemp19_6 "第 150 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409096435 CellTemp19_7 "第 151 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409096435 CellTemp19_8 "第 152 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409161971 CellTemp20_1 "第 153 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409161971 CellTemp20_2 "第 154 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409161971 CellTemp20_3 "第 155 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409161971 CellTemp20_4 "第 156 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409161971 CellTemp20_5 "第 157 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409161971 CellTemp20_6 "第 158 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409161971 CellTemp20_7 "第 159 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409161971 CellTemp20_8 "第 160 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409227507 CellTemp21_1 "第 161 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409227507 CellTemp21_2 "第 162 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409227507 CellTemp21_3 "第 163 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409227507 CellTemp21_4 "第 164 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409227507 CellTemp21_5 "第 165 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409227507 CellTemp21_6 "第 166 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409227507 CellTemp21_7 "第 167 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409227507 CellTemp21_8 "第 168 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409293043 CellTemp22_1 "第 169 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409293043 CellTemp22_2 "第 170 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409293043 CellTemp22_3 "第 171 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409293043 CellTemp22_4 "第 172 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409293043 CellTemp22_5 "第 173 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409293043 CellTemp22_6 "第 174 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409293043 CellTemp22_7 "第 175 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409293043 CellTemp22_8 "第 176 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409358579 CellTemp23_1 "第 177 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409358579 CellTemp23_2 "第 178 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409358579 CellTemp23_3 "第 179 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409358579 CellTemp23_4 "第 180 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409358579 CellTemp23_5 "第 181 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409358579 CellTemp23_6 "第 182 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409358579 CellTemp23_7 "第 183 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409358579 CellTemp23_8 "第 184 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409424115 CellTemp24_1 "第 185 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409424115 CellTemp24_2 "第 186 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409424115 CellTemp24_3 "第 187 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409424115 CellTemp24_4 "第 188 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409424115 CellTemp24_5 "第 189 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409424115 CellTemp24_6 "第 190 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409424115 CellTemp24_7 "第 191 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409424115 CellTemp24_8 "第 192 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409489651 CellTemp25_1 "第 193 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409489651 CellTemp25_2 "第 194 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409489651 CellTemp25_3 "第 195 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409489651 CellTemp25_4 "第 196 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409489651 CellTemp25_5 "第 197 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409489651 CellTemp25_6 "第 198 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409489651 CellTemp25_7 "第 199 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409489651 CellTemp25_8 "第 200 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409555187 CellTemp26_1 "第 201 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409555187 CellTemp26_2 "第 202 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409555187 CellTemp26_3 "第 203 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409555187 CellTemp26_4 "第 204 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409555187 CellTemp26_5 "第 205 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409555187 CellTemp26_6 "第 206 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409555187 CellTemp26_7 "第 207 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409555187 CellTemp26_8 "第 208 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409620723 CellTemp27_1 "第 209 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409620723 CellTemp27_2 "第 210 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409620723 CellTemp27_3 "第 211 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409620723 CellTemp27_4 "第 212 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409620723 CellTemp27_5 "第 213 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409620723 CellTemp27_6 "第 214 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409620723 CellTemp27_7 "第 215 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409620723 CellTemp27_8 "第 216 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409686259 CellTemp28_1 "第 217 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409686259 CellTemp28_2 "第 218 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409686259 CellTemp28_3 "第 219 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409686259 CellTemp28_4 "第 220 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409686259 CellTemp28_5 "第 221 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409686259 CellTemp28_6 "第 222 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409686259 CellTemp28_7 "第 223 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409686259 CellTemp28_8 "第 224 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409751795 CellTemp29_1 "第 225 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409751795 CellTemp29_2 "第 226 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409751795 CellTemp29_3 "第 227 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409751795 CellTemp29_4 "第 228 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409751795 CellTemp29_5 "第 229 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409751795 CellTemp29_6 "第 230 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409751795 CellTemp29_7 "第 231 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409751795 CellTemp29_8 "第 232 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409817331 CellTemp30_1 "第 233 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409817331 CellTemp30_2 "第 234 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409817331 CellTemp30_3 "第 235 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409817331 CellTemp30_4 "第 236 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409817331 CellTemp30_5 "第 237 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409817331 CellTemp30_6 "第 238 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409817331 CellTemp30_7 "第 239 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409817331 CellTemp30_8 "第 240 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409882867 CellTemp31_1 "第 241 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409882867 CellTemp31_2 "第 242 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409882867 CellTemp31_3 "第 243 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409882867 CellTemp31_4 "第 244 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409882867 CellTemp31_5 "第 245 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409882867 CellTemp31_6 "第 246 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409882867 CellTemp31_7 "第 247 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409882867 CellTemp31_8 "第 248 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 409948403 CellTemp32_1 "第 249 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 409948403 CellTemp32_2 "第 250 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 409948403 CellTemp32_3 "第 251 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 409948403 CellTemp32_4 "第 252 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 409948403 CellTemp32_5 "第 253 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 409948403 CellTemp32_6 "第 254 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 409948403 CellTemp32_7 "第 255 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 409948403 CellTemp32_8 "第 256 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410013939 CellTemp33_1 "第 257 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410013939 CellTemp33_2 "第 258 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410013939 CellTemp33_3 "第 259 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410013939 CellTemp33_4 "第 260 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410013939 CellTemp33_5 "第 261 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410013939 CellTemp33_6 "第 262 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410013939 CellTemp33_7 "第 263 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410013939 CellTemp33_8 "第 264 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410079475 CellTemp34_1 "第 265 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410079475 CellTemp34_2 "第 266 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410079475 CellTemp34_3 "第 267 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410079475 CellTemp34_4 "第 268 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410079475 CellTemp34_5 "第 269 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410079475 CellTemp34_6 "第 270 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410079475 CellTemp34_7 "第 271 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410079475 CellTemp34_8 "第 272 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410145011 CellTemp35_1 "第 273 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410145011 CellTemp35_2 "第 274 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410145011 CellTemp35_3 "第 275 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410145011 CellTemp35_4 "第 276 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410145011 CellTemp35_5 "第 277 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410145011 CellTemp35_6 "第 278 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410145011 CellTemp35_7 "第 279 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410145011 CellTemp35_8 "第 280 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410210547 CellTemp36_1 "第 281 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410210547 CellTemp36_2 "第 282 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410210547 CellTemp36_3 "第 283 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410210547 CellTemp36_4 "第 284 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410210547 CellTemp36_5 "第 285 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410210547 CellTemp36_6 "第 286 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410210547 CellTemp36_7 "第 287 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410210547 CellTemp36_8 "第 288 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410276083 CellTemp37_1 "第 289 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410276083 CellTemp37_2 "第 290 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410276083 CellTemp37_3 "第 291 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410276083 CellTemp37_4 "第 292 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410276083 CellTemp37_5 "第 293 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410276083 CellTemp37_6 "第 294 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410276083 CellTemp37_7 "第 295 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410276083 CellTemp37_8 "第 296 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410341619 CellTemp38_1 "第 297 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410341619 CellTemp38_2 "第 298 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410341619 CellTemp38_3 "第 299 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410341619 CellTemp38_4 "第 300 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410341619 CellTemp38_5 "第 301 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410341619 CellTemp38_6 "第 302 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410341619 CellTemp38_7 "第 303 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410341619 CellTemp38_8 "第 304 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410407155 CellTemp39_1 "第 305 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410407155 CellTemp39_2 "第 306 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410407155 CellTemp39_3 "第 307 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410407155 CellTemp39_4 "第 308 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410407155 CellTemp39_5 "第 309 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410407155 CellTemp39_6 "第 310 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410407155 CellTemp39_7 "第 311 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410407155 CellTemp39_8 "第 312 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410472691 CellTemp40_1 "第 313 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410472691 CellTemp40_2 "第 314 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410472691 CellTemp40_3 "第 315 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410472691 CellTemp40_4 "第 316 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410472691 CellTemp40_5 "第 317 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410472691 CellTemp40_6 "第 318 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410472691 CellTemp40_7 "第 319 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410472691 CellTemp40_8 "第 320 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410538227 CellTemp41_1 "第 321 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410538227 CellTemp41_2 "第 322 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410538227 CellTemp41_3 "第 323 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410538227 CellTemp41_4 "第 324 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410538227 CellTemp41_5 "第 325 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410538227 CellTemp41_6 "第 326 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410538227 CellTemp41_7 "第 327 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410538227 CellTemp41_8 "第 328 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410603763 CellTemp42_1 "第 329 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410603763 CellTemp42_2 "第 330 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410603763 CellTemp42_3 "第 331 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410603763 CellTemp42_4 "第 332 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410603763 CellTemp42_5 "第 333 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410603763 CellTemp42_6 "第 334 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410603763 CellTemp42_7 "第 335 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410603763 CellTemp42_8 "第 336 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410669299 CellTemp43_1 "第 337 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410669299 CellTemp43_2 "第 338 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410669299 CellTemp43_3 "第 339 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410669299 CellTemp43_4 "第 340 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410669299 CellTemp43_5 "第 341 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410669299 CellTemp43_6 "第 342 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410669299 CellTemp43_7 "第 343 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410669299 CellTemp43_8 "第 344 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410734835 CellTemp44_1 "第 345 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410734835 CellTemp44_2 "第 346 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410734835 CellTemp44_3 "第 347 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410734835 CellTemp44_4 "第 348 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410734835 CellTemp44_5 "第 349 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410734835 CellTemp44_6 "第 350 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410734835 CellTemp44_7 "第 351 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410734835 CellTemp44_8 "第 352 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410800371 CellTemp45_1 "第 353 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410800371 CellTemp45_2 "第 354 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410800371 CellTemp45_3 "第 355 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410800371 CellTemp45_4 "第 356 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410800371 CellTemp45_5 "第 357 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410800371 CellTemp45_6 "第 358 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410800371 CellTemp45_7 "第 359 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410800371 CellTemp45_8 "第 360 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410865907 CellTemp46_1 "第 361 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410865907 CellTemp46_2 "第 362 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410865907 CellTemp46_3 "第 363 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410865907 CellTemp46_4 "第 364 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410865907 CellTemp46_5 "第 365 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410865907 CellTemp46_6 "第 366 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410865907 CellTemp46_7 "第 367 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410865907 CellTemp46_8 "第 368 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410931443 CellTemp47_1 "第 369 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410931443 CellTemp47_2 "第 370 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410931443 CellTemp47_3 "第 371 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410931443 CellTemp47_4 "第 372 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410931443 CellTemp47_5 "第 373 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410931443 CellTemp47_6 "第 374 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410931443 CellTemp47_7 "第 375 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410931443 CellTemp47_8 "第 376 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 410996979 CellTemp48_1 "第 377 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 410996979 CellTemp48_2 "第 378 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 410996979 CellTemp48_3 "第 379 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 410996979 CellTemp48_4 "第 380 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 410996979 CellTemp48_5 "第 381 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 410996979 CellTemp48_6 "第 382 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 410996979 CellTemp48_7 "第 383 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 410996979 CellTemp48_8 "第 384 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 411062515 CellTemp49_1 "第 385 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 1 个）";
+CM_ SG_ 411062515 CellTemp49_2 "第 386 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 2 个）";
+CM_ SG_ 411062515 CellTemp49_3 "第 387 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 3 个）";
+CM_ SG_ 411062515 CellTemp49_4 "第 388 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 4 个）";
+CM_ SG_ 411062515 CellTemp49_5 "第 389 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 5 个）";
+CM_ SG_ 411062515 CellTemp49_6 "第 390 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 6 个）";
+CM_ SG_ 411062515 CellTemp49_7 "第 391 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 7 个）";
+CM_ SG_ 411062515 CellTemp49_8 "第 392 号温度点，1degC/bit，偏移 -40，原始 0x0~0xA0（本帧第 8 个）";
+CM_ SG_ 402780992 MainRlyCmd "输出高压命令（整字节 byte0）";
+CM_ SG_ 402780992 ShutDownCmd "关机命令（整字节 byte1）";
+CM_ SG_ 403105268 Vset "最高允许充电端电压，0.1V/bit，偏移 0；例：原始 3201 → 320.1V";
+CM_ SG_ 403105268 Iset "最高允许充电电流，0.1A/bit，偏移 0；例：原始 582 → 58.2A";
+CM_ SG_ 403105268 ChargeControl "充电控制（整字节 BYTE5）";
+CM_ SG_ 419385573 Vout "充电机输出电压，0.1V/bit；例：原始 3201 → 320.1V";
+CM_ SG_ 419385573 Iout "充电机输出电流，0.1A/bit；最高 bit 为符号位(0 充电/1 放电)，按 16 位补码有符号解析；与现有 BMSdbcByQmy.dbc 的 Chr_CurrentOutput 定义一致";
+CM_ SG_ 419385573 ChargerHWFault "硬件故障，STATUS bit0";
+CM_ SG_ 419385573 ChargerOverTemp "充电机温度，STATUS bit1";
+CM_ SG_ 419385573 ChargerInputVoltErr "输入电压，STATUS bit2";
+CM_ SG_ 419385573 ChargerStartState "启动状态，STATUS bit3";
+CM_ SG_ 419385573 ChargerCommTimeout "通信状态，STATUS bit4";
+BA_DEF_  "BusType" STRING ;
+BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
+BA_DEF_ BO_ "GenMsgSendType" ENUM  "Cyclic","not_cyclic","CyclicAndSpontan","Spontan","CyclicIfActive","SpontanWithDelay","CyclicAndSpontanWithDelay","IfActive","NoMsgSendType";
+BA_DEF_ BO_ "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG";
+BA_DEF_ SG_ "GenSigStartValue" INT 0 65535;
+BA_DEF_DEF_  "BusType" "CAN";
+BA_DEF_DEF_ "GenMsgCycleTime" 0;
+BA_DEF_DEF_ "GenMsgSendType" "Cyclic";
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN";
+BA_DEF_DEF_ "GenSigStartValue" 0;
+BA_ "BusType" "CAN";
+BA_ "GenMsgCycleTime" BO_ 408961267 10;
+BA_ "GenMsgCycleTime" BO_ 409026803 250;
+BA_ "GenMsgCycleTime" BO_ 409092339 500;
+BA_ "GenMsgCycleTime" BO_ 409157875 500;
+BA_ "GenMsgCycleTime" BO_ 409223411 100;
+BA_ "GenMsgCycleTime" BO_ 409288947 1000;
+BA_ "GenMsgCycleTime" BO_ 402673907 100;
+BA_ "GenMsgCycleTime" BO_ 402739443 100;
+BA_ "GenMsgCycleTime" BO_ 402804979 100;
+BA_ "GenMsgCycleTime" BO_ 402870515 100;
+BA_ "GenMsgCycleTime" BO_ 402936051 100;
+BA_ "GenMsgCycleTime" BO_ 403001587 100;
+BA_ "GenMsgCycleTime" BO_ 403067123 100;
+BA_ "GenMsgCycleTime" BO_ 403132659 100;
+BA_ "GenMsgCycleTime" BO_ 403198195 100;
+BA_ "GenMsgCycleTime" BO_ 403263731 100;
+BA_ "GenMsgCycleTime" BO_ 403329267 100;
+BA_ "GenMsgCycleTime" BO_ 403394803 100;
+BA_ "GenMsgCycleTime" BO_ 403460339 100;
+BA_ "GenMsgCycleTime" BO_ 403525875 100;
+BA_ "GenMsgCycleTime" BO_ 403591411 100;
+BA_ "GenMsgCycleTime" BO_ 403656947 100;
+BA_ "GenMsgCycleTime" BO_ 403722483 100;
+BA_ "GenMsgCycleTime" BO_ 403788019 100;
+BA_ "GenMsgCycleTime" BO_ 403853555 100;
+BA_ "GenMsgCycleTime" BO_ 403919091 100;
+BA_ "GenMsgCycleTime" BO_ 403984627 100;
+BA_ "GenMsgCycleTime" BO_ 404050163 100;
+BA_ "GenMsgCycleTime" BO_ 404115699 100;
+BA_ "GenMsgCycleTime" BO_ 404181235 100;
+BA_ "GenMsgCycleTime" BO_ 404246771 100;
+BA_ "GenMsgCycleTime" BO_ 404312307 100;
+BA_ "GenMsgCycleTime" BO_ 404377843 100;
+BA_ "GenMsgCycleTime" BO_ 404443379 100;
+BA_ "GenMsgCycleTime" BO_ 404508915 100;
+BA_ "GenMsgCycleTime" BO_ 404574451 100;
+BA_ "GenMsgCycleTime" BO_ 404639987 100;
+BA_ "GenMsgCycleTime" BO_ 404705523 100;
+BA_ "GenMsgCycleTime" BO_ 404771059 100;
+BA_ "GenMsgCycleTime" BO_ 404836595 100;
+BA_ "GenMsgCycleTime" BO_ 404902131 100;
+BA_ "GenMsgCycleTime" BO_ 404967667 100;
+BA_ "GenMsgCycleTime" BO_ 405033203 100;
+BA_ "GenMsgCycleTime" BO_ 405098739 100;
+BA_ "GenMsgCycleTime" BO_ 405164275 100;
+BA_ "GenMsgCycleTime" BO_ 405229811 100;
+BA_ "GenMsgCycleTime" BO_ 405295347 100;
+BA_ "GenMsgCycleTime" BO_ 405360883 100;
+BA_ "GenMsgCycleTime" BO_ 405426419 100;
+BA_ "GenMsgCycleTime" BO_ 405491955 100;
+BA_ "GenMsgCycleTime" BO_ 405557491 100;
+BA_ "GenMsgCycleTime" BO_ 405623027 100;
+BA_ "GenMsgCycleTime" BO_ 405688563 100;
+BA_ "GenMsgCycleTime" BO_ 405754099 100;
+BA_ "GenMsgCycleTime" BO_ 405819635 100;
+BA_ "GenMsgCycleTime" BO_ 405885171 100;
+BA_ "GenMsgCycleTime" BO_ 405950707 100;
+BA_ "GenMsgCycleTime" BO_ 406016243 100;
+BA_ "GenMsgCycleTime" BO_ 406081779 100;
+BA_ "GenMsgCycleTime" BO_ 406147315 100;
+BA_ "GenMsgCycleTime" BO_ 406212851 100;
+BA_ "GenMsgCycleTime" BO_ 406278387 100;
+BA_ "GenMsgCycleTime" BO_ 406343923 100;
+BA_ "GenMsgCycleTime" BO_ 406409459 100;
+BA_ "GenMsgCycleTime" BO_ 406474995 100;
+BA_ "GenMsgCycleTime" BO_ 406540531 100;
+BA_ "GenMsgCycleTime" BO_ 406606067 100;
+BA_ "GenMsgCycleTime" BO_ 406671603 100;
+BA_ "GenMsgCycleTime" BO_ 406737139 100;
+BA_ "GenMsgCycleTime" BO_ 406802675 100;
+BA_ "GenMsgCycleTime" BO_ 406868211 100;
+BA_ "GenMsgCycleTime" BO_ 406933747 100;
+BA_ "GenMsgCycleTime" BO_ 406999283 100;
+BA_ "GenMsgCycleTime" BO_ 407064819 100;
+BA_ "GenMsgCycleTime" BO_ 407130355 100;
+BA_ "GenMsgCycleTime" BO_ 407195891 100;
+BA_ "GenMsgCycleTime" BO_ 407261427 100;
+BA_ "GenMsgCycleTime" BO_ 407326963 100;
+BA_ "GenMsgCycleTime" BO_ 407392499 100;
+BA_ "GenMsgCycleTime" BO_ 407458035 100;
+BA_ "GenMsgCycleTime" BO_ 407523571 100;
+BA_ "GenMsgCycleTime" BO_ 407589107 100;
+BA_ "GenMsgCycleTime" BO_ 407654643 100;
+BA_ "GenMsgCycleTime" BO_ 407720179 100;
+BA_ "GenMsgCycleTime" BO_ 407785715 100;
+BA_ "GenMsgCycleTime" BO_ 407851251 100;
+BA_ "GenMsgCycleTime" BO_ 407916787 100;
+BA_ "GenMsgCycleTime" BO_ 407982323 100;
+BA_ "GenMsgCycleTime" BO_ 408047859 100;
+BA_ "GenMsgCycleTime" BO_ 408113395 100;
+BA_ "GenMsgCycleTime" BO_ 408178931 100;
+BA_ "GenMsgCycleTime" BO_ 408244467 100;
+BA_ "GenMsgCycleTime" BO_ 408310003 100;
+BA_ "GenMsgCycleTime" BO_ 408375539 100;
+BA_ "GenMsgCycleTime" BO_ 408441075 100;
+BA_ "GenMsgCycleTime" BO_ 408506611 100;
+BA_ "GenMsgCycleTime" BO_ 408572147 100;
+BA_ "GenMsgCycleTime" BO_ 408637683 100;
+BA_ "GenMsgCycleTime" BO_ 408703219 100;
+BA_ "GenMsgCycleTime" BO_ 408768755 100;
+BA_ "GenMsgCycleTime" BO_ 408834291 100;
+BA_ "GenMsgCycleTime" BO_ 408899827 100;
+BA_ "GenMsgCycleTime" BO_ 408965363 100;
+BA_ "GenMsgCycleTime" BO_ 409030899 100;
+BA_ "GenMsgCycleTime" BO_ 409096435 100;
+BA_ "GenMsgCycleTime" BO_ 409161971 100;
+BA_ "GenMsgCycleTime" BO_ 409227507 100;
+BA_ "GenMsgCycleTime" BO_ 409293043 100;
+BA_ "GenMsgCycleTime" BO_ 409358579 100;
+BA_ "GenMsgCycleTime" BO_ 409424115 100;
+BA_ "GenMsgCycleTime" BO_ 409489651 100;
+BA_ "GenMsgCycleTime" BO_ 409555187 100;
+BA_ "GenMsgCycleTime" BO_ 409620723 100;
+BA_ "GenMsgCycleTime" BO_ 409686259 100;
+BA_ "GenMsgCycleTime" BO_ 409751795 100;
+BA_ "GenMsgCycleTime" BO_ 409817331 100;
+BA_ "GenMsgCycleTime" BO_ 409882867 100;
+BA_ "GenMsgCycleTime" BO_ 409948403 100;
+BA_ "GenMsgCycleTime" BO_ 410013939 100;
+BA_ "GenMsgCycleTime" BO_ 410079475 100;
+BA_ "GenMsgCycleTime" BO_ 410145011 100;
+BA_ "GenMsgCycleTime" BO_ 410210547 100;
+BA_ "GenMsgCycleTime" BO_ 410276083 100;
+BA_ "GenMsgCycleTime" BO_ 410341619 100;
+BA_ "GenMsgCycleTime" BO_ 410407155 100;
+BA_ "GenMsgCycleTime" BO_ 410472691 100;
+BA_ "GenMsgCycleTime" BO_ 410538227 100;
+BA_ "GenMsgCycleTime" BO_ 410603763 100;
+BA_ "GenMsgCycleTime" BO_ 410669299 100;
+BA_ "GenMsgCycleTime" BO_ 410734835 100;
+BA_ "GenMsgCycleTime" BO_ 410800371 100;
+BA_ "GenMsgCycleTime" BO_ 410865907 100;
+BA_ "GenMsgCycleTime" BO_ 410931443 100;
+BA_ "GenMsgCycleTime" BO_ 410996979 100;
+BA_ "GenMsgCycleTime" BO_ 411062515 100;
+BA_ "GenMsgCycleTime" BO_ 402780992 10;
+BA_ "GenMsgCycleTime" BO_ 403105268 1000;
+BA_ "GenMsgCycleTime" BO_ 419385573 1000;
+BA_ "GenMsgSendType" BO_ 408961267 0;
+BA_ "GenMsgSendType" BO_ 409026803 0;
+BA_ "GenMsgSendType" BO_ 409092339 0;
+BA_ "GenMsgSendType" BO_ 409157875 0;
+BA_ "GenMsgSendType" BO_ 409223411 0;
+BA_ "GenMsgSendType" BO_ 409288947 2;
+BA_ "GenMsgSendType" BO_ 402673907 0;
+BA_ "GenMsgSendType" BO_ 402739443 0;
+BA_ "GenMsgSendType" BO_ 402804979 0;
+BA_ "GenMsgSendType" BO_ 402870515 0;
+BA_ "GenMsgSendType" BO_ 402936051 0;
+BA_ "GenMsgSendType" BO_ 403001587 0;
+BA_ "GenMsgSendType" BO_ 403067123 0;
+BA_ "GenMsgSendType" BO_ 403132659 0;
+BA_ "GenMsgSendType" BO_ 403198195 0;
+BA_ "GenMsgSendType" BO_ 403263731 0;
+BA_ "GenMsgSendType" BO_ 403329267 0;
+BA_ "GenMsgSendType" BO_ 403394803 0;
+BA_ "GenMsgSendType" BO_ 403460339 0;
+BA_ "GenMsgSendType" BO_ 403525875 0;
+BA_ "GenMsgSendType" BO_ 403591411 0;
+BA_ "GenMsgSendType" BO_ 403656947 0;
+BA_ "GenMsgSendType" BO_ 403722483 0;
+BA_ "GenMsgSendType" BO_ 403788019 0;
+BA_ "GenMsgSendType" BO_ 403853555 0;
+BA_ "GenMsgSendType" BO_ 403919091 0;
+BA_ "GenMsgSendType" BO_ 403984627 0;
+BA_ "GenMsgSendType" BO_ 404050163 0;
+BA_ "GenMsgSendType" BO_ 404115699 0;
+BA_ "GenMsgSendType" BO_ 404181235 0;
+BA_ "GenMsgSendType" BO_ 404246771 0;
+BA_ "GenMsgSendType" BO_ 404312307 0;
+BA_ "GenMsgSendType" BO_ 404377843 0;
+BA_ "GenMsgSendType" BO_ 404443379 0;
+BA_ "GenMsgSendType" BO_ 404508915 0;
+BA_ "GenMsgSendType" BO_ 404574451 0;
+BA_ "GenMsgSendType" BO_ 404639987 0;
+BA_ "GenMsgSendType" BO_ 404705523 0;
+BA_ "GenMsgSendType" BO_ 404771059 0;
+BA_ "GenMsgSendType" BO_ 404836595 0;
+BA_ "GenMsgSendType" BO_ 404902131 0;
+BA_ "GenMsgSendType" BO_ 404967667 0;
+BA_ "GenMsgSendType" BO_ 405033203 0;
+BA_ "GenMsgSendType" BO_ 405098739 0;
+BA_ "GenMsgSendType" BO_ 405164275 0;
+BA_ "GenMsgSendType" BO_ 405229811 0;
+BA_ "GenMsgSendType" BO_ 405295347 0;
+BA_ "GenMsgSendType" BO_ 405360883 0;
+BA_ "GenMsgSendType" BO_ 405426419 0;
+BA_ "GenMsgSendType" BO_ 405491955 0;
+BA_ "GenMsgSendType" BO_ 405557491 0;
+BA_ "GenMsgSendType" BO_ 405623027 0;
+BA_ "GenMsgSendType" BO_ 405688563 0;
+BA_ "GenMsgSendType" BO_ 405754099 0;
+BA_ "GenMsgSendType" BO_ 405819635 0;
+BA_ "GenMsgSendType" BO_ 405885171 0;
+BA_ "GenMsgSendType" BO_ 405950707 0;
+BA_ "GenMsgSendType" BO_ 406016243 0;
+BA_ "GenMsgSendType" BO_ 406081779 0;
+BA_ "GenMsgSendType" BO_ 406147315 0;
+BA_ "GenMsgSendType" BO_ 406212851 0;
+BA_ "GenMsgSendType" BO_ 406278387 0;
+BA_ "GenMsgSendType" BO_ 406343923 0;
+BA_ "GenMsgSendType" BO_ 406409459 0;
+BA_ "GenMsgSendType" BO_ 406474995 0;
+BA_ "GenMsgSendType" BO_ 406540531 0;
+BA_ "GenMsgSendType" BO_ 406606067 0;
+BA_ "GenMsgSendType" BO_ 406671603 0;
+BA_ "GenMsgSendType" BO_ 406737139 0;
+BA_ "GenMsgSendType" BO_ 406802675 0;
+BA_ "GenMsgSendType" BO_ 406868211 0;
+BA_ "GenMsgSendType" BO_ 406933747 0;
+BA_ "GenMsgSendType" BO_ 406999283 0;
+BA_ "GenMsgSendType" BO_ 407064819 0;
+BA_ "GenMsgSendType" BO_ 407130355 0;
+BA_ "GenMsgSendType" BO_ 407195891 0;
+BA_ "GenMsgSendType" BO_ 407261427 0;
+BA_ "GenMsgSendType" BO_ 407326963 0;
+BA_ "GenMsgSendType" BO_ 407392499 0;
+BA_ "GenMsgSendType" BO_ 407458035 0;
+BA_ "GenMsgSendType" BO_ 407523571 0;
+BA_ "GenMsgSendType" BO_ 407589107 0;
+BA_ "GenMsgSendType" BO_ 407654643 0;
+BA_ "GenMsgSendType" BO_ 407720179 0;
+BA_ "GenMsgSendType" BO_ 407785715 0;
+BA_ "GenMsgSendType" BO_ 407851251 0;
+BA_ "GenMsgSendType" BO_ 407916787 0;
+BA_ "GenMsgSendType" BO_ 407982323 0;
+BA_ "GenMsgSendType" BO_ 408047859 0;
+BA_ "GenMsgSendType" BO_ 408113395 0;
+BA_ "GenMsgSendType" BO_ 408178931 0;
+BA_ "GenMsgSendType" BO_ 408244467 0;
+BA_ "GenMsgSendType" BO_ 408310003 0;
+BA_ "GenMsgSendType" BO_ 408375539 0;
+BA_ "GenMsgSendType" BO_ 408441075 0;
+BA_ "GenMsgSendType" BO_ 408506611 0;
+BA_ "GenMsgSendType" BO_ 408572147 0;
+BA_ "GenMsgSendType" BO_ 408637683 0;
+BA_ "GenMsgSendType" BO_ 408703219 0;
+BA_ "GenMsgSendType" BO_ 408768755 0;
+BA_ "GenMsgSendType" BO_ 408834291 0;
+BA_ "GenMsgSendType" BO_ 408899827 0;
+BA_ "GenMsgSendType" BO_ 408965363 0;
+BA_ "GenMsgSendType" BO_ 409030899 0;
+BA_ "GenMsgSendType" BO_ 409096435 0;
+BA_ "GenMsgSendType" BO_ 409161971 0;
+BA_ "GenMsgSendType" BO_ 409227507 0;
+BA_ "GenMsgSendType" BO_ 409293043 0;
+BA_ "GenMsgSendType" BO_ 409358579 0;
+BA_ "GenMsgSendType" BO_ 409424115 0;
+BA_ "GenMsgSendType" BO_ 409489651 0;
+BA_ "GenMsgSendType" BO_ 409555187 0;
+BA_ "GenMsgSendType" BO_ 409620723 0;
+BA_ "GenMsgSendType" BO_ 409686259 0;
+BA_ "GenMsgSendType" BO_ 409751795 0;
+BA_ "GenMsgSendType" BO_ 409817331 0;
+BA_ "GenMsgSendType" BO_ 409882867 0;
+BA_ "GenMsgSendType" BO_ 409948403 0;
+BA_ "GenMsgSendType" BO_ 410013939 0;
+BA_ "GenMsgSendType" BO_ 410079475 0;
+BA_ "GenMsgSendType" BO_ 410145011 0;
+BA_ "GenMsgSendType" BO_ 410210547 0;
+BA_ "GenMsgSendType" BO_ 410276083 0;
+BA_ "GenMsgSendType" BO_ 410341619 0;
+BA_ "GenMsgSendType" BO_ 410407155 0;
+BA_ "GenMsgSendType" BO_ 410472691 0;
+BA_ "GenMsgSendType" BO_ 410538227 0;
+BA_ "GenMsgSendType" BO_ 410603763 0;
+BA_ "GenMsgSendType" BO_ 410669299 0;
+BA_ "GenMsgSendType" BO_ 410734835 0;
+BA_ "GenMsgSendType" BO_ 410800371 0;
+BA_ "GenMsgSendType" BO_ 410865907 0;
+BA_ "GenMsgSendType" BO_ 410931443 0;
+BA_ "GenMsgSendType" BO_ 410996979 0;
+BA_ "GenMsgSendType" BO_ 411062515 0;
+BA_ "GenMsgSendType" BO_ 402780992 0;
+BA_ "GenMsgSendType" BO_ 403105268 0;
+BA_ "GenMsgSendType" BO_ 419385573 0;
+BA_ "VFrameFormat" BO_ 408961267 1;
+BA_ "VFrameFormat" BO_ 409026803 1;
+BA_ "VFrameFormat" BO_ 409092339 1;
+BA_ "VFrameFormat" BO_ 409157875 1;
+BA_ "VFrameFormat" BO_ 409223411 1;
+BA_ "VFrameFormat" BO_ 409288947 1;
+BA_ "VFrameFormat" BO_ 402673907 1;
+BA_ "VFrameFormat" BO_ 402739443 1;
+BA_ "VFrameFormat" BO_ 402804979 1;
+BA_ "VFrameFormat" BO_ 402870515 1;
+BA_ "VFrameFormat" BO_ 402936051 1;
+BA_ "VFrameFormat" BO_ 403001587 1;
+BA_ "VFrameFormat" BO_ 403067123 1;
+BA_ "VFrameFormat" BO_ 403132659 1;
+BA_ "VFrameFormat" BO_ 403198195 1;
+BA_ "VFrameFormat" BO_ 403263731 1;
+BA_ "VFrameFormat" BO_ 403329267 1;
+BA_ "VFrameFormat" BO_ 403394803 1;
+BA_ "VFrameFormat" BO_ 403460339 1;
+BA_ "VFrameFormat" BO_ 403525875 1;
+BA_ "VFrameFormat" BO_ 403591411 1;
+BA_ "VFrameFormat" BO_ 403656947 1;
+BA_ "VFrameFormat" BO_ 403722483 1;
+BA_ "VFrameFormat" BO_ 403788019 1;
+BA_ "VFrameFormat" BO_ 403853555 1;
+BA_ "VFrameFormat" BO_ 403919091 1;
+BA_ "VFrameFormat" BO_ 403984627 1;
+BA_ "VFrameFormat" BO_ 404050163 1;
+BA_ "VFrameFormat" BO_ 404115699 1;
+BA_ "VFrameFormat" BO_ 404181235 1;
+BA_ "VFrameFormat" BO_ 404246771 1;
+BA_ "VFrameFormat" BO_ 404312307 1;
+BA_ "VFrameFormat" BO_ 404377843 1;
+BA_ "VFrameFormat" BO_ 404443379 1;
+BA_ "VFrameFormat" BO_ 404508915 1;
+BA_ "VFrameFormat" BO_ 404574451 1;
+BA_ "VFrameFormat" BO_ 404639987 1;
+BA_ "VFrameFormat" BO_ 404705523 1;
+BA_ "VFrameFormat" BO_ 404771059 1;
+BA_ "VFrameFormat" BO_ 404836595 1;
+BA_ "VFrameFormat" BO_ 404902131 1;
+BA_ "VFrameFormat" BO_ 404967667 1;
+BA_ "VFrameFormat" BO_ 405033203 1;
+BA_ "VFrameFormat" BO_ 405098739 1;
+BA_ "VFrameFormat" BO_ 405164275 1;
+BA_ "VFrameFormat" BO_ 405229811 1;
+BA_ "VFrameFormat" BO_ 405295347 1;
+BA_ "VFrameFormat" BO_ 405360883 1;
+BA_ "VFrameFormat" BO_ 405426419 1;
+BA_ "VFrameFormat" BO_ 405491955 1;
+BA_ "VFrameFormat" BO_ 405557491 1;
+BA_ "VFrameFormat" BO_ 405623027 1;
+BA_ "VFrameFormat" BO_ 405688563 1;
+BA_ "VFrameFormat" BO_ 405754099 1;
+BA_ "VFrameFormat" BO_ 405819635 1;
+BA_ "VFrameFormat" BO_ 405885171 1;
+BA_ "VFrameFormat" BO_ 405950707 1;
+BA_ "VFrameFormat" BO_ 406016243 1;
+BA_ "VFrameFormat" BO_ 406081779 1;
+BA_ "VFrameFormat" BO_ 406147315 1;
+BA_ "VFrameFormat" BO_ 406212851 1;
+BA_ "VFrameFormat" BO_ 406278387 1;
+BA_ "VFrameFormat" BO_ 406343923 1;
+BA_ "VFrameFormat" BO_ 406409459 1;
+BA_ "VFrameFormat" BO_ 406474995 1;
+BA_ "VFrameFormat" BO_ 406540531 1;
+BA_ "VFrameFormat" BO_ 406606067 1;
+BA_ "VFrameFormat" BO_ 406671603 1;
+BA_ "VFrameFormat" BO_ 406737139 1;
+BA_ "VFrameFormat" BO_ 406802675 1;
+BA_ "VFrameFormat" BO_ 406868211 1;
+BA_ "VFrameFormat" BO_ 406933747 1;
+BA_ "VFrameFormat" BO_ 406999283 1;
+BA_ "VFrameFormat" BO_ 407064819 1;
+BA_ "VFrameFormat" BO_ 407130355 1;
+BA_ "VFrameFormat" BO_ 407195891 1;
+BA_ "VFrameFormat" BO_ 407261427 1;
+BA_ "VFrameFormat" BO_ 407326963 1;
+BA_ "VFrameFormat" BO_ 407392499 1;
+BA_ "VFrameFormat" BO_ 407458035 1;
+BA_ "VFrameFormat" BO_ 407523571 1;
+BA_ "VFrameFormat" BO_ 407589107 1;
+BA_ "VFrameFormat" BO_ 407654643 1;
+BA_ "VFrameFormat" BO_ 407720179 1;
+BA_ "VFrameFormat" BO_ 407785715 1;
+BA_ "VFrameFormat" BO_ 407851251 1;
+BA_ "VFrameFormat" BO_ 407916787 1;
+BA_ "VFrameFormat" BO_ 407982323 1;
+BA_ "VFrameFormat" BO_ 408047859 1;
+BA_ "VFrameFormat" BO_ 408113395 1;
+BA_ "VFrameFormat" BO_ 408178931 1;
+BA_ "VFrameFormat" BO_ 408244467 1;
+BA_ "VFrameFormat" BO_ 408310003 1;
+BA_ "VFrameFormat" BO_ 408375539 1;
+BA_ "VFrameFormat" BO_ 408441075 1;
+BA_ "VFrameFormat" BO_ 408506611 1;
+BA_ "VFrameFormat" BO_ 408572147 1;
+BA_ "VFrameFormat" BO_ 408637683 1;
+BA_ "VFrameFormat" BO_ 408703219 1;
+BA_ "VFrameFormat" BO_ 408768755 1;
+BA_ "VFrameFormat" BO_ 408834291 1;
+BA_ "VFrameFormat" BO_ 408899827 1;
+BA_ "VFrameFormat" BO_ 408965363 1;
+BA_ "VFrameFormat" BO_ 409030899 1;
+BA_ "VFrameFormat" BO_ 409096435 1;
+BA_ "VFrameFormat" BO_ 409161971 1;
+BA_ "VFrameFormat" BO_ 409227507 1;
+BA_ "VFrameFormat" BO_ 409293043 1;
+BA_ "VFrameFormat" BO_ 409358579 1;
+BA_ "VFrameFormat" BO_ 409424115 1;
+BA_ "VFrameFormat" BO_ 409489651 1;
+BA_ "VFrameFormat" BO_ 409555187 1;
+BA_ "VFrameFormat" BO_ 409620723 1;
+BA_ "VFrameFormat" BO_ 409686259 1;
+BA_ "VFrameFormat" BO_ 409751795 1;
+BA_ "VFrameFormat" BO_ 409817331 1;
+BA_ "VFrameFormat" BO_ 409882867 1;
+BA_ "VFrameFormat" BO_ 409948403 1;
+BA_ "VFrameFormat" BO_ 410013939 1;
+BA_ "VFrameFormat" BO_ 410079475 1;
+BA_ "VFrameFormat" BO_ 410145011 1;
+BA_ "VFrameFormat" BO_ 410210547 1;
+BA_ "VFrameFormat" BO_ 410276083 1;
+BA_ "VFrameFormat" BO_ 410341619 1;
+BA_ "VFrameFormat" BO_ 410407155 1;
+BA_ "VFrameFormat" BO_ 410472691 1;
+BA_ "VFrameFormat" BO_ 410538227 1;
+BA_ "VFrameFormat" BO_ 410603763 1;
+BA_ "VFrameFormat" BO_ 410669299 1;
+BA_ "VFrameFormat" BO_ 410734835 1;
+BA_ "VFrameFormat" BO_ 410800371 1;
+BA_ "VFrameFormat" BO_ 410865907 1;
+BA_ "VFrameFormat" BO_ 410931443 1;
+BA_ "VFrameFormat" BO_ 410996979 1;
+BA_ "VFrameFormat" BO_ 411062515 1;
+BA_ "VFrameFormat" BO_ 402780992 1;
+BA_ "VFrameFormat" BO_ 403105268 1;
+BA_ "VFrameFormat" BO_ 419385573 1;
+VAL_ 408961267 BatState 1 "Sleep(休眠)" 2 "Power Up(自检)" 3 "Standby(待机)" 4 "Pre-charge(预充)" 5 "Run(正常运行)" 6 "Shutdown(关机)" 7 "Error(故障)" ;
+VAL_ 408961267 BatAlmLv 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409092339 CoolingCtl 0 "停止冷却" 1 "启动冷却" ;
+VAL_ 409092339 HeatingCtl 0 "停止加热" 1 "启动加热" ;
+VAL_ 409157875 PosRlyStr 0 "Open(断开)" 1 "Close(闭合)" 2 "Error(故障)" ;
+VAL_ 409157875 NegRlyStr 0 "Open(断开)" 1 "Close(闭合)" 2 "Error(故障)" ;
+VAL_ 409157875 PreRlyStr 0 "Open(断开)" 1 "Close(闭合)" 2 "Error(故障)" ;
+VAL_ 409157875 OnChrRlyStr 0 "Open(断开)" 1 "Close(闭合)" 2 "Error(故障)" ;
+VAL_ 409157875 OffChrRlyStr 0 "Open(断开)" 1 "Close(闭合)" 2 "Error(故障)" ;
+VAL_ 409157875 ChrState 0 "停止充电" 1 "进入充电" 2 "恒流充电" 3 "涓充充电" 4 "充电完成" ;
+VAL_ 409157875 ChrCommunication 0 "通信超时" 1 "在线" ;
+VAL_ 409157875 ChrOFFCC2 0 "未连接" 1 "已连接" ;
+VAL_ 409157875 ChrONCC 0 "未连接" 1 "220ohm" 2 "680ohm" 3 "未知" ;
+VAL_ 409288947 ALM_CELL_OV 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_CELL_UV 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_CELL_OT 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_CELL_UT 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_CELL_LBK 0 "无告警" 1 "1级告警" ;
+VAL_ 409288947 ALM_CELL_TBK 0 "无告警" 1 "1级告警" ;
+VAL_ 409288947 ALM_BATT_DV 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_BATT_DT 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_BATT_OV 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_BATT_UV 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_BATT_OC 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_BATT_UC 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_CHRG_OCS 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_DSCH_OCS 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_CHRG_OCT 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_DSCH_OCT 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_BSU_OFFLINE 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_BSU_FAULT 0 "无告警" 1 "1级告警" ;
+VAL_ 409288947 ALM_LEAK_OC 0 "无告警" 1 "1级告警" ;
+VAL_ 409288947 ALM_PRECHRG_FAIL 0 "无告警" 1 "1级告警" ;
+VAL_ 409288947 ALM_AUX_FAIL 0 "无告警" 1 "1级告警" ;
+VAL_ 409288947 ALM_BMU_FAIL 0 "无告警" 1 "1级告警" ;
+VAL_ 409288947 ALM_VCU_OFFLINE 0 "无告警" 1 "1级告警(最严重)" 2 "2级告警" 3 "3级告警" ;
+VAL_ 409288947 ALM_HVREL_FAIL 0 "无告警" 1 "1级告警" ;
+VAL_ 409288947 ALM_HALL_BREAK 0 "无告警" 1 "1级告警" ;
+VAL_ 402780992 MainRlyCmd 0 "断开高压" 1 "输出高压" ;
+VAL_ 402780992 ShutDownCmd 0 "不关机" 1 "关机" ;
+VAL_ 403105268 ChargeControl 0 "充电机开启充电" 1 "电池保护,充电机停止输出" ;
+VAL_ 419385573 ChargerHWFault 0 "正常" 1 "硬件故障" ;
+VAL_ 419385573 ChargerOverTemp 0 "正常" 1 "充电机温度过高保护" ;
+VAL_ 419385573 ChargerInputVoltErr 0 "输入电压正常" 1 "输入电压错误,充电机停止工作" ;
+VAL_ 419385573 ChargerStartState 0 "检测到电池电压,进入启动状态" 1 "处于关闭状态(防电池反接)" ;
+VAL_ 419385573 ChargerCommTimeout 0 "通信正常" 1 "通信接收超时" ;
