@@ -1,0 +1,6 @@
+# Local runtime and hardware SDK dependencies are not distributed with the public repository.
+vendor/
+
+__pycache__/
+*.py[cod]
+.pytest_cache/

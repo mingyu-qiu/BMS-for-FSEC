@@ -4,6 +4,7 @@ slprj/
 *.autosave
 *.asv
 *.m~
+03_Firmware/App/Simulink/derived/
 
 # Build outputs
 build/

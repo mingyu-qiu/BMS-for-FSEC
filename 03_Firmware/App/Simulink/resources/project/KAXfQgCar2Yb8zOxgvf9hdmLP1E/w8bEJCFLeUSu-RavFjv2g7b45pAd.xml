@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Info File="Scripts/initialize_SATK.m" GroupUUID="" Icon="" Name="initialize_SATK" Type="StartUp" Visible="0">
+    <Extension Name="StartUpPrev" Value="8edfe052-8412-4ce6-be1d-5c3edc2a168e"/>
+</Info>

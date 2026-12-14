@@ -1,0 +1,595 @@
+CV_Database {
+  modelcov {
+    id			    1
+    name		    "SR_Latch_Harness@(R2024b)"
+    unmangledName	    "SR_Latch_Harness"
+    dbVersion		    "(R2024b)"
+    ownerModel		    "BMSCommonLib"
+    ownerBlock		    "BMSCommonLib/Logic/SR_Latch"
+    harnessModel	    "SR_Latch_Harness"
+    canHarnessMapBackToOwner 1
+    refModelcovIds	    [1]
+    topModelcovId	    [1]
+    rootTree		    [0 2 0 0]
+    blockTypes		    [5 6]
+  }
+  root {
+    id			    2
+    modelcov		    1
+    topSlsf		    7
+    firstTest		    3
+    treeNode		    [1 0 0 0]
+    path		    "SR_Latch"
+    modelDepth		    1
+    checksum		    [601626370 3819996060 792685248 3473183008]
+    structuralChecksum	    [601626370 3819996060 792685248 3473183008]
+    dataSize		    [14 0 0 0 10 0 0]
+  }
+  testdata {
+    id			    3
+    modelcov		    1
+    rootPath		    "SR_Latch"
+    ownerBlock		    "BMSCommonLib/Logic/SR_Latch"
+    ownerModel		    "BMSCommonLib"
+    harnessModel	    "SR_Latch_Harness"
+    analyzedModel	    "SR_Latch_Harness/SR_Latch"
+    uniqueId		    "1f7a8cc1-e6c9-42be-bf72-982b832407b1"
+    aggregatedIds	    "d5eeac3a-89a0-4385-8470-86a84f7800ca,72e799b4-2430-42bf-a40b-d39e5b071d1c,0610aea3-4e87-44a1-b0"
+    "3e-d310fc45a264"
+    linkNode		    [2 0 0]
+    settings		    [1 1 0 1 0 0 0]
+    modelVersion	    "1.29"
+    creator		    "Mingyu"
+    lastModifiedDate	    "Mon Dec 14 13:31:11 2026"
+    blockReductionStatus    "forcedOff"
+    defaultParameterBehavior "Tunable"
+    dbVersion		    "(R2024b)"
+    dbversionToRestore	    "(R2024b)"
+    conditionallyExecuteInputs 1
+    reducedBlocks	    "100 C{C1x2{T\"SR_Latch_Harness:1:22\",T\"由于条件输入分支优化，它可能不会执行\"}}"
+    startTime		    740330.5640528587
+    stopTime		    740330.5640627778
+    data {
+      decision		      "100 M14x1[4 0 2 0 2 0 51 10 2 0 2 0 33 18]"
+      sfcnCovData	      "100 T\"AAFJTQAAAAAOAAAAmAAAAAYAAAAIAAAAEQAAAAAAAAABAAAAAAAAAAEABABNQ09TAQAAAB4AAABTbENvdi5yZX"
+      "N1bHRzLkNvZGVDb3ZEYXRhR3JvdXAAAA4AAABIAAAABgAAAAgAAAANAAAAAAAAAAUAAAAIAAAABgAAAAEAAAABAAAAAAAAAAYAAAAYAAAAAAAA3Q"
+      "IAAAABAAAAAQAAAAEAAAAFAAAADgAAAMgNAAAGAAAACAAAAAkAAAAAAAAABQAAAAgAAAABAAAAmA0AAAEAAAAAAAAAAgAAAJgNAAAAAUlNAAAAAA"
+      "4AAAD4DAAABgAAAAgAAAACAAAAAAAAAAUAAAAIAAAAAQAAAAEAAAABAAAAAAAAAAUABAAFAAAAAQAAAAUAAABNQ09TAAAAAA4AAACwDAAABgAAAA"
+      "gAAAARAAAAAAAAAAEAAAAAAAAAAQAEAE1DT1MBAAAADQAAAEZpbGVXcmFwcGVyX18AAAAOAAAAcAwAAAYAAAAIAAAAAQAAAAAAAAAFAAAACAAAAA"
+      "0AAAABAAAAAQAAAAAAAAAOAAAAoAIAAAYAAAAIAAAACQAAAAAAAAAFAAAACAAAAHACAAABAAAAAQAAAAAAAAACAAAAcAIAAAQAAAAQAAAA4AAAAE"
+      "ABAABAAQAAuAEAAEACAABoAgAAaAIAAHACAABEYXRhAHNlcmlhbGl6YXRpb24ATWFwAGNvbnRhaW5lcnMARmlsdGVyZWRJbnN0YW5jZXMASW1wbA"
+      "BOYW1lAERlc2NyaXB0aW9uAE1DRENNb2RlAGludGVybmFsLmNvZGVjb3YAaW50MzIuRGF0YQBpbnQzMgBVTktOT1dOAEtlZXBMb2NhbFRlc3RJbm"
+      "ZvUmVmcwBDb2RlQ292RGF0YUdyb3VwAFNsQ292LnJlc3VsdHMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAADAAAAAAAAAAAAAAAKAAAACQAAAA"
+      "AAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAAoAAAAPAAAAAAAAAAAAAAAQAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQAAAA"
+      "AAAAAAAAAAAAAAAAEAAAAEAAAAAQAAAAAAAAAAAAAAAAAAAAIAAAABAAAABAAAAAAAAAAAAAAAAAAAAAMAAAADAAAAAgAAAAAAAAAAAAAAAAAAAA"
+      "QAAAACAAAAAAAAAAAAAAADAAAAAQAAAAEAAAABAAAABQAAAAEAAAACAAAABgAAAAEAAAAHAAAAAQAAAAIAAAABAAAAAAAAAAQAAAAHAAAAAQAAAA"
+      "MAAAAIAAAAAQAAAAQAAAAJAAAAAQAAAAYAAAAOAAAAAgAAAAAAAAAAAAAAAQAAAAsAAAABAAAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+      "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAADgAAAHgBAAAGAAAACAAAAAIAAAAAAAAABQAAAAgAAAABAAAAAQAAAAEAAAAAAAAABQAEAA"
+      "sAAAABAAAANwAAAGtleXMAAAAAAAAAdmFsdWVzAAAAAAB1bmlmb3JtaXR5AGtleVR5cGUAAAAAdmFsdWVUeXBlAAAADgAAACgAAAAGAAAACAAAAA"
+      "EAAAAAAAAABQAAAAgAAAABAAAAAAAAAAEAAAAAAAAADgAAACgAAAAGAAAACAAAAAEAAAAAAAAABQAAAAgAAAABAAAAAAAAAAEAAAAAAAAADgAAAD"
+      "AAAAAGAAAACAAAAAkCAAAAAAAABQAAAAgAAAABAAAAAQAAAAEAAAAAAAAAAgABAAAAAAAOAAAAMAAAAAYAAAAIAAAABAAAAAAAAAAFAAAACAAAAA"
+      "EAAAAEAAAAAQAAAAAAAAAQAAQAY2hhcg4AAAAwAAAABgAAAAgAAAAEAAAAAAAAAAUAAAAIAAAAAQAAAAMAAAABAAAAAAAAABAAAwBhbnkADgAAAE"
+      "gAAAAGAAAACAAAAA0AAAAAAAAABQAAAAgAAAAGAAAAAQAAAAEAAAAAAAAABgAAABgAAAAAAADdAgAAAAEAAAABAAAAAgAAAAEAAAAOAAAAKAAAAA"
+      "YAAAAIAAAAAQAAAAAAAAAFAAAACAAAAAAAAAAAAAAAAQAAAAAAAAAOAAAAMAAAAAYAAAAIAAAABAAAAAAAAAAFAAAACAAAAAAAAAAAAAAAAQAAAA"
+      "AAAAAQAAAAAAAAAA4AAAAwAAAABgAAAAgAAAAEAAAAAAAAAAUAAAAIAAAAAAAAAAAAAAABAAAAAAAAABAAAAAAAAAADgAAADAAAAAGAAAACAAAAA"
+      "wAAAAAAAAABQAAAAgAAAABAAAAAQAAAAEAAAAAAAAABQAEAAAAAAAOAAAAYAIAAAYAAAAIAAAAAgAAAAAAAAAFAAAACAAAAAEAAAABAAAAAQAAAA"
+      "AAAAAFAAQAFwAAAAEAAACKAAAARW51bWVyYXRpb25JbnN0YW5jZVRhZwBDbGFzc05hbWUAAAAAAAAAAAAAAAAAAFZhbHVlTmFtZXMAAAAAAAAAAA"
+      "AAAAAAVmFsdWVzAAAAAAAAAAAAAAAAAAAAAABWYWx1ZUluZGljZXMAAAAAAAAAAAAAAEJ1aWx0aW5DbGFzc05hbWUAAAAAAAAAAAAAAAAADgAAAD"
+      "AAAAAGAAAACAAAAA0AAAAAAAAABQAAAAgAAAABAAAAAQAAAAEAAAAAAAAABgAEAAAAAN0OAAAAMAAAAAYAAAAIAAAADQAAAAAAAAAFAAAACAAAAA"
+      "EAAAABAAAAAQAAAAAAAAAGAAQAAgAAAA4AAAAwAAAABgAAAAgAAAANAAAAAAAAAAUAAAAIAAAAAQAAAAEAAAABAAAAAAAAAAYABAANAAAADgAAAH"
+      "gAAAAGAAAACAAAAAEAAAAAAAAABQAAAAgAAAABAAAAAQAAAAEAAAAAAAAADgAAAEgAAAAGAAAACAAAAA0AAAAAAAAABQAAAAgAAAAGAAAAAQAAAA"
+      "EAAAAAAAAABgAAABgAAAAAAADdAgAAAAEAAAABAAAABAAAAAIAAAAOAAAAMAAAAAYAAAAIAAAADQAAAAAAAAAFAAAACAAAAAEAAAABAAAAAQAAAA"
+      "AAAAAGAAQAAAAAAA4AAAAwAAAABgAAAAgAAAANAAAAAAAAAAUAAAAIAAAAAQAAAAEAAAABAAAAAAAAAAYABAADAAAADgAAAEgAAAAGAAAACAAAAA"
+      "0AAAAAAAAABQAAAAgAAAAGAAAAAQAAAAEAAAAAAAAABgAAABgAAAAAAADdAgAAAAEAAAABAAAAAwAAAAQAAAAOAAAAqAEAAAYAAAAIAAAAAQAAAA"
+      "AAAAAFAAAACAAAAAYAAAABAAAAAQAAAAAAAAAOAAAAOAAAAAYAAAAIAAAAAgAAAAAAAAAFAAAACAAAAAEAAAAAAAAAAQAAAAAAAAAFAAQAAQAAAA"
+      "EAAAAAAAAADgAAADgAAAAGAAAACAAAAAIAAAAAAAAABQAAAAgAAAABAAAAAAAAAAEAAAAAAAAABQAEAAEAAAABAAAAAAAAAA4AAAA4AAAABgAAAA"
+      "gAAAACAAAAAAAAAAUAAAAIAAAAAQAAAAAAAAABAAAAAAAAAAUABAABAAAAAQAAAAAAAAAOAAAAOAAAAAYAAAAIAAAAAgAAAAAAAAAFAAAACAAAAA"
+      "EAAAAAAAAAAQAAAAAAAAAFAAQAAQAAAAEAAAAAAAAADgAAADgAAAAGAAAACAAAAAIAAAAAAAAABQAAAAgAAAABAAAAAAAAAAEAAAAAAAAABQAEAA"
+      "EAAAABAAAAAAAAAA4AAAA4AAAABgAAAAgAAAACAAAAAAAAAAUAAAAIAAAAAQAAAAAAAAABAAAAAAAAAAUABAABAAAAAQAAAAAAAAAOAAAASAAAAA"
+      "YAAAAIAAAADAAAAAAAAAAFAAAACAAAAAYAAAABAAAAAQAAAAAAAAAFAAAAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAwAgAABgAAAA"
+      "gAAAABAAAAAAAAAAUAAAAIAAAABgAAAAEAAAABAAAAAAAAAA4AAAA4AAAABgAAAAgAAAACAAAAAAAAAAUAAAAIAAAAAQAAAAAAAAABAAAAAAAAAA"
+      "UABAABAAAAAQAAAAAAAAAOAAAAOAAAAAYAAAAIAAAAAgAAAAAAAAAFAAAACAAAAAEAAAAAAAAAAQAAAAAAAAAFAAQAAQAAAAEAAAAAAAAADgAAAI"
+      "AAAAAGAAAACAAAAAIAAAAAAAAABQAAAAgAAAABAAAAAQAAAAEAAAAAAAAABQAEAAsAAAABAAAACwAAAGludDMyLkRhdGEAAAAAAAAOAAAAMAAAAA"
+      "YAAAAIAAAADAAAAAAAAAAFAAAACAAAAAAAAAAAAAAAAQAAAAAAAAAFAAAAAAAAAA4AAAB4AAAABgAAAAgAAAACAAAAAAAAAAUAAAAIAAAAAQAAAA"
+      "EAAAABAAAAAAAAAAUABAAFAAAAAQAAAAUAAABEYXRhAAAAAA4AAAAwAAAABgAAAAgAAAAMAAAAAAAAAAUAAAAIAAAAAAAAAAAAAAABAAAAAAAAAA"
+      "UAAAAAAAAADgAAADgAAAAGAAAACAAAAAIAAAAAAAAABQAAAAgAAAABAAAAAAAAAAEAAAAAAAAABQAEAAEAAAABAAAAAAAAAA4AAAA4AAAABgAAAA"
+      "gAAAACAAAAAAAAAAUAAAAIAAAAAQAAAAAAAAABAAAAAAAAAAUABAABAAAAAQAAAAAAAAAOAAAAiAAAAAYAAAAIAAAACQAAAAAAAAAFAAAACAAAAA"
+      "EAAABYAAAAAQAAAAAAAAACAAAAWAAAAAABSU0AAAAADgAAAEgAAAAGAAAACAAAAAIAAAAAAAAABQAAAAgAAAABAAAAAQAAAAEAAAAAAAAABQAEAA"
+      "UAAAABAAAABQAAAE1DT1MAAAAADgAAAAAAAAA=\""
+    }
+    traceOn		    1
+    traceData {
+      decision		      "100 M14x3[4 0 2 0 2 0 18 3 2 0 2 0 14 4 4 0 2 0 2 0 18 3 2 0 2 0 14 4 4 0 2 0 2 0 15 4 2 0 2 0 "
+      "5 10]"
+    }
+    testRunInfo		    "100 S'runId','runName','testId'{{M[0],T\"\",M[]}}"
+    aggregatedTestInfo	    "100 S1x3'uniqueId','analyzedModel','description','date','testRunInfo'{{T\"d5eeac3a-89a0-43"
+    "85-8470-86a84f7800ca\",T\"SR_Latch_Harness/SR_Latch\",T\"\",T\"14-Dec-2026 13:32:14\",S'runId','runName','testId'{"
+    "{T\"aa6cd3af-76a5-4e1e-b223-a6b302c90574\",T\"SR_Init0_SetHoldReset\",T\"9e859255-ab50-457f-ba92-6f63804c107c\"}}}"
+    ",{T\"72e799b4-2430-42bf-a40b-d39e5b071d1c\",T\"SR_Latch_Harness/SR_Latch\",T\"\",T\"14-Dec-2026 13:32:14\",S'runId"
+    "','runName','testId'{{T\"7d14a018-4391-4e8b-b858-33d144bc0c03\",T\"SR_Init1_SetHoldReset\",T\"06b8edee-eb9d-4540-9"
+    "e7d-d93bf2d2ad01\"}}},{T\"0610aea3-4e87-44a1-b03e-d310fc45a264\",T\"SR_Latch_Harness/SR_Latch\",T\"\",T\"14-Dec-20"
+    "26 13:32:15\",S'runId','runName','testId'{{T\"4930a2ff-7cf6-4b85-a337-7bde59473076\",T\"SR_ResetDominant\",T\"b4e6"
+    "ef44-7aa2-4349-88f5-95db38bc141e\"}}}}"
+    reqTestMapInfo	    "100 S'Requirement','ImplementLink','VerifyLink','ModelItem','Test','Simulation','modelItemMap'"
+    "{{S1x26'Label','URL','ImplementInd','VerifyInd','FullID'{{T\"BMS 主状态机应使用 `VCUReq` 选择 `Standby` ("
+    "`0`)、`Run` (`1`) 或 `Charge` (`2`) 运行。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateM"
+    "achine_Requirements.slreqx','1','')\",M[],M1x3[2 12 32],T\"BMS_Core_MainStateMachine_Requirements:#1\"},{T\"BMS 主"
+    "状态机应使用 `VCUReqValid` 和 `SensorDataValid` 拒绝缺少有效通信和有效传感器数据支持的请"
+    "求。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','2','')\",M[]"
+    ",M1x5[18 20 23 49 64],T\"BMS_Core_MainStateMachine_Requirements:#2\"},{T\"BMS 主状态机应将 `HVReady` 作为高"
+    "压系统已具备 Run 或 Charge 运行条件的唯一指示。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BM"
+    "S_Core_MainStateMachine_Requirements.slreqx','3','')\",M[],M1x5[8 13 28 54 58],T\"BMS_Core_MainStateMachine_Requir"
+    "ements:#3\"},{T\"BMS 主状态机应通过 `BMSState` 上报当前状态，并应保证同一时刻仅有一个主"
+    "状态处于激活状态。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements."
+    "slreqx','4','')\",M[],M1x4[3 7 9 26],T\"BMS_Core_MainStateMachine_Requirements:#4\"},{T\"当 BMS 应用初始化时"
+    "，BMS 应在一个 100 ms 控制周期后进入 `Standby`，并应通过 `HVCloseReq=false` 和 `HVOpenReq=true` "
+    "请求断开高压。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx"
+    "','5','')\",M[],M1x2[1 6],T\"BMS_Core_MainStateMachine_Requirements:#5\"},{T\"当 `VCUReqValid=false` 时，BMS 应"
+    "保持或返回 `Standby`，且不应进入 `Run` 或 `Charge`。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','B"
+    "MS_Core_MainStateMachine_Requirements.slreqx','6','')\",M[],M1x2[17 19],T\"BMS_Core_MainStateMachine_Requirements:"
+    "#6\"},{T\"处于 `Standby` 时，BMS 应保持 `ChgReqCurr=0` 和 `ChgDone=false`。\",T\"matlab:rmi.navigate('lin"
+    "ktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','7','')\",M[],M1x2[4 21],T\"BMS_Core_MainStateMac"
+    "hine_Requirements:#7\"},{T\"处于 `Standby` 时，仅当 `VCUReqValid=true`、`FatalFlt=false` 且允许 Run 或 "
+    "Charge 运行时，BMS 才应请求建立高压。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainSta"
+    "teMachine_Requirements.slreqx','8','')\",M[],M1x2[10 29],T\"BMS_Core_MainStateMachine_Requirements:#8\"},{T\"当 V"
+    "CU 请求 Run，且 `VCUReqValid=true`、`FatalFlt=false`、`HVReady=true` 且高压重开锁未激活时，BMS 应"
+    "迁移到 `Run`。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','"
+    "9','')\",M[],M[14],T\"BMS_Core_MainStateMachine_Requirements:#9\"},{T\"处于 `Run` 时，BMS 应保持 `HVCloseRe"
+    "q=false`、`HVOpenReq=false`、`ChgReqCurr=0` 和 `ChgDone=false`。\",T\"matlab:rmi.navigate('linktype_rmi_slreq'"
+    ",'BMS_Core_MainStateMachine_Requirements.slreqx','10','')\",M[],M1x2[11 15],T\"BMS_Core_MainStateMachine_Requireme"
+    "nts:#10\"},{T\"当处于 `Run` 时收到 Standby 请求、Charge 请求或 `VCUReqValid=false`，BMS 应迁移到 "
+    "`Standby` 并请求断开高压。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requir"
+    "ements.slreqx','11','')\",M[],M1x2[22 24],T\"BMS_Core_MainStateMachine_Requirements:#11\"},{T\"当 VCU 请求 Char"
+    "ge，且 `VCUReqValid=true`、`FatalFlt=false`、`ChgStartEnable=true`、`HVReady=true` 且高压重开锁未激活"
+    "时，BMS 应迁移到 `Charge`。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requir"
+    "ements.slreqx','12','')\",M[],M1x3[30 31 33],T\"BMS_Core_MainStateMachine_Requirements:#12\"},{T\"当 BMS 进入 `"
+    "Charge` 时，应将 `ChgReqCurr` 初始化为 `0 A`，并在进入 CC 或 CV 充电前保持一个 100 ms 控制周"
+    "期的充电初始化状态。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requiremen"
+    "ts.slreqx','13','')\",M[],M1x2[34 37],T\"BMS_Core_MainStateMachine_Requirements:#13\"},{T\"当最高单体电压 `"
+    "CellVoltMax` 低于 `cal_ChgCVVoltThd` (`4.1 V`) 时，BMS 应进入恒流充电，并请求 `cal_ChgCCCurr` (`10 "
+    "A`)。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','14','')\",M["
+    "],M[35],T\"BMS_Core_MainStateMachine_Requirements:#14\"},{T\"当 `CellVoltMax` 达到或超过 `cal_ChgCVVoltThd` "
+    "(`4.1 V`) 时，BMS 应进入恒压充电，并按照高于 `cal_ChgCVVoltThd` 的电压误差乘以 `cal_ChgCVGai"
+    "n` (`10 A/V`) 来降低 `ChgReqCurr`。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_R"
+    "equirements.slreqx','15','')\",M[],M1x2[38 39],T\"BMS_Core_MainStateMachine_Requirements:#15\"},{T\"充电期间，"
+    "BMS 应将 `ChgReqCurr` 限制在 `0 A` 至 `cal_ChgCurrMax` (`20 A`) 的范围内。\",T\"matlab:rmi.navigate('li"
+    "nktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','16','')\",M[],M1x3[68 69 70],T\"BMS_Core_MainSt"
+    "ateMachine_Requirements:#16\"},{T\"处于 `Charge` 时，BMS 应保持 `HVCloseReq=false` 和 `HVOpenReq=false`。"
+    "\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','17','')\",M[],M1x2"
+    "[36 40],T\"BMS_Core_MainStateMachine_Requirements:#17\"},{T\"当 VCU 请求 Standby、请求 Run、出现 `VCUReqV"
+    "alid=false` 或 `ChgDone=true` 时，BMS 应退出 `Charge`，将 `ChgReqCurr=0`，并迁移到 `Standby`。\",T\""
+    "matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','18','')\",M[],M1x5[41 45"
+    " 46 47 48],T\"BMS_Core_MainStateMachine_Requirements:#18\"},{T\"当 `cal_ChgTermFactor` 大于零，且 `ChgReqCur"
+    "r` 保持小于或等于 `cal_ChgCCCurr / cal_ChgTermFactor` 至少 `cal_ChgTermTime` (`5 s`) 时，BMS 应进入 "
+    "`Charge_Complete` 并设置 `ChgDone=true`。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMac"
+    "hine_Requirements.slreqx','19','')\",M[],M1x2[42 71],T\"BMS_Core_MainStateMachine_Requirements:#19\"},{T\"若在 `"
+    "Standby`、`Run` 或 `Charge` 中 `FatalFlt=true`，BMS 应迁移到 `Error`，设置 `HVCloseReq=false`、`HVOpen"
+    "Req=true` 和 `ChgReqCurr=0`。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requireme"
+    "nts.slreqx','20','')\",M[],M1x3[50 52 56],T\"BMS_Core_MainStateMachine_Requirements:#20\"},{T\"处于 `Error` 时，"
+    "BMS 应锁存故障状态，直到 `ResetReq=true`、`FatalFlt=false` 且 `SensorDataValid=true`。\",T\"matlab:rm"
+    "i.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','21','')\",M[],M1x4[60 62 63 65],T"
+    "\"BMS_Core_MainStateMachine_Requirements:#21\"},{T\"当 Error 复位条件全部满足时，BMS 应迁移到 `Stan"
+    "dby`，并保持所有高压命令处于安全断开状态。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','BMS_C"
+    "ore_MainStateMachine_Requirements.slreqx','22','')\",M[],M[66],T\"BMS_Core_MainStateMachine_Requirements:#22\"},{T"
+    "\"处于 `Error` 时，BMS 不应请求闭合高压，也不应输出非零充电电流。\",T\"matlab:rmi.navigat"
+    "e('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','23','')\",M[],M1x7[51 53 55 57 59 61 67],T"
+    "\"BMS_Core_MainStateMachine_Requirements:#23\"},{T\"BMS 不应同时上报 `Run` 和 `Charge`。\",T\"matlab:rmi.n"
+    "avigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','24','')\",M[],M1x2[25 43],T\"BMS_Cor"
+    "e_MainStateMachine_Requirements:#24\"},{T\"当 BMS 退出 `Run` 或 `Charge` 后，应要求高压管理器上报 "
+    "`HVReady=false`，之后才允许再次迁移到 Run 或 Charge。\",T\"matlab:rmi.navigate('linktype_rmi_slreq','"
+    "BMS_Core_MainStateMachine_Requirements.slreqx','25','')\",M[],M1x3[16 27 44],T\"BMS_Core_MainStateMachine_Requirem"
+    "ents:#25\"},{T\"BMS 不得在同一个控制周期内同时置位 `HVCloseReq=true` 和 `HVOpenReq=true`。\",T\"m"
+    "atlab:rmi.navigate('linktype_rmi_slreq','BMS_Core_MainStateMachine_Requirements.slreqx','26','')\",M[],M[5],T\"BMS"
+    "_Core_MainStateMachine_Requirements:#26\"}},M[],S1x71'RequirementIdx','TestIdx'{{M[5],M[1]},{M[1],M[1]},{M[4],M[1]"
+    "},{M[7],M[1]},{M[26],M[1]},{M[5],M[2]},{M[4],M[2]},{M[3],M[3]},{M[4],M[3]},{M[8],M[3]},{M[10],M[3]},{M[1],M[4]},{M"
+    "[3],M[4]},{M[9],M[4]},{M[10],M[4]},{M[25],M[4]},{M[6],M[5]},{M[2],M[5]},{M[6],M[6]},{M[2],M[6]},{M[7],M[7]},{M[11]"
+    ",M[7]},{M[2],M[8]},{M[11],M[8]},{M[24],M[9]},{M[4],M[9]},{M[25],M[9]},{M[3],M[10]},{M[8],M[10]},{M[12],M[11]},{M[1"
+    "2],M[12]},{M[1],M[13]},{M[12],M[13]},{M[13],M[13]},{M[14],M[13]},{M[17],M[13]},{M[13],M[14]},{M[15],M[14]},{M[15],"
+    "M[15]},{M[17],M[15]},{M[18],M[16]},{M[19],M[16]},{M[24],M[17]},{M[25],M[17]},{M[18],M[18]},{M[18],M[19]},{M[18],M["
+    "20]},{M[18],M[21]},{M[2],M[21]},{M[20],M[22]},{M[23],M[22]},{M[20],M[23]},{M[23],M[23]},{M[3],M[24]},{M[23],M[24]}"
+    ",{M[20],M[25]},{M[23],M[25]},{M[3],M[26]},{M[23],M[26]},{M[21],M[27]},{M[23],M[27]},{M[21],M[28]},{M[21],M[29]},{M"
+    "[2],M[29]},{M[21],M[30]},{M[22],M[30]},{M[23],M[30]},{M[16],M[31]},{M[16],M[32]},{M[16],M[33]},{M[19],M[34]}},M[],"
+    "S1x34'Label','VerifyInd','SimulationInd','URL'{{T\"BMS_Core_StateMachineTests:??\",M1x5[1 2 3 4 5],M[],T\"matlab:r"
+    "mitmnavigate('BMS_Core_StateMachineTests.mldatx','41c5641a-bb23-43e4-a402-da10880c1e9b');\"},{T\"BMS_Core_StateMac"
+    "hineTests:??\",M1x2[6 7],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','a72316d9-2a38-450b-9030-"
+    "4da7d39e2f2d');\"},{T\"BMS_Core_StateMachineTests:??\",M1x4[8 9 10 11],M[],T\"matlab:rmitmnavigate('BMS_Core_State"
+    "MachineTests.mldatx','24816de8-a8a5-4d23-93db-8572508b43e3');\"},{T\"BMS_Core_StateMachineTests:??\",M1x5[12 13 14"
+    " 15 16],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','ca37b51d-7721-4cb7-8e36-fe3d48b44bf1');\""
+    "},{T\"BMS_Core_StateMachineTests:??\",M1x2[17 18],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx',"
+    "'5ad12cc8-d3ae-4b8d-85ea-a9fa83728745');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[19 20],M[],T\"matlab:rmitmnav"
+    "igate('BMS_Core_StateMachineTests.mldatx','83586f5e-6add-474c-8ee3-f7cd692888eb');\"},{T\"BMS_Core_StateMachineTes"
+    "ts:??\",M1x2[21 22],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','59b65539-ea0b-44c1-9e40-b03fb"
+    "e52d5e5');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[23 24],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTe"
+    "sts.mldatx','25f48e95-fd51-4ee1-a137-e18803df019c');\"},{T\"BMS_Core_StateMachineTests:??\",M1x3[25 26 27],M[],T\""
+    "matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','3e4ee8bb-287c-428e-b288-90418fe386c5');\"},{T\"BMS_Core_"
+    "StateMachineTests:??\",M1x2[28 29],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','72d53ced-1b3a-"
+    "4f6d-8395-1662b6861a70');\"},{T\"BMS_Core_StateMachineTests:??\",M[30],M[],T\"matlab:rmitmnavigate('BMS_Core_State"
+    "MachineTests.mldatx','2a572133-2f35-4a97-85af-cfb08e9d1377');\"},{T\"BMS_Core_StateMachineTests:??\",M[31],M[],T\""
+    "matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','9a492399-75fc-492b-8504-5875949fe287');\"},{T\"BMS_Core_"
+    "StateMachineTests:??\",M1x5[32 33 34 35 36],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','e6f40"
+    "f66-96d3-45e0-a5c6-aa672f7f72d1');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[37 38],M[],T\"matlab:rmitmnavigate("
+    "'BMS_Core_StateMachineTests.mldatx','fc8b0b04-d795-438e-8a66-502efc6771f3');\"},{T\"BMS_Core_StateMachineTests:??\""
+    ",M1x2[39 40],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','6a96308a-65d5-42e9-9bcd-f5dc1443cae2"
+    "');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[41 42],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mld"
+    "atx','f127a41a-b939-434c-b618-c12c3fc63170');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[43 44],M[],T\"matlab:rmi"
+    "tmnavigate('BMS_Core_StateMachineTests.mldatx','02f56eda-4cef-419d-ae0c-cadf6e0e3c7a');\"},{T\"BMS_Core_StateMachi"
+    "neTests:??\",M[45],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','5abf2f15-2714-4d14-8c9a-a2742b"
+    "723ba9');\"},{T\"BMS_Core_StateMachineTests:??\",M[46],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mld"
+    "atx','bbe6536a-a822-47da-969d-44a0e1051f61');\"},{T\"BMS_Core_StateMachineTests:??\",M[47],M[],T\"matlab:rmitmnavi"
+    "gate('BMS_Core_StateMachineTests.mldatx','4e10f676-132e-43c6-b66d-efa130be4ac3');\"},{T\"BMS_Core_StateMachineTest"
+    "s:??\",M1x2[48 49],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','a5b09efe-125b-4b4e-9c58-83ae07"
+    "a6f0f9');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[50 51],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTes"
+    "ts.mldatx','6aa6f3aa-d8eb-4040-b64b-df0ed3641f71');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[52 53],M[],T\"matl"
+    "ab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','8a18b682-3f1e-4c5f-943f-2fb7edf9254d');\"},{T\"BMS_Core_Stat"
+    "eMachineTests:??\",M1x2[54 55],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','74f48b83-19b2-405f"
+    "-ae65-0e58dd391bb7');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[56 57],M[],T\"matlab:rmitmnavigate('BMS_Core_Sta"
+    "teMachineTests.mldatx','1e789a72-dc79-40bf-9fcb-fcb9e300b68d');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2[58 59]"
+    ",M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','c5956e0b-dfd3-42e4-986c-0c9b5f5ca8d2');\"},{T\"B"
+    "MS_Core_StateMachineTests:??\",M1x2[60 61],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','6be6aa"
+    "d9-c80d-4e72-b4b6-22fa93a0a6af');\"},{T\"BMS_Core_StateMachineTests:??\",M[62],M[],T\"matlab:rmitmnavigate('BMS_Co"
+    "re_StateMachineTests.mldatx','f7476d99-4241-4005-9b5e-7dc73689f41e');\"},{T\"BMS_Core_StateMachineTests:??\",M1x2["
+    "63 64],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','0f89ef35-30cc-47c3-b0fd-7bdf68b84610');\"}"
+    ",{T\"BMS_Core_StateMachineTests:??\",M1x3[65 66 67],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx"
+    "','aab8f58c-da38-4dac-b653-8186e06d98e7');\"},{T\"BMS_Core_StateMachineTests:??\",M[68],M[],T\"matlab:rmitmnavigat"
+    "e('BMS_Core_StateMachineTests.mldatx','3a6d5ebb-8a33-4023-89d9-fdb567f75f68');\"},{T\"BMS_Core_StateMachineTests:?"
+    "?\",M[69],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','7ced1c77-02cc-4751-9247-8f315cbba7ad');"
+    "\"},{T\"BMS_Core_StateMachineTests:??\",M[70],M[],T\"matlab:rmitmnavigate('BMS_Core_StateMachineTests.mldatx','3a7"
+    "ebe17-08e7-4486-bb74-4692875f9f36');\"},{T\"BMS_Core_StateMachineTests:??\",M[71],M[],T\"matlab:rmitmnavigate('BMS"
+    "_Core_StateMachineTests.mldatx','57401ba8-8466-40da-a65c-106bfe91969c');\"}},M[],M[]}}"
+    testobjectives	    [0 0 0 0 0 0 0 0 0 0 0 0 0 4]
+    mcdcMode		    1
+    isDerived		    1
+    covSFcnEnable	    1
+  }
+  metricdata {
+    id			    4
+    metricenumValue	    14
+    metricName		    "cvmetric_Structural_block"
+    data {
+      rawdata		      "100 M27x1[5 0 1 0 1 0 61 1 0 1 0 51 1 0 1 0 61 1 0 1 0 3 1 0 1 0 3]"
+    }
+    trace {
+      rawdata		      "100 M27x3[5 0 1 0 1 0 21 1 0 1 0 18 1 0 1 0 21 1 0 1 0 1 1 0 1 0 1 5 0 1 0 1 0 21 1 0 1 0 18 1 0"
+      " 1 0 21 1 0 1 0 1 1 0 1 0 1 5 0 1 0 1 0 19 1 0 1 0 15 1 0 1 0 19 1 0 1 0 1 1 0 1 0 1]"
+    }
+  }
+  typename {
+    id			    5
+    type		    "Switch"
+  }
+  typename {
+    id			    6
+    type		    "Delay"
+  }
+  slsfobj {
+    id			    7
+    name		    "SR_Latch"
+    origin		    SIMULINK_OBJ
+    modelcov		    1
+    treeNode		    [0 8 0 0]
+    metricFlags		    16465
+    metrics		    [13 14 15 16]
+    cvChecksum {
+      u1		      601626370
+      u2		      3819996060
+      u3		      792685248
+      u4		      3473183008
+    }
+    cvStructuralChecksum    [601626370 3819996060 792685248 3473183008]
+  }
+  slsfobj {
+    id			    8
+    name		    "Switch"
+    origin		    SIMULINK_OBJ
+    slBlckType		    5
+    modelcov		    1
+    treeNode		    [7 0 0 9]
+    metricFlags		    16465
+    metrics		    [17 18 19 20]
+    cvChecksum {
+      u1		      380529366
+      u2		      3131707554
+      u3		      1898413527
+      u4		      3527332759
+    }
+    cvStructuralChecksum    [380529366 3131707554 1898413527 3527332759]
+  }
+  slsfobj {
+    id			    9
+    name		    "Switch1"
+    origin		    SIMULINK_OBJ
+    slBlckType		    5
+    modelcov		    1
+    treeNode		    [7 0 8 10]
+    metricFlags		    16465
+    metrics		    [27 28 29 30]
+    cvChecksum {
+      u1		      380529366
+      u2		      3131707554
+      u3		      1898413527
+      u4		      3527332759
+    }
+    cvStructuralChecksum    [380529366 3131707554 1898413527 3527332759]
+  }
+  slsfobj {
+    id			    10
+    name		    "Delay One Step"
+    origin		    SIMULINK_OBJ
+    slBlckType		    6
+    modelcov		    1
+    treeNode		    [7 0 9 11]
+    metricFlags		    16400
+    metrics		    [37 38]
+    cvChecksum {
+      u1		      2747206907
+      u2		      2265782585
+      u3		      3776497572
+      u4		      760541509
+    }
+    cvStructuralChecksum    [2747206907 2265782585 3776497572 760541509]
+  }
+  slsfobj {
+    id			    11
+    name		    "Constant"
+    origin		    SIMULINK_OBJ
+    modelcov		    1
+    treeNode		    [7 0 10 12]
+    metricFlags		    16400
+    metrics		    [41 42]
+    cvChecksum {
+      u1		      263423107
+      u2		      1317515632
+      u3		      6495393
+      u4		      4214387966
+    }
+    cvStructuralChecksum    [263423107 1317515632 6495393 4214387966]
+  }
+  slsfobj {
+    id			    12
+    name		    "Constant1"
+    origin		    SIMULINK_OBJ
+    modelcov		    1
+    treeNode		    [7 0 11 0]
+    metricFlags		    16400
+    metrics		    [45 46]
+    cvChecksum {
+      u1		      263423107
+      u2		      1317515632
+      u3		      6495393
+      u4		      4214387966
+    }
+    cvStructuralChecksum    [263423107 1317515632 6495393 4214387966]
+  }
+  metric {
+    id			    13
+    dataIdx		    [0 -1]
+    justifiedDataIdx	    [1 0]
+    dataCnt		    [4 0 -1 -1]
+    dataWidth		    15
+  }
+  metric {
+    id			    14
+  }
+  metric {
+    id			    15
+    dataCnt		    [3 1 0 0]
+  }
+  metric {
+    id			    16
+    dataIdx		    [0 -1]
+    justifiedDataIdx	    [1 0]
+    dataCnt		    [5 0 -1 -1]
+    dataWidth		    28
+  }
+  metric {
+    id			    17
+    baseObjs		    [21]
+    dataIdx		    [4 2]
+    justifiedDataIdx	    [5 3]
+    dataCnt		    [2 2 -1 -1]
+    dataWidth		    7
+  }
+  sigranger {
+    id			    18
+    modelcov		    1
+    slsfobj		    8
+    cov			    [0 1 1 1 0]
+  }
+  metric {
+    id			    19
+    dataCnt		    [1 1 0 0]
+  }
+  metric {
+    id			    20
+    baseObjs		    [25]
+    dataIdx		    [4 2]
+    justifiedDataIdx	    [5 3]
+    dataCnt		    [1 1 -1 -1]
+    dataWidth		    6
+  }
+  decision {
+    id			    21
+    modelcov		    1
+    slsfobj		    8
+    descriptor		    22
+    outMsgs		    [23 24]
+    dc			    [2 0 6 0]
+  }
+  message {
+    id			    22
+    keyNum		    120
+    startChar		    -1
+  }
+  message {
+    id			    23
+    keyNum		    131
+    startChar		    -1
+  }
+  message {
+    id			    24
+    keyNum		    130
+    startChar		    -1
+  }
+  decision {
+    id			    25
+    modelcov		    1
+    slsfobj		    8
+    relopChkExprIdx	    -1
+    descriptor		    26
+    dc			    [1 0 6 0]
+  }
+  message {
+    id			    26
+    keyNum		    24
+    txtParams		    "executed"
+    startChar		    -1
+  }
+  metric {
+    id			    27
+    baseObjs		    [31]
+    dataIdx		    [10 8]
+    justifiedDataIdx	    [11 9]
+    dataCnt		    [2 2 -1 -1]
+    dataWidth		    7
+  }
+  sigranger {
+    id			    28
+    modelcov		    1
+    slsfobj		    9
+    cov			    [2 1 1 1 0]
+  }
+  metric {
+    id			    29
+    dataCnt		    [1 1 0 0]
+  }
+  metric {
+    id			    30
+    baseObjs		    [35]
+    dataIdx		    [9 7]
+    justifiedDataIdx	    [10 8]
+    dataCnt		    [1 1 -1 -1]
+    dataWidth		    6
+  }
+  decision {
+    id			    31
+    modelcov		    1
+    slsfobj		    9
+    descriptor		    32
+    outMsgs		    [33 34]
+    dc			    [2 0 12 0]
+  }
+  message {
+    id			    32
+    keyNum		    120
+    startChar		    -1
+  }
+  message {
+    id			    33
+    keyNum		    131
+    startChar		    -1
+  }
+  message {
+    id			    34
+    keyNum		    130
+    startChar		    -1
+  }
+  decision {
+    id			    35
+    modelcov		    1
+    slsfobj		    9
+    relopChkExprIdx	    -1
+    descriptor		    36
+    dc			    [1 0 11 0]
+  }
+  message {
+    id			    36
+    keyNum		    24
+    txtParams		    "executed"
+    startChar		    -1
+  }
+  sigranger {
+    id			    37
+    modelcov		    1
+    slsfobj		    10
+    cov			    [4 1 1 1 0]
+  }
+  metric {
+    id			    38
+    baseObjs		    [39]
+    dataIdx		    [14 12]
+    justifiedDataIdx	    [15 13]
+    dataCnt		    [1 1 -1 -1]
+    dataWidth		    6
+  }
+  decision {
+    id			    39
+    modelcov		    1
+    slsfobj		    10
+    relopChkExprIdx	    -1
+    descriptor		    40
+    dc			    [1 0 16 0]
+  }
+  message {
+    id			    40
+    keyNum		    24
+    txtParams		    "executed"
+    startChar		    -1
+  }
+  sigranger {
+    id			    41
+    modelcov		    1
+    slsfobj		    11
+    cov			    [6 1 1 1 0]
+  }
+  metric {
+    id			    42
+    baseObjs		    [43]
+    dataIdx		    [19 17]
+    justifiedDataIdx	    [20 18]
+    dataCnt		    [1 1 -1 -1]
+    dataWidth		    6
+  }
+  decision {
+    id			    43
+    modelcov		    1
+    slsfobj		    11
+    relopChkExprIdx	    -1
+    descriptor		    44
+    dc			    [1 0 21 0]
+  }
+  message {
+    id			    44
+    keyNum		    24
+    txtParams		    "executed"
+    startChar		    -1
+  }
+  sigranger {
+    id			    45
+    modelcov		    1
+    slsfobj		    12
+    cov			    [8 1 1 1 0]
+  }
+  metric {
+    id			    46
+    baseObjs		    [47]
+    dataIdx		    [24 22]
+    justifiedDataIdx	    [25 23]
+    dataCnt		    [1 1 -1 -1]
+    dataWidth		    6
+  }
+  decision {
+    id			    47
+    modelcov		    1
+    slsfobj		    12
+    relopChkExprIdx	    -1
+    descriptor		    48
+    dc			    [1 0 26 0]
+  }
+  message {
+    id			    48
+    keyNum		    24
+    txtParams		    "executed"
+    startChar		    -1
+  }
+}

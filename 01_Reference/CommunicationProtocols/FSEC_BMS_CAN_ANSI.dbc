@@ -1,4 +1,4 @@
-VERSION "FSEC BMS CAN DBC v1.0 - generated 2026-12-05"
+VERSION "FSEC BMS CAN DBC v1.1 - IVT-S integrated 2026-12-07"
 
 
 NS_ :
@@ -31,7 +31,7 @@ NS_ :
 	BU_BO_REL_
 	SG_MUL_VAL_
 BS_:
-BU_: BMS HCU CCS
+BU_: BMS HCU CCS IVT_S
 BO_ 408961267 BMS_HCU_INFO: 8 BMS
  SG_ BatVoltage : 7|16@0+ (0.1,0) [0|900] "V" HCU
  SG_ BatCurrent : 23|16@0+ (0.1,-1000) [-1000|1000] "A" HCU
@@ -88,8 +88,8 @@ BO_ 409288947 BMS_HCU_ALARM: 8 BMS
  SG_ ALM_DSCH_OCT : 27|2@0+ (1,0) [0|3] "" HCU
  SG_ ALM_BSU_OFFLINE : 25|2@0+ (1,0) [0|3] "" HCU
  SG_ ALM_BSU_FAULT : 39|1@0+ (1,0) [0|1] "" HCU
- SG_ ALM_LEAK_OC : 38|1@0+ (1,0) [0|1] "" HCU
- SG_ ALM_PRECHRG_FAIL : 37|2@0+ (1,0) [0|1] "" HCU
+ SG_ ALM_LEAK_OC : 38|2@0+ (1,0) [0|3] "" HCU
+ SG_ ALM_PRECHRG_FAIL : 36|1@0+ (1,0) [0|1] "" HCU
  SG_ ALM_AUX_FAIL : 35|1@0+ (1,0) [0|1] "" HCU
  SG_ ALM_BMU_FAIL : 34|1@0+ (1,0) [0|1] "" HCU
  SG_ ALM_VCU_OFFLINE : 33|2@0+ (1,0) [0|3] "" HCU
@@ -951,7 +951,52 @@ BO_ 419385573 CCS_STATUS: 8 CCS
  SG_ ChargerInputVoltErr : 34|1@0+ (1,0) [0|1] "" BMS,HCU
  SG_ ChargerStartState : 35|1@0+ (1,0) [0|1] "" BMS,HCU
  SG_ ChargerCommTimeout : 36|1@0+ (1,0) [0|1] "" BMS,HCU
-CM_ "×ÜÏß: CAN, 250kbps, 29 Î»À©Õ¹Ö¡, Motorola ´ó¶Ë(¸ß×Ö½ÚÔÚÇ°); Î´Ê¹ÓÃ/±£Áô×Ö½ÚÖÃ 0xFF¡£½Úµã: BMS=0xF3, HCU=0x40, ³äµç»úCCS=0xE5, ¹ã²¥BCA=0x50¡£ÒÀ¾Ý¡¶¿ÆÁÐBMSÏµÍ³ÐÅÏ¢·þÎñÍ¨ÐÅÐ­ÒéV2.2¡·Óë¡¶Ìú³ÇBMSÓë³äµç»úCANÍ¨Ñ¶Ð­Òé0010 V0A¡·¡£";
+BO_ 1313 IVT_Msg_Result_I: 6 IVT_S
+ SG_ IVT_Result_I_System_Error : 15|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_I_OCS : 12|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_I_Measurement_Error : 14|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_I_Channel_Error : 13|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_ID_Result_I : 7|8@0+ (1,0) [0|0] "" BMS
+ SG_ IVT_MsgCount_Result_I : 11|4@0+ (1,0) [0|15] "" BMS
+ SG_ IVT_Result_I : 23|32@0- (1,0) [-2147483648|2147483647] "mA" BMS
+
+BO_ 1314 IVT_Msg_Result_U1: 6 IVT_S
+ SG_ IVT_Result_U1_System_Error : 15|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_U1_OCS : 12|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_U1_Measurement_Error : 14|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_U1_Channel_Error : 13|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_ID_Result_U1 : 7|8@0+ (1,0) [1|1] "" BMS
+ SG_ IVT_MsgCount_Result_U1 : 11|4@0+ (1,0) [0|15] "" BMS
+ SG_ IVT_Result_U1 : 23|32@0- (1,0) [-2147483648|2147483647] "mV" BMS
+
+BO_ 1315 IVT_Msg_Result_U2: 6 IVT_S
+ SG_ IVT_Result_U2_System_Error : 15|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_U2_OCS : 12|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_U2_Measurement_Error : 14|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_U2_Channel_Error : 13|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_ID_Result_U2 : 7|8@0+ (1,0) [2|2] "" BMS
+ SG_ IVT_MsgCount_Result_U2 : 11|4@0+ (1,0) [0|15] "" BMS
+ SG_ IVT_Result_U2 : 23|32@0- (1,0) [-2147483648|2147483647] "mV" BMS
+
+BO_ 1318 IVT_Msg_Result_W: 6 IVT_S
+ SG_ IVT_Result_W_System_Error : 15|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_W_OCS : 12|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_W_Measurement_Error : 14|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_W_Channel_Error : 13|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_ID_Result_W : 7|8@0+ (1,0) [5|5] "" BMS
+ SG_ IVT_MsgCount_Result_W : 11|4@0+ (1,0) [0|15] "" BMS
+ SG_ IVT_Result_W : 23|32@0- (1,0) [-2147483648|2147483647] "W" BMS
+
+BO_ 1319 IVT_Msg_Result_As: 6 IVT_S
+ SG_ IVT_Result_As_System_Error : 15|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_As_OCS : 12|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_As_Measurement_Error : 14|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_Result_As_Channel_Error : 13|1@0+ (1,0) [0|1] "" BMS
+ SG_ IVT_ID_Result_As : 7|8@0+ (1,0) [6|6] "" BMS
+ SG_ IVT_MsgCount_Result_As : 11|4@0+ (1,0) [0|15] "" BMS
+ SG_ IVT_Result_As : 23|32@0- (1,0) [-2147483648|2147483647] "As" BMS
+
+CM_ "×ÜÏß: CAN, 250kbps; BMS/VCU/CCS Ê¹ÓÃ 29 Î»À©Õ¹Ö¡, IVT-S Ê¹ÓÃ 11 Î»±ê×¼Ö¡; ¶à×Ö½ÚÐÅºÅ Motorola ´ó¶Ë; Î´Ê¹ÓÃ/±£Áô×Ö½ÚÖÃ 0xFF¡£½Úµã: BMS=0xF3, HCU=0x40, ³äµç»úCCS=0xE5, ¹ã²¥BCA=0x50¡£ÒÀ¾Ý¡¶¿ÆÁÐBMSÏµÍ³ÐÅÏ¢·þÎñÍ¨ÐÅÐ­ÒéV2.2¡·Óë¡¶Ìú³ÇBMSÓë³äµç»úCANÍ¨Ñ¶Ð­Òé0010 V0A¡·¡£";
 CM_ BO_ 408961267 "¶¯Á¦µç³Ø»ù±¾ÐÅÏ¢¡£Ô´µØÖ· BMS=0xF3£¬PDU2 ¸ñÊ½(PF=0x60,PS=0x40)£¬Motorola ´ó¶Ë¡£";
 CM_ BO_ 409026803 "×î¸ß/×îµÍµ¥ÌåµçÑ¹¼°ÐòºÅ¡£byte6~byte7 ±£Áô(ÖÃ 0xFF)¡£";
 CM_ BO_ 409092339 "×î¸ß/×îµÍÎÂ¶È¡¢ÐòºÅ¼°ÀäÈ´¼ÓÈÈ¿ØÖÆ¡£byte6~byte7 ±£Áô(ÖÃ 0xFF)¡£";
@@ -1095,7 +1140,7 @@ CM_ SG_ 408961267 BatCurrent "¶¯Á¦µç³Ø×ÜµçÁ÷£¬0.1A/bit£»ÎïÀíÖµ=Ô­Ê¼Öµ*0.1-1000£¬
 CM_ SG_ 408961267 BatSoc "¶¯Á¦µç³ØSOC£¬1%/bit£¬0x0~0x64";
 CM_ SG_ 408961267 BatSoh "¶¯Á¦µç³ØSOH£¬1%/bit£¬0x0~0x64";
 CM_ SG_ 408961267 BatState "¶¯Á¦µç³Ø×´Ì¬£¬Õ¼ bit55~52(4bit)£¬È¡Öµ 1~7";
-CM_ SG_ 408961267 BatAlmLv "¶¯Á¦µç³Ø¸æ¾¯¼¶±ð£¬Õ¼ bit51~48(4bit)£¬½ö¶¨Òå 0~3 Èý¼¶¸æ¾¯";
+CM_ SG_ 408961267 BatAlmLv "¶¯Á¦µç³Ø¸æ¾¯¼¶±ð£¬Õ¼ bit51~48(4bit)£»ÏµÍ³½öÈý¼¶¸æ¾¯£º0=ÎÞ¸æ¾¯ 1=1¼¶(×îÑÏÖØ) 2=2¼¶ 3=3¼¶";
 CM_ SG_ 408961267 BatLife "Í¨ÐÅÉúÃüÐÅÏ¢£¬Ñ­»·µÝÔö 0-255";
 CM_ SG_ 409026803 MaxCellVolt "×î¸ßµ¥ÌåµçÑ¹£¬1mV/bit£¬0x0~0x1388";
 CM_ SG_ 409026803 MinCellVolt "×îµÍµ¥ÌåµçÑ¹£¬1mV/bit£¬0x0~0x1388";
@@ -1140,8 +1185,8 @@ CM_ SG_ 409288947 ALM_CHRG_OCT "Ë²Ì¬³äµç¹ýÁ÷£¬0:ÎÞ¸æ¾¯ 1:1¼¶¸æ¾¯(×îÑÏÖØ) 2:2¼¶¸æ
 CM_ SG_ 409288947 ALM_DSCH_OCT "Ë²Ì¬·Åµç¹ýÁ÷£¬0:ÎÞ¸æ¾¯ 1:1¼¶¸æ¾¯(×îÑÏÖØ) 2:2¼¶¸æ¾¯ 3:3¼¶¸æ¾¯";
 CM_ SG_ 409288947 ALM_BSU_OFFLINE "BSUÀëÏß£¬0:ÎÞ¸æ¾¯ 1:1¼¶¸æ¾¯(×îÑÏÖØ) 2:2¼¶¸æ¾¯ 3:3¼¶¸æ¾¯";
 CM_ SG_ 409288947 ALM_BSU_FAULT "BSU¾ùºâ¹ÊÕÏ£¬bit39";
-CM_ SG_ 409288947 ALM_LEAK_OC "Â©µçÁ÷³¬ÏÞ£¬bit38";
-CM_ SG_ 409288947 ALM_PRECHRG_FAIL "Ô¤³äÊ§°Ü£¬bit37~36";
+CM_ SG_ 409288947 ALM_LEAK_OC "Â©µçÁ÷³¬ÏÞ£¬bit38~37(2bit)£»Ô­±íÖ»±êÆðÊ¼Î»£¬°´ÏÂÒ»ÐÅºÅÆðÓÚ bit36 È¡ 2 Î»£¬µÈ¼¶ 0~3";
+CM_ SG_ 409288947 ALM_PRECHRG_FAIL "Ô¤³äÊ§°Ü£¬bit36£»Ô­±íÃèÊö½ö 0/1£¬È¡ 1 Î»£¨ÉÏÒ»°æÎóÕ¼ bit37~36£¬ÒÑÐÞÕý£©";
 CM_ SG_ 409288947 ALM_AUX_FAIL "¼ÌµçÆ÷¹ÊÕÏ£¬bit35";
 CM_ SG_ 409288947 ALM_BMU_FAIL "BMU¹ÊÕÏ£¬bit34";
 CM_ SG_ 409288947 ALM_VCU_OFFLINE "HCUÍ¨ÐÅ³¬Ê±£¬0:ÎÞ¸æ¾¯ 1:1¼¶¸æ¾¯(×îÑÏÖØ) 2:2¼¶¸æ¾¯ 3:3¼¶¸æ¾¯";
@@ -1865,12 +1910,23 @@ CM_ SG_ 403105268 Vset "×î¸ßÔÊÐí³äµç¶ËµçÑ¹£¬0.1V/bit£¬Æ«ÒÆ 0£»Àý£ºÔ­Ê¼ 3201 ¡ú 3
 CM_ SG_ 403105268 Iset "×î¸ßÔÊÐí³äµçµçÁ÷£¬0.1A/bit£¬Æ«ÒÆ 0£»Àý£ºÔ­Ê¼ 582 ¡ú 58.2A";
 CM_ SG_ 403105268 ChargeControl "³äµç¿ØÖÆ£¨Õû×Ö½Ú BYTE5£©";
 CM_ SG_ 419385573 Vout "³äµç»úÊä³öµçÑ¹£¬0.1V/bit£»Àý£ºÔ­Ê¼ 3201 ¡ú 320.1V";
-CM_ SG_ 419385573 Iout "³äµç»úÊä³öµçÁ÷£¬0.1A/bit£»×î¸ß bit Îª·ûºÅÎ»(0 ³äµç/1 ·Åµç)£¬°´ 16 Î»²¹ÂëÓÐ·ûºÅ½âÎö£»ÓëÏÖÓÐ BMSdbcByQmy.dbc µÄ Chr_CurrentOutput ¶¨ÒåÒ»ÖÂ";
+CM_ SG_ 419385573 Iout "³äµç»úÊä³öµçÁ÷£¬0.1A/bit£»×î¸ß bit Îª·ûºÅÎ»(0 ³äµç/1 ·Åµç)£¬°´ 16 Î»²¹ÂëÓÐ·ûºÅ½âÎö£»ÓëÏÖÓÐ BMSdbcByQmy.dbc µÄ Chr_CurrentOutput ¶¨ÒåÒ»ÖÂ£¬ÒÑ¹ýÊµ³µµçÁ÷ÏÔÊ¾ÑéÖ¤";
 CM_ SG_ 419385573 ChargerHWFault "Ó²¼þ¹ÊÕÏ£¬STATUS bit0";
 CM_ SG_ 419385573 ChargerOverTemp "³äµç»úÎÂ¶È£¬STATUS bit1";
 CM_ SG_ 419385573 ChargerInputVoltErr "ÊäÈëµçÑ¹£¬STATUS bit2";
 CM_ SG_ 419385573 ChargerStartState "Æô¶¯×´Ì¬£¬STATUS bit3";
 CM_ SG_ 419385573 ChargerCommTimeout "Í¨ÐÅ×´Ì¬£¬STATUS bit4";
+CM_ BO_ 1313 "IVT-S µçÁ÷½á¹û£¬32 Î»ÓÐ·ûºÅÖµ£¬µ¥Î» mA£»½¨Òé´«¸ÐÆ÷ÅäÖÃÎª 20 ms Ñ­»··¢ËÍ¡£";
+CM_ BO_ 1314 "IVT-S U1 µçÑ¹½á¹û£¬32 Î»ÓÐ·ûºÅÖµ£¬µ¥Î» mV£»½¨Òé´«¸ÐÆ÷ÅäÖÃÎª 60 ms Ñ­»··¢ËÍ¡£";
+CM_ BO_ 1318 "IVT-S ¹¦ÂÊ½á¹û£¬²Î¿¼ U1 ÓëµçÁ÷¼ÆËã£¬32 Î»ÓÐ·ûºÅÖµ£¬µ¥Î» W£»ÏîÄ¿½¨ÒéÅäÖÃÎª 100 ms¡£";
+CM_ BO_ 1319 "IVT-S °²Ãë»ý·Ö½á¹û£¬32 Î»ÓÐ·ûºÅÖµ£¬µ¥Î» As£»ÏîÄ¿½¨ÒéÅäÖÃÎª 100 ms¡£";
+CM_ SG_ 1313 IVT_MsgCount_Result_I "Ã¿¸öµçÁ÷½á¹ûÖ¡Ñ­»·µÝÔöµÄ 4 Î»¼ÆÊý£¬¿ÉÓÃÓÚ¶ªÖ¡¼ì²â¡£";
+CM_ SG_ 1314 IVT_MsgCount_Result_U1 "Ã¿¸ö U1 ½á¹ûÖ¡Ñ­»·µÝÔöµÄ 4 Î»¼ÆÊý£¬¿ÉÓÃÓÚ¶ªÖ¡¼ì²â¡£";
+CM_ SG_ 1318 IVT_MsgCount_Result_W "Ã¿¸ö¹¦ÂÊ½á¹ûÖ¡Ñ­»·µÝÔöµÄ 4 Î»¼ÆÊý£¬¿ÉÓÃÓÚ¶ªÖ¡¼ì²â¡£";
+CM_ SG_ 1319 IVT_MsgCount_Result_As "Ã¿¸ö°²Ãë»ý·Ö½á¹ûÖ¡Ñ­»·µÝÔöµÄ 4 Î»¼ÆÊý£¬¿ÉÓÃÓÚ¶ªÖ¡¼ì²â¡£";
+CM_ BO_ 1315 "IVT-S U2 ¼ÌµçÆ÷Íâ²àµçÑ¹½á¹û£¬32 Î»ÓÐ·ûºÅÖµ£¬µ¥Î» mV£»½¨Òé 60 ms Ñ­»··¢ËÍ£¬ÓÃÓÚ¸¨ÖúÔ¤³äÑ¹²îÅÐ¶Ï¡£";
+CM_ SG_ 1315 IVT_Result_U2 "¼ÌµçÆ÷Íâ²àµçÑ¹£¬Óë U1 ÄÚ²àµçÑ¹±È½ÏÓÃÓÚÔ¤³äÍê³ÉºÍ¼ÌµçÆ÷Õ³Á¬¸¨ÖúÅÐ¶Ï¡£";
+CM_ SG_ 1315 IVT_MsgCount_Result_U2 "Ã¿¸ö U2 ½á¹ûÖ¡Ñ­»·µÝÔöµÄ 4 Î»¼ÆÊý£¬¿ÉÓÃÓÚ¶ªÖ¡¼ì²â¡£";
 BA_DEF_  "BusType" STRING ;
 BA_DEF_ BO_ "GenMsgCycleTime" INT 0 65535;
 BA_DEF_ BO_ "GenMsgSendType" ENUM  "Cyclic","not_cyclic","CyclicAndSpontan","Spontan","CyclicIfActive","SpontanWithDelay","CyclicAndSpontanWithDelay","IfActive","NoMsgSendType";
@@ -2296,6 +2352,21 @@ BA_ "VFrameFormat" BO_ 411062515 1;
 BA_ "VFrameFormat" BO_ 402780992 1;
 BA_ "VFrameFormat" BO_ 403105268 1;
 BA_ "VFrameFormat" BO_ 419385573 1;
+BA_ "GenMsgCycleTime" BO_ 1313 20;
+BA_ "GenMsgCycleTime" BO_ 1314 60;
+BA_ "GenMsgCycleTime" BO_ 1318 100;
+BA_ "GenMsgCycleTime" BO_ 1319 100;
+BA_ "GenMsgSendType" BO_ 1313 0;
+BA_ "GenMsgSendType" BO_ 1314 0;
+BA_ "GenMsgSendType" BO_ 1318 0;
+BA_ "GenMsgSendType" BO_ 1319 0;
+BA_ "VFrameFormat" BO_ 1313 0;
+BA_ "VFrameFormat" BO_ 1314 0;
+BA_ "VFrameFormat" BO_ 1318 0;
+BA_ "VFrameFormat" BO_ 1319 0;
+BA_ "GenMsgCycleTime" BO_ 1315 60;
+BA_ "GenMsgSendType" BO_ 1315 0;
+BA_ "VFrameFormat" BO_ 1315 0;
 VAL_ 408961267 BatState 1 "Sleep(ÐÝÃß)" 2 "Power Up(×Ô¼ì)" 3 "Standby(´ý»ú)" 4 "Pre-charge(Ô¤³ä)" 5 "Run(Õý³£ÔËÐÐ)" 6 "Shutdown(¹Ø»ú)" 7 "Error(¹ÊÕÏ)" ;
 VAL_ 408961267 BatAlmLv 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯(×îÑÏÖØ)" 2 "2¼¶¸æ¾¯" 3 "3¼¶¸æ¾¯" ;
 VAL_ 409092339 CoolingCtl 0 "Í£Ö¹ÀäÈ´" 1 "Æô¶¯ÀäÈ´" ;
@@ -2327,7 +2398,7 @@ VAL_ 409288947 ALM_CHRG_OCT 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯(×îÑÏÖØ)" 2 "2¼¶¸æ¾¯" 3 "3¼¶¸æ¾
 VAL_ 409288947 ALM_DSCH_OCT 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯(×îÑÏÖØ)" 2 "2¼¶¸æ¾¯" 3 "3¼¶¸æ¾¯" ;
 VAL_ 409288947 ALM_BSU_OFFLINE 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯(×îÑÏÖØ)" 2 "2¼¶¸æ¾¯" 3 "3¼¶¸æ¾¯" ;
 VAL_ 409288947 ALM_BSU_FAULT 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯" ;
-VAL_ 409288947 ALM_LEAK_OC 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯" ;
+VAL_ 409288947 ALM_LEAK_OC 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯(×îÑÏÖØ)" 2 "2¼¶¸æ¾¯" 3 "3¼¶¸æ¾¯" ;
 VAL_ 409288947 ALM_PRECHRG_FAIL 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯" ;
 VAL_ 409288947 ALM_AUX_FAIL 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯" ;
 VAL_ 409288947 ALM_BMU_FAIL 0 "ÎÞ¸æ¾¯" 1 "1¼¶¸æ¾¯" ;
@@ -2342,3 +2413,10 @@ VAL_ 419385573 ChargerOverTemp 0 "Õý³£" 1 "³äµç»úÎÂ¶È¹ý¸ß±£»¤" ;
 VAL_ 419385573 ChargerInputVoltErr 0 "ÊäÈëµçÑ¹Õý³£" 1 "ÊäÈëµçÑ¹´íÎó,³äµç»úÍ£Ö¹¹¤×÷" ;
 VAL_ 419385573 ChargerStartState 0 "¼ì²âµ½µç³ØµçÑ¹,½øÈëÆô¶¯×´Ì¬" 1 "´¦ÓÚ¹Ø±Õ×´Ì¬(·Àµç³Ø·´½Ó)" ;
 VAL_ 419385573 ChargerCommTimeout 0 "Í¨ÐÅÕý³£" 1 "Í¨ÐÅ½ÓÊÕ³¬Ê±" ;
+
+VAL_ 1313 IVT_ID_Result_I 0 "Current" ;
+VAL_ 1314 IVT_ID_Result_U1 1 "Voltage U1" ;
+VAL_ 1318 IVT_ID_Result_W 5 "Power" ;
+VAL_ 1319 IVT_ID_Result_As 6 "Ampere-second integral" ;
+
+VAL_ 1315 IVT_ID_Result_U2 2 "Voltage U2" ;
