@@ -1,0 +1,140 @@
+﻿[RecorderGroup]
+Recorder Name=Recorder
+Recorder Comment=
+Recorder File Name=TSMaster_{TIME}
+Recorder File Format=mat
+Compression=Active
+Active=False
+MDF Version=4.10
+Enter Comments on stop=True
+
+[RecorderSystemVar]
+vCount=0
+
+[Calibration]
+ECUCount=1
+ECU0=ECU
+
+[ECU_ECU]
+Driver=XCP
+Database=..\..\..\03_Firmware\BSW\xcp\a2l\FSEC_BMS_XCP.a2l
+Transport Layer=CAN
+Logic Channel=1
+Enabled=True
+ShowTree=1
+
+[Protocol_ECU]
+Protocol Timeout (ms)=2000
+Connect Timeout (ms)=2000
+Connect Retry Count=0
+Connect Retry Delay (ms)=0
+Max Retry Count=0
+Enable Retry=True
+Transport Layer Master Id=0x600
+Transport Layer Master Id Type=Standard
+Transport Layer Slave Id=0x601
+Transport Layer Slave Id Type=Standard
+MAX_DLC_REQUIRED=False
+Byte Order=Intel
+DAQ_CONFIG_TYPE=DYNAMIC
+Seed and Key DLL=
+FD DLC=[8]   8 Bytes
+FD BRS=True
+Filled Byte=0x00
+Ignore Address@0x0000=True
+Force Byte Order=False
+Select Calibration Page=No Action
+Sync If Connect Failed=False
+Optimize DAQ memory usage=True
+Disable read back=False
+MAX_DAQ=1
+MAX_EVENT_CHANNEL=1
+MIN_DAQ=0
+OPTIMISATION_TYPE=OPTIMISATION_TYPE_DEFAULT
+ADDRESS_EXTENSION=ADDRESS_EXTENSION_FREE
+IDENTIFICATION_FIELD_TYPE=IDENTIFICATION_FIELD_TYPE_ABSOLUTE
+GRANULARITY_ODT_ENTRY_SIZE=GRANULARITY_ODT_ENTRY_SIZE_DAQ_BYTE
+MAX_ODT_ENTRY_SIZE_DAQ=7
+OVERLOAD_INDICATION=NO_OVERLOAD_INDICATION
+PRESCALER_SUPPORTED=True
+RESUME_SUPPORTED=False
+User Defined Fixed ID of Event Channel=False
+GET_COMM_MODE_INFO=True
+GET_ID=True
+SET_REQUEST=True
+GET_SEED=True
+UNLOCK=True
+SET_MTA=True
+UPLOAD=True
+SHORT_UPLOAD=True
+BUILD_CHECKSUM=True
+TRANSPORT_LAYER_CMD=False
+USER_CMD=False
+DOWNLOAD_NEXT=False
+DOWNLOAD_MAX=False
+SHORT_DOWNLOAD=False
+MODIFY_BITS=False
+SET_CAL_PAGE=False
+GET_CAL_PAGE=False
+GET_PAG_PROCESSOR_INFO=False
+GET_SEGMENT_INFO=False
+GET_PAGE_INFO=False
+SET_SEGMENT_MODE=False
+GET_SEGMENT_MODE=False
+COPY_CAL_PAGE=False
+GET_DAQ_CLOCK=True
+READ_DAQ=False
+GET_DAQ_PROCESSOR_INFO=True
+GET_DAQ_RESOLUTION_INFO=True
+GET_DAQ_LIST_MODE=True
+GET_DAQ_EVENT_INFO=True
+GET_DAQ_LIST_INFO=True
+FREE_DAQ=True
+ALLOC_DAQ=True
+ALLOC_ODT=True
+ALLOC_ODT_ENTRY=True
+GET_PGM_PROCESSOR_INFO=False
+GET_SECTOR_INFO=False
+PROGRAM_PREPARE=False
+PROGRAM_FORMAT=False
+PROGRAM_NEXT=False
+PROGRAM_MAX=False
+PROGRAM_VERIFY=False
+WRITE_DAQ_MULTIPLE=False
+Slave Provide Timestamp Mode=On Request
+Master Request Cyclically=False
+Timestamp Size=DWORD
+EventCount=0
+EventAndCANIDCount=0
+
+[ECUGroup]
+Add ECU Prefix To System Variable=False
+
+[Memory_ECU]
+Cache enable=False
+Memory Image File=AutoGen.tsbinary
+Sync Data from Flash=False
+Cache write optimization=True
+Memory synchronization for read-only=True
+Memory synchronization for writable=True
+Checksum enable=False
+Checksum method=XCP_CRC_16_CITT
+Checksum maximum block size=0x0
+Enable page switch=True
+RAM page identifier=0x0
+Flash page identifier=0x1
+Sync All Characteristic=False
+Exit if sync Characteristic failed=True
+GroupCount=0
+SegmentCount=0
+FAppFileName=
+FEnableAPPFile=0
+FEnableCaliFile=1
+FCalibrationFileName=
+FVerifyMode=0
+FVerifyType=0
+FVerifyValue=0
+MergeWithAPPWhenUpload=0
+FlashDataArea=1
+TriggerSystemVarEventBeforeExit=0
+DisconnectBeforeExit=1

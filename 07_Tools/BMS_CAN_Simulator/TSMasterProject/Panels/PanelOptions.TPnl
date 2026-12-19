@@ -1,0 +1,16 @@
+﻿[PanelSettings]
+PanelLayout=0
+PanelName=New
+DisplayVarLinks=0
+DisplayVarNames=1
+EatFirstClick=0
+
+[FormSettings]
+Width=1350
+Height=540
+Title=New
+Backcolor=16777215
+AllowSnapGuideLine=1
+
+[ControlNames]
+ControlsCount=0

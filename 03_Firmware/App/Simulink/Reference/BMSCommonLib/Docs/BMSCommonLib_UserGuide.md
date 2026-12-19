@@ -29,6 +29,9 @@ BMSCommonLib/
 └─ Tests/
    ├─ BMSCommonLib_Tests.mldatx
    ├─ BMSCommonLib_TestReport.md
+   ├─ Inputs/
+   │  ├─ DebounceOnDelay_Harness_Inputs.xlsx
+   │  └─ SR_Latch_Harness_Inputs.xlsx
    └─ Coverage/
       ├─ DebounceOnDelay_Coverage.cvt
       ├─ DebounceOnDelay_Coverage.html
@@ -77,23 +80,28 @@ ON 延时确认防抖。`Condition` 必须持续满足配置的执行次数后�
 
 ### 4.4 当前时序行为
 
-在固定步长 `0.1 s` 下进行库测试时，三个测试实例 `DurationTicks=4/5/6` 从输入条件变为 true 到输出首次为 true，实测分别约为：
+在固定步长 `0.1 s` 下进行库测试时，三个测试实例 `DurationTicks=4/5/6` 从输入条件变为 true 到输出首次为 true，实测分别为：
 
 ```text
-DurationTicks=4  → 0.7 s
-DurationTicks=5  → 0.8 s
-DurationTicks=6  → 0.9 s
+DurationTicks=4  → 0.4 s
+DurationTicks=5  → 0.5 s
+DurationTicks=6  → 0.6 s
 ```
 
-这说明当前 Stateflow 的进入动作、during 动作和转移执行顺序会引入额外周期。测试套件已将该实际行为固化为回归基线。
+当前用单个 `Debounce` 状态实现计数和输出更新：每个执行周期执行 `during` 动作，`Condition` 为 true 时累计 `cnt`，达到 `DurationTicks` 的当周期将 `DebounceFlag` 置为 true。因此实际确认时间满足：
 
-在用于正式项目之前，应根据项目对确认时间的要求决定是否调整状态机时序。若要求 `DurationTicks × 控制周期` 与实际确认延时严格相等，应重新设计 Count/Trigger 的 entry/during 动作并更新测试期望。
+```text
+实际确认时间 = DurationTicks × 控制周期
+```
+
+测试套件已将该时序固化为回归基线。
 
 ### 4.5 行为说明
 
 - `Condition=false` 时输出复位为 false。
 - 计数过程中 `Condition` 变为 false，计数清零。
 - 确认后 `Condition` 变为 false，输出立即返回 false。
+- `DurationTicks=1` 时，在第一个满足 `Condition=true` 的执行周期完成确认。
 
 ## 5. SR_Latch
 
@@ -161,21 +169,36 @@ DebounceOnDelay_Harness
 SR_Latch_Harness
 ```
 
-当前包含 8 个用例：
+测试输入使用 Test Manager 的原生 **Inputs** 配置，保存在 `Tests/Inputs` 中：
 
-防抖套件：
+- `DebounceOnDelay_Harness_Inputs.xlsx`：每个用例一个 Sheet，列为 `Time`、`Condition`。
+- `SR_Latch_Harness_Inputs.xlsx`：每个用例一个 Sheet，列为 `Time`、`Reset`、`Set`。
+
+每个测试用例直接引用对应工作簿的 Sheet 和范围；`PreloadCallback` 为空，`PostloadCallback` 只设置固定步长和 `DurationTicks` / `InitQ` 参数。
+
+当前包含 16 个用例：
+
+防抖套件（9 个用例）：
 
 1. `Debounce_Duration4`
 2. `Debounce_Duration5`
 3. `Debounce_Duration6`
 4. `Debounce_ShortPulse`
-5. `Debounce_CountReset`
+5. `Debounce_CountReset`：两段 4 周期脉冲被 1 个低周期打断后不累计，验证计数复位
+6. `Debounce_Duration1_MinBoundary`：`DurationTicks=1` 最小边界
+7. `Debounce_ClearAfterQualified`：已确认输出在 `Condition=false` 后立即清除
+8. `Debounce_RetriggerAfterDrop`：条件中断后重新开始完整确认时间
+9. `Debounce_IntermittentNoAccumulation`：间歇短脉冲不得累计触发
 
-SR 锁存套件：
+SR 锁存套件（7 个用例）：
 
 1. `SR_Init0_SetHoldReset`
 2. `SR_Init1_SetHoldReset`
 3. `SR_ResetDominant`
+4. `SR_Init1_HoldWithoutSet`：初始值为 1 且 Set/Reset 都为 0 时持续保持
+5. `SR_OneTickSetPulse_Latches`：单周期 Set 脉冲锁存
+6. `SR_OneTickResetPulse_Clears`：单周期 Reset 脉冲清零
+7. `SR_MultipleSetResetCycles`：连续多轮 Set/Reset 的重复锁存与清除
 
 执行方式：
 
@@ -222,7 +245,6 @@ result = testFile.run;
 
 ## 11. 当前限制
 
-- Debounce 当前存在测试中记录的额外确认周期，尚未按理想 `DurationTicks × Ts` 语义调整。
 - 暂未提供 OFF-delay 或双向防抖。
 - 暂未提供 `.mltbx` 打包。
 - SR_Latch 当前仅提供 `Value` 输出，未提供反相 `ValueBar` 输出。

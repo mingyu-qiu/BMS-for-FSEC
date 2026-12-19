@@ -378,7 +378,7 @@ BMS_Core_StateMachine
 
 | 故障类型 | 负责模块 | 行为 |
 |---|---|---|
-| CAN 报文超时 | `BMS_Comm_Status` | 标记 `CANRxTimeout`，核心进入降级或故障状态 |
+| CAN 报文超时 | `BMS_Comm_Status` | 标记 `CANRxTimeout`；按后果归为 1 级提示或 3 级下高压，不设计 2 级降功率 |
 | CAN 接收溢出 | BSW + `BMS_Comm_Status` | 记录计数，标记数据可能不连续 |
 | Bus-Off | BSW | 记录故障并执行恢复流程 |
 | VCU 离线 | `BMS_Comm_Status` | 禁止依赖 VCU 的命令功能 |
@@ -386,7 +386,9 @@ BMS_Core_StateMachine
 | 持续过流 | `BMS_Core_Protection` | 按 100 ms 调度判断持续过流 |
 | 瞬态过流 | 不在 BMS Core 实现 | 必要时由硬件保护实现 |
 | 绝缘故障 | Bender | BMS 不重复开发绝缘检测，不映射 `ALM_LEAK_OC` 到核心 |
-| 电压、温度和 SOC 故障 | `BMS_Core_Protection` | 按阈值、迟滞和判定时间处理 |
+| 电压、温度和 SOC 故障 | `BMS_Core/FaultManagement` | 分级处理：1 级提示，2 级输出可标定充/放电功率降额系数，3 级置位 `FatalFlt` 并下高压 |
+
+故障分级按风险按需设计，不要求每个故障都同时具备 1/2/3 级。只有直接决定整车可用充放电功率的电压、温度和 SOC 类故障配置 2 级降功率；通信离线、传感器断线、预充和继电器类故障不配置 2 级。
 
 ## 10. 标定与参数管理
 
@@ -394,7 +396,7 @@ BMS_Core_StateMachine
 
 | 前缀 | 含义 | 示例 |
 |---|---|---|
-| `cal_` | 可标定参数 | `cal_CellVoltHighThd` |
+| `cal_` | 可标定参数 | `cal_CellVoltHighL3Thd` |
 | `cst_` | 固定常量 | `cst_CellCount` |
 | `map_` | 查表数据 | `map_SOCOCV` |
 | `t_` | 采样周期 | `t_Sample10ms` |

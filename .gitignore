@@ -4,7 +4,9 @@ slprj/
 *.autosave
 *.asv
 *.m~
+*~mldatx.slmx
 03_Firmware/App/Simulink/derived/
+03_Firmware/App/Simulink/TestHarness/Reports/*/
 
 # Build outputs
 build/
@@ -15,16 +17,25 @@ Release/
 *.d
 *.out
 *.map
+*.eprj_backup
+03_Firmware/tests/xcp/xcp_host_sim.exe
 
 # Python
 __pycache__/
 *.py[cod]
 .venv/
 
+# TSMaster generated files
+**/TSMasterProject/backup/
+**/TSMasterProject/Language/
+**/TSMasterProject/MiniProgram/Conf/
+**/TSMasterProject/MiniProgram/h/
+
 # IDE and OS
 .idea/
 .vscode/
 .DS_Store
+desktop.ini
 Thumbs.db
 
 # Temporary files

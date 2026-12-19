@@ -88,7 +88,7 @@ CellVolt_Max
 以下缩写统一使用全大写：
 
 ```text
-BMS VCU CCS BMU BSU CAN DBC SOC SOH OCV DOD
+BMS VCU CCS BMU BSU CAN DBC SOC SOH ISOC VSOC OCV DOD
 HV LV ADC PWM LUT PID DTC ECU IVT MSD FSEC
 ```
 
@@ -196,6 +196,7 @@ isHVReady
 | `Level` | 故障或告警等级 | `AlmLevel` |
 | `Lim` | 动态限制值 | `DischgCurrLim` |
 | `Raw` | 尚未换算或滤波的原始值 | `PackCurrentRaw` |
+| `Measured` | 已换算的传感器测量输出 | `PackPowerMeasured` |
 | `Filtered` | 经过滤波的值 | `PackCurrentFiltered` |
 | `Max` / `Min` | 最大值或最小值 | `CellTempMax` |
 | `Avg` | 平均值 | `CellTempAvg` |
@@ -313,6 +314,7 @@ DBC 外部名称：BMS_HCU_*、HCU_BMS_CMD
 | 继电器故障 | `RlyFlt` |
 | BMU 故障 | `BMUFlt` |
 | VCU 通信超时 | `VCUOfflineFlt` |
+| CAN 接收超时故障 | `CANRxTimeoutFlt` |
 | 高压异常 | `HVAbnormalFlt` |
 | 霍尔断线 | `HallOpenFlt` |
 
@@ -337,9 +339,9 @@ DischgCurrHighFlt
 对应标定参数：
 
 ```text
-cal_ChgCurrHighThd
+cal_ChgCurrHighL3Thd
 cal_ChgCurrHighTime
-cal_DischgCurrHighThd
+cal_DischgCurrHighL3Thd
 cal_DischgCurrHighTime
 ```
 
@@ -373,7 +375,7 @@ PosRlyCmd
 PrechgRlyState
 FanCmd
 PackCurrentValid
-CANRxTimeout
+CANRxTimeoutFlt
 CellVoltHighFlt
 ```
 
@@ -451,7 +453,7 @@ CellTemp[40]
 
 | 前缀 | 含义 | 示例 |
 |---|---|---|
-| `cal_` | 可标定参数 | `cal_CellVoltHighThd` |
+| `cal_` | 可标定参数 | `cal_CellVoltHighL3Thd` |
 | `cst_` | 固定常量 | `cst_CellCount` |
 | `map_` | 查表数据 | `map_SOCOCV` |
 | `t_` | 采样周期 | `t_Sample10ms` |
@@ -462,8 +464,8 @@ CellTemp[40]
 参数示例：
 
 ```text
-cal_CellVoltHighThd
-cal_CellVoltLowThd
+cal_CellVoltHighL3Thd
+cal_CellVoltLowL3Thd
 cal_ChgCurrMax
 cal_FanOnTemp
 cal_FanOffTemp

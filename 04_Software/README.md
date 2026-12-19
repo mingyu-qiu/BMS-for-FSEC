@@ -12,4 +12,5 @@
 
 ## 当前项目
 
-- `BMS_CAN_Upper`：BMS CAN 监视、DBC 信号发送和调试上位机
+- `BMS 上位机.lnk`：打开基于 TSMaster 的 FSEC BMS 正式上位机。
+- `CAN_Host_Computer/TSMasterProject`：正式上位机工程及面板源码。

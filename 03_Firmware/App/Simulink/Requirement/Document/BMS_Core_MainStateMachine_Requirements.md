@@ -68,8 +68,8 @@
 | ID | 状态 | 需求 | Rationale |
 |---|---|---|---|
 | `REQ_BMS_APP_019` | Draft | 若在 `Standby`、`Run` 或 `Charge` 中 `FatalFlt=true`，BMS 应迁移到 `Error`，设置 `HVCloseReq=false`、`HVOpenReq=true` 和 `ChgReqCurr=0`。 | 在阻止运行的故障发生后使高压系统进入安全状态。 |
-| `REQ_BMS_APP_020` | Draft | 处于 `Error` 时，BMS 应锁存故障状态，直到 `ResetReq=true`、`FatalFlt=false` 且 `SensorDataValid=true`。 | 防止在没有明确复位和有效测量时自动恢复。 |
-| `REQ_BMS_APP_071` | Draft | 当 Error 复位条件全部满足时，BMS 应迁移到 `Standby`，并保持所有高压命令处于安全断开状态。 | 确保复位后通过受控的 Standby 路径返回。 |
+| `REQ_BMS_APP_020` | Draft | 处于 `Error` 时，BMS 应锁存故障状态；不得通过软件 `ResetReq` 清除 Error，只有控制器下电并重新上电自检后才能重新初始化。 | 防止故障在现场被软件复位后未经自检继续运行。 |
+| `REQ_BMS_APP_071` | Draft | 控制器重新上电后，BMS 应完成初始化并进入 `Standby`，同时保持所有高压命令处于安全断开状态；运行期间的 `ResetReq` 不得触发 Error 到 Standby 的迁移。 | 保证故障只能通过下电重启和自检恢复。 |
 | `REQ_BMS_APP_072` | Draft | 处于 `Error` 时，BMS 不应请求闭合高压，也不应输出非零充电电流。 | 防止在阻止运行的故障锁存期间继续运行。 |
 
 ## 7. 模式切换与高压互锁
@@ -88,7 +88,7 @@
 | `REQ_BMS_APP_017` | `Standby -> Run` 转移，`Run` 状态动作 |
 | `REQ_BMS_APP_018` | `Standby -> Charge` 转移，`Charge` 状态动作 |
 | `REQ_BMS_APP_019` | `Standby/Run/Charge -> Error` 转移，`Error` 状态动作 |
-| `REQ_BMS_APP_020`、`071`、`072` | `Error` 状态动作，`Error -> Standby` 转移 |
+| `REQ_BMS_APP_020`、`071`、`072` | `Error` 状态锁存动作，上电初始化路径 |
 | `REQ_BMS_APP_021` | `Standby` during 动作，`Run/Charge -> Standby` 转移 |
 | `REQ_BMS_APP_022` | Stateflow 主状态互斥分解 |
 | `REQ_BMS_APP_043` | `Charge_Init` 状态动作，`isChgInitDone` 启动完成标志 |
