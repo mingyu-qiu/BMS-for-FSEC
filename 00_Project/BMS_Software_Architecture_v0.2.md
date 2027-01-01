@@ -390,6 +390,144 @@ BMS_Core_StateMachine
 
 故障分级按风险按需设计，不要求每个故障都同时具备 1/2/3 级。只有直接决定整车可用充放电功率的电压、温度和 SOC 类故障配置 2 级降功率；通信离线、传感器断线、预充和继电器类故障不配置 2 级。
 
+### 9.1 诊断、XCP 与 TSMaster 上位机职责边界
+
+当前项目涉及三类数据访问接口，它们解决不同问题，不能互相替代：
+
+| 接口 | 主要定位 | 典型使用者 | 解决的问题 |
+|---|---|---|---|
+| TSMaster 自定义上位机 | 项目专用实时监视与日志 | 开发、调试和赛道工程师 | 通过 DBC 实时显示电压、温度、SOC、故障等级、继电器和充电状态 |
+| UDS（ISO 14229） | 标准诊断与售后服务接口 | 诊断仪、产线、售后和 Bootloader | 读取 DID、读取/清除 DTC、权限控制、执行例程、复位和固件升级 |
+| XCP | 实时测量与在线标定接口 | 标定和测试工程师 | 通过 A2L 观察内部变量、DAQ 周期采集、读写标定 RAM |
+
+核心原则：
+
+- `BMS_Core/FaultManagement` 是故障检测和分级的唯一来源；
+- UDS 不重新实现电压、温度、过流和继电器故障判断；
+- XCP 只提供观察和标定通道，不承担 DTC、Session 或诊断服务语义；
+- TSMaster 上位机继续承担现场实时显示和原始 CAN 日志记录，不需要为相同的实时故障状态重复开发 UDS 界面。
+
+#### 9.1.1 故障与诊断数据链
+
+```text
+BMS_Core/FaultManagement
+    ├─ 实时故障标志 / 告警等级
+    ├─ 继电器控制、功率降额、状态机
+    ├─ BMS_HCU_ALARM 等实时 CAN 报文
+    └─ DTC Manager
+           ├─ DTC 状态（活动、确认、历史）
+           ├─ 冻结帧和扩展数据
+           └─ 非易失存储
+                  ↓
+               UDS Server
+                  ├─ 0x19 ReadDTCInformation
+                  ├─ 0x14 ClearDiagnosticInformation
+                  ├─ 0x22 ReadDataByIdentifier
+                  └─ 0x31 RoutineControl 等
+```
+
+- 未建立 DTC 持久化需求时，当前 TSMaster 上位机加 CAN 日志即可满足实时调试；
+- UDS 的增量价值主要是 ECU 侧历史故障、冻结帧、标准工具访问、安全受控操作和固件升级；
+- `FaultManagement` 的故障标志不得直接暴露为可由上位机或 XCP 任意写回的变量。
+
+#### 9.1.2 UDS 最小服务范围
+
+UDS 初期只实现 BMS 真正需要的子集，不一次性引入全部 ISO 14229 服务：
+
+| 服务 | 用途 | 实施要求 |
+|---|---|---|
+| `0x3E` TesterPresent | 维持非默认会话 | 无副作用，可作为首批服务 |
+| `0x10` DiagnosticSessionControl | Default/Extended/Programming 会话 | Programming 会话必须联锁高压断开且未充电 |
+| `0x22` ReadDataByIdentifier | 读取版本、序列号、SOC、故障摘要等 | DID 到内部变量的映射由诊断层维护 |
+| `0x27` SecurityAccess | 保护清 DTC、写配置、例程和编程会话 | 使用固定算法与受控种子，失败计数限速 |
+| `0x19` ReadDTCInformation | 读取活动/历史 DTC 和冻结帧 | 数据来自 DTC Manager，不在 UDS 内重新判断 |
+| `0x14` ClearDiagnosticInformation | 清除历史 DTC | 需安全访问，且高压断开、未充电；不得清除 3 级物理锁存 |
+| `0x31` RoutineControl | 自检、开路检测、均衡测试、接触器测试 | Check 阶段校验车辆安全状态，禁止高压带载执行 |
+| `0x11` ECUReset | 复位控制器 | 高压上电、充电和 3 级锁存状态下拒绝执行 |
+| `0x34/0x36/0x37` | UDS Bootloader 下载 | 应用稳定后再实现，必须联锁高压断开并校验镜像 |
+
+安全约束：
+
+- `0x23` ReadMemoryByAddress 和 `0x3D` WriteMemoryByAddress 默认禁用；如仅用于开发，应在开发模式并配合安全访问开放；
+- 3 级故障锁存只能下电重启清除，UDS `0x14` 或任何诊断服务均不得绕过；
+- UDS 服务必须运行在独立低优先级任务/队列中，不能阻塞 100 ms `BMS_Core`、FDCAN 接收或安全关断路径。
+
+#### 9.1.3 XCP 权限边界
+
+XCP 作为开发和标定通道，默认规则如下：
+
+- 允许读取：电压、温度、SOC、电流、状态机状态、故障标志、继电器状态和内部测量量；
+- 允许标定：RAM 标定页中的 `cal_*` 参数；
+- 默认只读：`cst_*`、故障锁存状态、DTC 状态、状态机内部状态、接触器/风扇输出命令、硬件寄存器；
+- XCP 在线修改标定参数后，不自动写入 EEPROM/Flash；持久化必须通过受控的“保存标定”例程完成；
+- XCP 写入不得触发继电器动作或直接修改安全输出；
+- 正式运行或交付模式下，XCP 应可编译裁剪、禁用，或限制为只读测量。
+
+#### 9.1.4 CAN ID 与任务边界
+
+若 XCP 和 UDS 承载在 500 kbps 整车 CAN 上，推荐使用互不冲突的 11 位标准 CAN ID：
+
+| 功能 | CAN ID |
+|---|---|
+| XCP CRO（Master → Slave） | `0x600` |
+| XCP DTO（Slave → Master） | `0x601` |
+| UDS Physical Request | `0x7E0` |
+| UDS Physical Response | `0x7E8` |
+| UDS Functional Request | `0x7DF` |
+
+上述 ID 与 IVT-S 的 `0x521~0x527` 及科列 29 位扩展帧无直接冲突，最终仍需结合完整 DBC 和总线负载检查。
+
+XCP Server 与 UDS Server 可以共享 FDCAN 底层收发队列，但协议处理、超时状态和缓冲区必须独立，不能相互阻塞。
+
+#### 9.1.5 分阶段接入路线
+
+1. **阶段 A（当前）**：保留 TSMaster 上位机、DBC 实时监视、CAN 记录和现有 `FaultManagement`；
+2. **阶段 B（按需）**：增加 DTC Manager，将已有故障映射为 DTC，并接入 `0x22/0x27/0x19/0x14/0x31` 最小 UDS 子集；
+3. **阶段 C**：加入 `0x34/0x36/0x37` UDS Bootloader、镜像校验与安全联锁；
+4. **XCP 独立推进**：用于台架在线观察和 `cal_*` 标定，不纳入 DTC 清除或高压安全决策路径。
+
+#### 9.1.6 ARDEP 参考资料与复用边界
+
+Mercedes-Benz ARDEP 是面向汽车电子开发的 Zephyr RTOS 平台，目标硬件使用 STM32G474VE，包含 CAN/CAN-FD、LIN、UDS、ISO-TP、MCUboot/Firmware Loader、CAN 日志和测试用例：
+
+- 仓库：<https://github.com/mercedes-benz/ardep>
+- 文档：<https://mercedes-benz.github.io/ardep/>
+- 许可证：Apache-2.0
+
+可复用和仅参考的部分：
+
+| 内容 | 结论 |
+|---|---|
+| `frickly-systems/iso14229` | 底层 MIT、静态内存、支持 Server/Client 和 ARM；可评估作为 BSW UDS 核心，并补充自有 ISO-TP/FDCAN 传输适配层 |
+| ARDEP `lib/uds` | 事件驱动、Check/Action、DID/DTC/Routine 注册方式可借鉴；源码依赖 Zephyr kernel/logging/slist/CAN/Flash，不能直接拷入 Keil 工程 |
+| UDS 测试与客户端脚本 | `samples/uds/client.py`、`tests/lib/uds` 可作为测试向量和 HIL 验收参考 |
+| Bootloader/Firmware Loader | 可参考 UDS 下载、会话切换、镜像校验流程；MCUboot/Zephyr Flash 管理不能直接复用 |
+| ARDEP 开发板硬件 | 可参考 STM32G474 双 CAN、收发器、共模扼流圈和终端电阻设计；引脚映射必须按本项目板卡重新确认 |
+
+引用上游代码时须固定提交版本、保留许可证和 SPDX 声明；`iso14229` 目前为 0.y.z API，必须通过自有适配层隔离版本变化。
+
+#### 9.1.7 Bootloader、UDS 与上位机的层级关系
+
+Bootloader 是独立固件组件，不是 UDS 的子功能。其软件归属为 `03_Firmware/Bootloader`，拥有独立链接地址、启动入口和 Flash 擦写/校验能力。
+
+```text
+TSMaster 上位机
+    └─ UDS Bootloader 客户端（0x10/0x27/0x34/0x36/0x37/0x11）
+             ↓ CAN + ISO-TP
+应用程序中的 UDS Server
+    └─ 安全条件满足时响应 Programming Session 并跳转
+             ↓
+独立 Bootloader
+    ├─ 最小 UDS Server（会话、安全访问、下载传输、复位）
+    ├─ Flash 擦除、写入、镜像校验
+    └─ 跳转应用 / 失败处理
+```
+
+- UDS 是升级流程使用的标准服务接口，不负责实际擦写 Flash；
+- 应用程序 UDS 负责正常诊断、会话与安全条件，Bootloader UDS 负责应用镜像下载；
+- TSMaster 的 Bootloader 页面属于 UDS 客户端，不能代替 ECU 内的 Bootloader；
+- 高压上电、充电、车辆未静止时必须拒绝进入编程会话。
+
 ## 10. 标定与参数管理
 
 标定量、固定常量和查表数据统一放入 `BMS_DataDictionary.sldd`。
@@ -405,7 +543,9 @@ BMS_Core_StateMachine
 
 - 标定参数和固定常量不能混用；
 - 参数包含中文 Description、单位、范围、默认值和存储类型；
-- XCP/CCP 标定由底层或独立标定模块负责；
+- XCP（必要时再评估 CCP）标定由底层或独立标定模块负责；
+- XCP 只允许修改标定 RAM 中的 `cal_*`，不得写入故障锁存、DTC 状态、状态机状态和继电器输出；
+- 标定参数持久化必须通过受控保存例程完成，不能随每次 XCP 写入自动落盘；
 - `BMS_Core` 不包含 XCP Server 或通信解析逻辑。
 
 ## 11. 代码生成
@@ -520,7 +660,7 @@ Simulink_Signal_Naming_Convention_v0.9.md
 | RTOS | 是否使用 FreeRTOS 及任务优先级尚未确定 |
 | 通信调度 | `BMS_Comm` 的最终调用周期需要结合 DBC 最短 10 ms 报文确认 |
 | VCU/HCU | 内部统一使用 VCU，外部 DBC 暂时保留 HCU 名称 |
-| 标定协议 | XCP、CCP 或自定义协议尚未冻结 |
+| 标定与诊断协议 | XCP 最小从机已建立；正式标定范围、UDS 最小服务集和 Bootloader 接入范围尚未冻结 |
 | 瞬态保护 | 当前只依赖硬件或其他独立保护，不在 100 ms Core 中实现 |
 | 绝缘保护 | Bender 独立完成，不进入 BMS 软件功能范围 |
 | DBC 二进制文件 | 后续需要确认 Git/LFS 和生成产物管理策略 |
@@ -543,3 +683,4 @@ CAN Pack/Unpack 已由现有 `MasterModel_ert_rtw/MasterModel.c` 和 `MasterMode
 |---|---|---|
 | V0.1 | 2026-12-06 | 建立 BSW、BMS_Comm、BMS_Core 三层软件架构初版 |
 | V0.2 | 2026-12-07 | 参考立芯嵌入式的 BSP、Core、Drivers、Middlewares、OS、SYSTEM 和业务层架构，更新目录映射与跨层约束 |
+| V0.3 | 2026-12-28 | 增补诊断、XCP 与 TSMaster 上位机职责边界、安全约束、分阶段接入路线和 ARDEP 参考说明 |

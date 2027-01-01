@@ -246,7 +246,7 @@ MDI=1
 CaptionRenamed=0
 IsExternal=0
 Caption=系统消息
-UICommon=0,-1,0,0,z7XNs8/7z6I_,100,203,8485626344945785636,0
+UICommon=0,-1,0,0,z7XNs8/7z6I_,100,192,8485626344945785636,0
 UIFilter=
 
 [Calibration]
@@ -257,7 +257,7 @@ IsExternal=0
 Caption=XCP 标定与测量
 Debug=1
 LogsCount=0
-UICommon=0,-1,0,0,seq2qA__,100,2401,4508384924035376439,0
+UICommon=0,-1,0,0,seq2qA__,100,2315,4508384924035376439,0
 UIFilter=
 DebugChecksum=0
 
@@ -375,7 +375,7 @@ ChnCANCount=1
 DBFiles0=.\DB\CAN\FSEC_BMS_CAN_ANSI.pdbc
 DBOri0=.\DB\CAN\FSEC_BMS_CAN_ANSI.dbc
 ChnCAN0=0
-UICommon=0,-1,0,0,Q0FOIMr9vt2/4g__,100,407,8861676913836349991,0
+UICommon=0,-1,0,0,Q0FOIMr9vt2/4g__,100,337,8861676913836349991,0
 UIFilter=
 PropertyHeight=372
 PropertyVisible=1
@@ -514,7 +514,7 @@ FNetIfNum=0
 FHWRealVehicleMeasurementMode=0
 
 [TfrmToolboxBuilder]
-UICommon=0,-1,-1,0,zazQx7mkvt/P5MnovMa/qreiu7e+sw__,100,275,7028430468714079489,0
+UICommon=0,-1,-1,0,zazQx7mkvt/P5MnovMa/qreiu7e+sw__,100,290,7028430468714079489,0
 UIFilter=
 ExportsCount=0
 

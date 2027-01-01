@@ -1,5 +1,7 @@
 from TSMaster import *
+import os
 import time
+import zlib
 
 
 def color_rgb(red, green, blue):
@@ -25,8 +27,97 @@ COLOR_RED_BG = color_rgb(253, 238, 238)
 COLOR_AMBER_BG = color_rgb(255, 247, 231)
 
 
+UDS_NRC_NAMES = {
+    0x10: "GeneralReject",
+    0x11: "ServiceNotSupported",
+    0x12: "SubFunctionNotSupported",
+    0x13: "IncorrectMessageLengthOrInvalidFormat",
+    0x22: "ConditionsNotCorrect",
+    0x24: "RequestSequenceError",
+    0x31: "RequestOutOfRange",
+    0x33: "SecurityAccessDenied",
+    0x35: "InvalidKey",
+    0x36: "ExceedNumberOfAttempts",
+    0x37: "RequiredTimeDelayNotExpired",
+    0x78: "ResponsePending",
+    0x7F: "ServiceNotSupportedInActiveSession",
+}
+
+
+def parse_uint(text_value, default=None):
+    text = str(text_value).strip()
+    if not text:
+        return default
+    try:
+        return int(text, 0)
+    except Exception:
+        return default
+
+
+def parse_hex_uint(text_value, default=None):
+    text = str(text_value).strip()
+    if text.lower().startswith("0x"):
+        text = text[2:]
+    if not text:
+        return default
+    try:
+        return int(text, 16)
+    except Exception:
+        return default
+
+
+def parse_hex_bytes(text_value):
+    text = str(text_value).strip().replace("0x", "").replace("0X", "")
+    text = text.replace(" ", "").replace(",", "").replace("_", "")
+    if not text or len(text) % 2 != 0:
+        return None
+    try:
+        return [int(text[idx:idx + 2], 16) for idx in range(0, len(text), 2)]
+    except Exception:
+        return None
+
+
+def bytes_to_hex(data):
+    return " ".join("%02X" % (int(value) & 0xFF) for value in data)
+
+
+def stmin_to_seconds(value):
+    value = int(value) & 0xFF
+    if value <= 0x7F:
+        return value / 1000.0
+    if 0xF1 <= value <= 0xF9:
+        return (value - 0xF0) * 0.0001
+    return 0.001
+
+
+def dtc_status_bits_text(status):
+    definitions = [
+        (0x01, "testFailed"),
+        (0x02, "failedThisCycle"),
+        (0x04, "pending"),
+        (0x08, "confirmed"),
+        (0x10, "notTestedSinceClear"),
+        (0x20, "failedSinceClear"),
+        (0x40, "notTestedThisCycle"),
+        (0x80, "warningRequested"),
+    ]
+    active = [name for mask, name in definitions if status & mask]
+    return ", ".join(active) if active else "none"
+
+
+def compute_xor_key(seed, mask):
+    mask_bytes = [
+        (int(mask) >> 24) & 0xFF,
+        (int(mask) >> 16) & 0xFF,
+        (int(mask) >> 8) & 0xFF,
+        int(mask) & 0xFF,
+    ]
+    return [(int(value) & 0xFF) ^ mask_bytes[idx % 4]
+            for idx, value in enumerate(seed)]
+
+
 class BMS_Host(frmTSForm):
-    """FSEC BMS real-time CAN monitor and minimal XCP measurement/calibration panel."""
+    """FSEC BMS CAN monitor, XCP calibration, UDS diagnostics and Bootloader client."""
 
     DEFAULT_CELL_COUNT = 105
     DEFAULT_TEMP_COUNT = 35
@@ -48,6 +139,24 @@ class BMS_Host(frmTSForm):
     XCP_RES_ID = 0x601
     XCP_MEAS_BASE = 0x20001000
     XCP_CAL_BASE = 0x20001040
+
+    UDS_REQ_ID = 0x7E0
+    UDS_RES_ID = 0x7E8
+    UDS_FUNC_ID = 0x7DF
+    UDS_DEFAULT_TIMEOUT_MS = 2000
+    BOOT_DEFAULT_ADDRESS = 0x08010000
+    BOOT_DEFAULT_BLOCK_SIZE = 128
+    BOOT_DEFAULT_SECURITY_MASK = 0x5A5AA5A5
+
+    BOOT_STEPS = [
+        ("进入扩展会话", "0x10 03"),
+        ("进入编程会话", "0x10 02"),
+        ("安全访问", "0x27"),
+        ("请求下载", "0x34"),
+        ("传输数据", "0x36"),
+        ("退出传输", "0x37"),
+        ("复位/校验", "0x11 01"),
+    ]
 
     ALARM_DEFS = [
         ("ALM_CELL_OV", 7, 2, "单体过压"),
@@ -103,7 +212,7 @@ class BMS_Host(frmTSForm):
         if not self.IsConfigurationLoaded:
             self.Left = 60
             self.Top = 28
-        self.Caption = "FSEC BMS 上位机 | CAN 实时监控与 XCP 标定"
+        self.Caption = "FSEC BMS 上位机 | CAN 监控、XCP 标定与 UDS 升级"
         self.Color = COLOR_BG
         self.DoubleBuffered = True
         self.KeyPreview = True
@@ -210,6 +319,51 @@ class BMS_Host(frmTSForm):
         self.FXcpCalDirty = False
         self.FXcpReadCalAfterWrite = False
         self.FXcpStatusText = "XCP 未连接"
+
+        self.FUdsDirty = True
+        self.FUdsStatusText = "UDS 空闲"
+        self.FUdsSessionText = "当前会话：未知"
+        self.FUdsSecurityText = "安全访问：未解锁"
+        self.FUdsSecurityLevel = 1
+        self.FUdsSecurityUnlocked = False
+        self.FUdsPending = None
+        self.FUdsTxState = None
+        self.FUdsTxPayload = []
+        self.FUdsTxOffset = 0
+        self.FUdsTxSeq = 1
+        self.FUdsRxBuffer = []
+        self.FUdsRxExpected = 0
+        self.FUdsRxNextSeq = 1
+        self.FUdsTrace = []
+        self.FUdsTraceSeq = 0
+        self.FUdsDtcRows = []
+        self.FUdsLastResult = "等待诊断请求"
+        self.FUdsLastSeed = []
+
+        self.FBootDirty = True
+        self.FBootStatusText = "Bootloader 未开始"
+        self.FBootStatusColor = COLOR_MUTED
+        self.FBootLoaded = False
+        self.FBootFileName = ""
+        self.FBootImage = b""
+        self.FBootCrc32 = 0
+        self.FBootUpgradeActive = False
+        self.FBootStep = -1
+        self.FBootStepStates = [("待执行", "") for _ in range(len(self.BOOT_STEPS))]
+        self.FBootProgress = 0
+        self.FBootAddress = self.BOOT_DEFAULT_ADDRESS
+        self.FBootConfiguredBlockSize = self.BOOT_DEFAULT_BLOCK_SIZE
+        self.FBootChunkSize = self.BOOT_DEFAULT_BLOCK_SIZE
+        self.FBootSecurityLevel = 0
+        self.FBootSecurityMask = self.BOOT_DEFAULT_SECURITY_MASK
+        self.FBootSecurityKey = []
+        self.FBootSecuritySubstep = 0
+        self.FBootTimeoutSec = 5.0
+        self.FBootOffset = 0
+        self.FBootNextOffset = 0
+        self.FBootSequence = 1
+        self.FBootLastSequence = 0
+        self.FBootExpectedTotal = 0
 
     # ------------------------------------------------------------------
     # UI construction helpers
@@ -458,13 +612,17 @@ class BMS_Host(frmTSForm):
         self.pageTemp = self.AddPanel(self, 206, 64, 1742, 690, COLOR_BG)
         self.pageAlarm = self.AddPanel(self, 206, 64, 1742, 690, COLOR_BG)
         self.pageXcp = self.AddPanel(self, 206, 64, 1742, 690, COLOR_BG)
+        self.pageUds = self.AddPanel(self, 206, 64, 1742, 690, COLOR_BG)
+        self.pageBoot = self.AddPanel(self, 206, 64, 1742, 690, COLOR_BG)
         self.FPages = [self.pageMain, self.pageVolt, self.pageTemp,
-                       self.pageAlarm, self.pageXcp]
+                       self.pageAlarm, self.pageXcp, self.pageUds, self.pageBoot]
         self.BuildMainPage()
         self.BuildVoltagePage()
         self.BuildTempPage()
         self.BuildAlarmPage()
         self.BuildXcpPage()
+        self.BuildUdsPage()
+        self.BuildBootPage()
         self.BuildBottomBar()
         self.BuildChannelConfigModal()
         self.SwitchPage(0)
@@ -484,7 +642,7 @@ class BMS_Host(frmTSForm):
                       height_px=-16, align="center")
         self.AddLabel(pnl, "FSEC BMS 调试软件", 64, 3, 360, 26,
                       bold=True, color=COLOR_NAVY, height_px=-16)
-        self.AddLabel(pnl, "Battery Management System · 实时监控与在线标定",
+        self.AddLabel(pnl, "Battery Management System · 监控、标定与诊断升级",
                       64, 28, 560, 18, color=COLOR_MUTED, height_px=-11)
 
         self.lblBusState = self.AddLabel(pnl, "总线：未启动", 1360, 14, 150, 24,
@@ -516,6 +674,8 @@ class BMS_Host(frmTSForm):
             "温度采集",
             "故障与告警",
             "XCP 标定与测量",
+            "UDS 诊断",
+            "Bootloader 升级",
         ]
         for idx, caption in enumerate(nav_items):
             item_panel, item_label = self.AddFlatButton(
@@ -534,6 +694,8 @@ class BMS_Host(frmTSForm):
         self.AddLabel(pnl, "DBC：FSEC_BMS_CAN_ANSI", 16, 584, 152, 20,
                       color=COLOR_MUTED, height_px=-11)
         self.AddLabel(pnl, "XCP：0x600 / 0x601", 16, 610, 152, 20,
+                      color=COLOR_MUTED, height_px=-11)
+        self.AddLabel(pnl, "UDS：0x7E0 / 0x7E8", 16, 636, 152, 20,
                       color=COLOR_MUTED, height_px=-11)
 
     def SwitchPage(self, page_index):
@@ -854,10 +1016,244 @@ class BMS_Host(frmTSForm):
             18, 382, 870, 180, color=COLOR_MUTED, word_wrap=True,
             height_px=-11)
 
+    def BuildUdsPage(self):
+        top = self.AddCard(self.pageUds, 0, 0, 1742, 68, COLOR_WHITE,
+                           frame_width=2)
+        self.AddLabel(top, "UDS on ISO-TP · ISO 14229 诊断服务",
+                      14, 8, 640, 24, bold=True, color=COLOR_NAVY,
+                      height_px=-14)
+        self.AddLabel(
+            top,
+            "物理请求 0x7E0  ·  物理响应 0x7E8  ·  功能请求 0x7DF  ·  Classic CAN 11-bit",
+            14, 36, 760, 18, color=COLOR_MUTED, height_px=-11)
+        self.lblUdsState = self.AddLabel(
+            top, self.FUdsStatusText, 980, 22, 740, 24,
+            bold=True, color=COLOR_MUTED, align="right")
+
+        left = self.AddCard(self.pageUds, 0, 80, 560, 600,
+                            COLOR_WHITE, frame_width=2)
+        self.AddCardHeader(left, "诊断会话、DID 与安全访问", 556, 38)
+
+        self.AddLabel(left, "会话控制", 18, 50, 160, 20,
+                      bold=True, color=COLOR_NAVY)
+        self.btnUdsTest = self.AddButton(
+            left, "检测在线", 18, 76, 118, 30, self.OnUdsTestClick)
+        self.btnUdsDefault = self.AddButton(
+            left, "默认会话", 142, 76, 118, 30, self.OnUdsDefaultSessionClick)
+        self.btnUdsExtended = self.AddButton(
+            left, "扩展会话", 266, 76, 118, 30, self.OnUdsExtendedSessionClick)
+        self.btnUdsTester = self.AddButton(
+            left, "TesterPresent", 390, 76, 146, 30, self.OnUdsTesterPresentClick)
+        self.lblUdsSession = self.AddLabel(
+            left, self.FUdsSessionText, 18, 112, 520, 20,
+            bold=True, color=COLOR_TEXT)
+        self.AddPanel(left, 18, 140, 520, 1, COLOR_BORDER)
+
+        self.AddLabel(left, "读取 DID", 18, 154, 96, 20,
+                      bold=True, color=COLOR_NAVY)
+        self.AddLabel(left, "DID(Hex)", 112, 158, 70, 18,
+                      color=COLOR_MUTED, height_px=-11)
+        self.edtUdsDid = self.AddEdit(left, "F190", 184, 150, 130, 28)
+        self.btnUdsReadDid = self.AddButton(
+            left, "读取 DID", 326, 148, 140, 30, self.OnUdsReadDidClick)
+        self.lblUdsDidResult = self.AddLabel(
+            left, "未读取", 18, 186, 520, 46, color=COLOR_TEXT,
+            word_wrap=True, height_px=-11)
+
+        self.AddPanel(left, 18, 236, 520, 1, COLOR_BORDER)
+        self.AddLabel(left, "安全访问", 18, 248, 100, 20,
+                      bold=True, color=COLOR_NAVY)
+        self.AddLabel(left, "Level", 112, 252, 46, 18,
+                      color=COLOR_MUTED, height_px=-11)
+        self.edtUdsSecurityLevel = self.AddEdit(left, "01", 160, 244, 64, 28)
+        self.btnUdsRequestSeed = self.AddButton(
+            left, "请求种子 0x27", 236, 242, 160, 30,
+            self.OnUdsRequestSeedClick)
+        self.AddLabel(left, "Seed", 18, 286, 70, 18,
+                      color=COLOR_MUTED, height_px=-11)
+        self.edtUdsSeed = self.AddEdit(left, "", 100, 278, 250, 28)
+        self.AddLabel(left, "Key", 18, 320, 70, 18,
+                      color=COLOR_MUTED, height_px=-11)
+        self.edtUdsKey = self.AddEdit(left, "", 100, 312, 230, 28)
+        self.btnUdsSendKey = self.AddButton(
+            left, "发送密钥", 340, 310, 140, 30, self.OnUdsSendKeyClick)
+        self.lblUdsSecurity = self.AddLabel(
+            left, self.FUdsSecurityText, 18, 348, 500, 20,
+            bold=True, color=COLOR_TEXT)
+
+        self.AddPanel(left, 18, 378, 520, 1, COLOR_BORDER)
+        self.chkUdsClearSafe = self.AddCheckBox(
+            left, "清除 DTC 安全条件：高压断开、未充电、车辆静止",
+            18, 388, 510, False)
+        self.btnUdsReadDtc = self.AddButton(
+            left, "读取 DTC 0x19", 18, 422, 150, 32,
+            self.OnUdsReadDtcClick)
+        self.btnUdsClearDtc = self.AddButton(
+            left, "清除 DTC 0x14", 178, 422, 150, 32,
+            self.OnUdsClearDtcClick)
+        self.lblUdsResult = self.AddLabel(
+            left, self.FUdsLastResult, 18, 466, 520, 112,
+            color=COLOR_TEXT, word_wrap=True, height_px=-12)
+
+        right = self.AddCard(self.pageUds, 574, 80, 1168, 600,
+                             COLOR_WHITE, frame_width=2)
+        self.AddCardHeader(right, "DTC 列表与 UDS 报文跟踪", 1164, 38)
+        self.AddLabel(right, "DTC 列表（0x19 02 FF）", 14, 48, 320, 20,
+                      bold=True, color=COLOR_NAVY)
+        self.grdUdsDtc = self.AddGrid(
+            right, 12, 72, 1140, 230, 10, 4,
+            column_widths=[130, 120, 320, 568],
+            row_height=23, font_height=-13)
+        for col, text in enumerate(["DTC", "状态字节", "状态位", "说明"]):
+            self.grdUdsDtc.SetCell(col, 0, text)
+        for row in range(1, 10):
+            for col in range(4):
+                self.grdUdsDtc.SetCell(col, row, "")
+
+        self.AddLabel(right, "UDS 报文跟踪（最近 9 条）", 14, 312, 320, 20,
+                      bold=True, color=COLOR_NAVY)
+        self.grdUdsTrace = self.AddGrid(
+            right, 12, 338, 1140, 250, 10, 4,
+            column_widths=[60, 80, 570, 428],
+            row_height=25, font_height=-12)
+        for col, text in enumerate(["序号", "方向", "数据(Hex)", "说明"]):
+            self.grdUdsTrace.SetCell(col, 0, text)
+        for row in range(1, 10):
+            for col in range(4):
+                self.grdUdsTrace.SetCell(col, row, "")
+
+    def BuildBootPage(self):
+        top = self.AddCard(self.pageBoot, 0, 0, 1742, 68, COLOR_WHITE,
+                           frame_width=2)
+        self.AddLabel(top, "UDS Bootloader 升级 · 固件写入客户端",
+                      14, 8, 760, 24, bold=True, color=COLOR_NAVY,
+                      height_px=-14)
+        self.AddLabel(
+            top,
+            "上位机负责 UDS 下载流程；Flash 擦写、校验与跳转由独立 Bootloader 固件实现",
+            14, 36, 880, 18, color=COLOR_MUTED, height_px=-11)
+        self.lblBootTopState = self.AddLabel(
+            top, self.FBootStatusText, 980, 22, 740, 24,
+            bold=True, color=self.FBootStatusColor, align="right")
+
+        left = self.AddCard(self.pageBoot, 0, 80, 760, 600,
+                            COLOR_WHITE, frame_width=2)
+        self.AddCardHeader(left, "1. 固件镜像与升级参数", 756, 38)
+        self.AddLabel(left, "固件文件(.bin)", 18, 56, 130, 20,
+                      color=COLOR_MUTED)
+        self.edtBootFile = self.AddEdit(left, "", 166, 48, 450, 28)
+        self.btnBootLoadFile = self.AddButton(
+            left, "读取镜像", 626, 46, 116, 30, self.OnBootLoadFileClick)
+        self.lblBootFileInfo = self.AddLabel(
+            left, "未加载镜像", 18, 82, 720, 40, color=COLOR_TEXT,
+            word_wrap=True, height_px=-11)
+
+        self.AddLabel(left, "写入地址(Hex)", 18, 132, 130, 20,
+                      color=COLOR_MUTED)
+        self.edtBootAddress = self.AddEdit(
+            left, "0x%08X" % self.BOOT_DEFAULT_ADDRESS, 166, 126, 220, 28)
+        self.AddLabel(left, "必须与 Bootloader/链接脚本的 App 分区一致",
+                      398, 132, 340, 20, color=COLOR_AMBER,
+                      height_px=-11)
+
+        self.AddLabel(left, "数据块大小(Byte)", 18, 170, 130, 20,
+                      color=COLOR_MUTED)
+        self.edtBootBlockSize = self.AddEdit(
+            left, str(self.BOOT_DEFAULT_BLOCK_SIZE), 166, 164, 100, 28)
+        self.AddLabel(left, "每块 16~1024；实际值不超过 ECU 允许的最大块长",
+                      286, 170, 450, 20, color=COLOR_MUTED,
+                      height_px=-11)
+
+        self.AddLabel(left, "安全等级(0=跳过)", 18, 208, 130, 20,
+                      color=COLOR_MUTED)
+        self.edtBootSecurityLevel = self.AddEdit(left, "0", 166, 202, 100, 28)
+        self.AddLabel(left, "开发阶段可填 0；正式 Bootloader 建议启用 0x27",
+                      286, 208, 450, 20, color=COLOR_MUTED,
+                      height_px=-11)
+
+        self.AddLabel(left, "Key Mask(Hex)", 18, 246, 130, 20,
+                      color=COLOR_MUTED)
+        self.edtBootKeyMask = self.AddEdit(
+            left, "%08X" % self.BOOT_DEFAULT_SECURITY_MASK,
+            166, 240, 170, 28)
+        self.AddLabel(left, "占位算法：Key[i] = Seed[i] XOR Mask 大端字节",
+                      350, 246, 386, 20, color=COLOR_AMBER,
+                      height_px=-11)
+
+        self.AddLabel(left, "UDS 超时(ms)", 18, 284, 130, 20,
+                      color=COLOR_MUTED)
+        self.edtBootTimeout = self.AddEdit(left, "5000", 166, 278, 100, 28)
+        self.AddLabel(left, "擦写 Flash 可适当增大；NRC 0x78 会自动延长等待",
+                      286, 284, 450, 20, color=COLOR_MUTED,
+                      height_px=-11)
+
+        self.chkBootSafe = self.AddCheckBox(
+            left, "已确认：高压断开、未充电、车辆静止，允许进入 Bootloader",
+            18, 322, 716, False)
+        self.chkBootReset = self.AddCheckBox(
+            left, "RequestTransferExit 后发送 ECU Reset (0x11 01)",
+            18, 356, 520, True)
+        self.btnBootStart = self.AddButton(
+            left, "开始升级", 18, 404, 168, 38, self.OnBootStartClick)
+        self.btnBootCancel = self.AddButton(
+            left, "停止升级", 198, 404, 128, 38, self.OnBootCancelClick)
+        self.AddLabel(
+            left,
+            "注意：\n"
+            "1. 当前面板是 UDS Bootloader 客户端，不是 Bootloader 本体。\n"
+            "2. 只有 ECU/Bootloader 已实现 0x10/0x27/0x34/0x36/0x37/0x11 时才能完成升级。\n"
+            "3. 升级中断可能留下未完成镜像，取消后不要直接复位或断电。\n"
+            "4. 写入地址、安全算法和块大小必须与最终 Bootloader 协议一致。",
+            18, 458, 720, 128, color=COLOR_AMBER, word_wrap=True,
+            height_px=-11)
+
+        right = self.AddCard(self.pageBoot, 774, 80, 968, 600,
+                             COLOR_WHITE, frame_width=2)
+        self.AddCardHeader(right, "2. Bootloader 升级流程（UDS 客户端）", 964, 38)
+        self.lblBootStatus = self.AddLabel(
+            right, self.FBootStatusText, 18, 48, 928, 44,
+            bold=True, color=self.FBootStatusColor, word_wrap=True,
+            height_px=-14)
+        self.bootProgressBg = self.AddPanel(
+            right, 18, 106, 928, 20, COLOR_OFF)
+        self.bootProgressFill = self.AddPanel(
+            self.bootProgressBg, 0, 0, 0, 20, COLOR_BLUE)
+        self.lblBootProgress = self.AddLabel(
+            right, "0%", 820, 130, 126, 20, bold=True,
+            color=COLOR_NAVY, align="right")
+
+        self.grdBootSteps = self.AddGrid(
+            right, 18, 160, 928, 310, 8, 5,
+            column_widths=[50, 180, 140, 110, 446],
+            row_height=38, font_height=-13)
+        for col, text in enumerate(["序号", "阶段", "UDS 服务", "状态", "说明"]):
+            self.grdBootSteps.SetCell(col, 0, text)
+        for idx, (stage, service) in enumerate(self.BOOT_STEPS):
+            row = idx + 1
+            self.grdBootSteps.SetCell(0, row, str(idx + 1))
+            self.grdBootSteps.SetCell(1, row, stage)
+            self.grdBootSteps.SetCell(2, row, service)
+            self.grdBootSteps.SetCell(3, row, "待执行")
+            self.grdBootSteps.SetCell(4, row, "")
+
+        self.AddLabel(
+            right,
+            "流程：扩展会话 → 编程会话 → SecurityAccess → RequestDownload → "
+            "TransferData 分块 → RequestTransferExit → ECU Reset。\n"
+            "Bootloader 是独立固件组件；UDS 只是升级使用的标准服务接口。",
+            18, 486, 928, 82, color=COLOR_MUTED, word_wrap=True,
+            height_px=-11)
+
     def BuildBottomBar(self):
         self.AddPanel(self, 12, 756, 1936, 1, COLOR_BORDER)
         self.lblBottomXcp = self.AddLabel(
-            self, "XCP: 未连接", 14, 760, 220, 18,
+            self, "XCP: 未连接", 14, 760, 200, 18,
+            color=COLOR_MUTED, height_px=-11)
+        self.lblBottomUds = self.AddLabel(
+            self, "UDS: 空闲", 224, 760, 250, 18,
+            color=COLOR_MUTED, height_px=-11)
+        self.lblBottomBoot = self.AddLabel(
+            self, "Boot: 未开始", 486, 760, 300, 18,
             color=COLOR_MUTED, height_px=-11)
         self.AddLabel(
             self, "Designed By QMY And Codex", 1300, 760, 648, 18,
@@ -1012,6 +1408,17 @@ class BMS_Host(frmTSForm):
         self.FXcpActive = None
         self.FXcpQueue = []
         self.FXcpStatusText = "XCP 已断开（总线停止）"
+        self.UdsResetTransport("总线停止")
+        self.FUdsSessionText = "当前会话：未知"
+        self.FUdsSecurityText = "安全访问：未解锁"
+        self.FUdsSecurityUnlocked = False
+        if self.FBootUpgradeActive:
+            if 0 <= self.FBootStep < len(self.FBootStepStates):
+                self.FBootStepStates[self.FBootStep] = ("已停止", "总线采集停止")
+            self.FBootUpgradeActive = False
+            self.FBootStatusText = "升级已停止（总线停止）"
+            self.FBootStatusColor = COLOR_RED
+            self.FBootDirty = True
         self.FDirtyMain = True
         self.FXcpDirty = True
         self.RefreshBusState()
@@ -1053,6 +1460,9 @@ class BMS_Host(frmTSForm):
         is_std = bool(getattr(ACAN, "is_std", False))
         if is_std and can_id == self.XCP_RES_ID:
             self.HandleXcpResponse(data)
+            return
+        if is_std and can_id == self.UDS_RES_ID:
+            self.HandleUdsCanFrame(data)
             return
 
         now = time.time()
@@ -1204,6 +1614,7 @@ class BMS_Host(frmTSForm):
 
     def OnUiTimer(self, sender):
         now = time.time()
+        self.CheckUdsTimeout(now)
         self.CheckXcpTimeout(now)
         self.ProcessXcpQueue(now)
         self.RefreshAllUi(False)
@@ -1232,6 +1643,14 @@ class BMS_Host(frmTSForm):
         if force or self.FXcpDirty:
             self.RefreshXcpUi()
             self.FXcpDirty = False
+
+        if force or self.FUdsDirty:
+            self.RefreshUdsUi()
+            self.FUdsDirty = False
+
+        if force or self.FBootDirty:
+            self.RefreshBootUi()
+            self.FBootDirty = False
 
     def RefreshMainUi(self, now):
         self.FCards["lblPackVolt"].Caption = self.FormatValue(
@@ -1390,6 +1809,28 @@ class BMS_Host(frmTSForm):
             else "XCP: 未连接"
         self.lblBottomXcp.Font.Color = COLOR_GREEN if self.FXcpConnected \
             else COLOR_MUTED
+        self.lblBottomUds.Caption = self.FUdsStatusText \
+            if self.FUdsStatusText.startswith("UDS") \
+            else "UDS: " + self.FUdsStatusText
+        if "失败" in self.FUdsStatusText or "超时" in self.FUdsStatusText \
+                or "错误" in self.FUdsStatusText:
+            self.lblBottomUds.Font.Color = COLOR_RED
+        elif "在线" in self.FUdsStatusText or "正常" in self.FUdsStatusText:
+            self.lblBottomUds.Font.Color = COLOR_GREEN
+        else:
+            self.lblBottomUds.Font.Color = COLOR_MUTED
+        if self.FBootUpgradeActive:
+            boot_text = "升级中 %d%%" % self.FBootProgress
+        elif self.FBootStatusColor == COLOR_GREEN:
+            boot_text = "已完成"
+        elif self.FBootStatusColor == COLOR_RED:
+            boot_text = "异常"
+        elif self.FBootStatusColor == COLOR_BLUE:
+            boot_text = "待升级"
+        else:
+            boot_text = "未开始"
+        self.lblBottomBoot.Caption = "Boot: " + boot_text
+        self.lblBottomBoot.Font.Color = self.FBootStatusColor
 
     def RefreshFaultLevel(self):
         level = self.FInfo["alarmLevel"]
@@ -1818,6 +2259,945 @@ class BMS_Host(frmTSForm):
                 if value is not None:
                     self.FXcpCalEdits[name].Text = str(value)
             self.FXcpCalDirty = False
+
+    # ------------------------------------------------------------------
+    # UDS on ISO-TP client and diagnostic handlers
+    # ------------------------------------------------------------------
+
+    def SendStdCanFrame(self, can_id, data):
+        payload = [int(value) & 0xFF for value in data]
+        if len(payload) > 8:
+            raise ValueError("CAN frame length exceeds 8 bytes")
+        payload.extend([0] * (8 - len(payload)))
+        can = RawCAN(can_id, 8)
+        can.is_data = True
+        can.is_std = True
+        can.is_edl = False
+        can.idx_chn = 0
+        can.data = payload
+        result = com.transmit_can_async(can)
+        if result != 0:
+            raise RuntimeError("CAN transmit returned %d" % result)
+
+    def AddUdsTrace(self, direction, data, note):
+        self.FUdsTraceSeq += 1
+        self.FUdsTrace.append((
+            self.FUdsTraceSeq,
+            direction,
+            bytes_to_hex(data),
+            note,
+        ))
+        if len(self.FUdsTrace) > 40:
+            self.FUdsTrace = self.FUdsTrace[-40:]
+        self.FUdsDirty = True
+
+    def UdsResetTransport(self, reason="UDS 空闲"):
+        self.FUdsPending = None
+        self.FUdsTxState = None
+        self.FUdsTxPayload = []
+        self.FUdsTxOffset = 0
+        self.FUdsTxSeq = 1
+        self.FUdsRxBuffer = []
+        self.FUdsRxExpected = 0
+        self.FUdsRxNextSeq = 1
+        self.FUdsStatusText = reason
+        self.FUdsDirty = True
+
+    def UdsIsPositive(self, response, request_sid):
+        return bool(response) and response[0] == ((request_sid + 0x40) & 0xFF)
+
+    def UdsErrorText(self, response):
+        if len(response) >= 3 and response[0] == 0x7F:
+            sid = response[1]
+            nrc = response[2]
+            return "UDS 负响应：SID 0x%02X，NRC 0x%02X（%s）" % (
+                sid, nrc, UDS_NRC_NAMES.get(nrc, "Unknown"))
+        return "UDS 响应格式异常：%s" % bytes_to_hex(response)
+
+    def UdsSetResult(self, text, status_text=None):
+        self.FUdsLastResult = text
+        if status_text is not None:
+            self.FUdsStatusText = status_text
+        self.FUdsDirty = True
+
+    def FailUdsPending(self, message, invoke_error=True):
+        pending = self.FUdsPending
+        self.UdsResetTransport(message)
+        self.AddUdsTrace("ERR", [], message)
+        self.log_error(message)
+        if invoke_error and pending is not None and pending.get("on_error"):
+            pending["on_error"](message)
+
+    def CheckUdsTimeout(self, now):
+        pending = self.FUdsPending
+        if pending is None:
+            return
+        if now - pending["last_activity"] > pending["timeout"]:
+            self.FailUdsPending("UDS 响应超时（%s）" % pending.get("note", "请求"))
+
+    def SendUdsRequest(self, payload, callback, note="", timeout=None,
+                       on_error=None):
+        if not app.is_connected():
+            self.log_error("请先启动总线采集，再发送 UDS 请求")
+            return False
+        if self.FUdsPending is not None or self.FUdsTxState is not None:
+            self.log_error("UDS 上一条请求尚未结束，请等待响应或超时")
+            return False
+
+        payload = [int(value) & 0xFF for value in payload]
+        if not payload:
+            self.log_error("UDS 请求不能为空")
+            return False
+        if len(payload) > 0xFFF:
+            self.log_error("当前 ISO-TP 客户端仅支持 4095 字节以内的请求")
+            return False
+
+        now = time.time()
+        timeout_sec = 2.0 if timeout is None else float(timeout)
+        request_note = note or ("UDS 0x%02X" % payload[0])
+        self.FUdsPending = {
+            "payload": payload,
+            "callback": callback,
+            "on_error": on_error,
+            "note": request_note,
+            "request_sid": payload[0],
+            "timeout": timeout_sec,
+            "last_activity": now,
+        }
+        self.FUdsRxBuffer = []
+        self.FUdsRxExpected = 0
+        self.FUdsRxNextSeq = 1
+        self.AddUdsTrace("TX", payload, request_note)
+        self.FUdsStatusText = "等待 UDS 响应（%s）" % request_note
+        self.FUdsDirty = True
+
+        try:
+            if len(payload) <= 7:
+                frame = [(len(payload) & 0x0F)] + payload
+                self.FUdsTxState = "wait_response"
+                self.SendStdCanFrame(self.UDS_REQ_ID, frame)
+            else:
+                length = len(payload)
+                frame = [0x10 | ((length >> 8) & 0x0F), length & 0xFF]
+                frame.extend(payload[:6])
+                self.FUdsTxPayload = payload
+                self.FUdsTxOffset = 6
+                self.FUdsTxSeq = 1
+                self.FUdsTxState = "wait_fc"
+                self.SendStdCanFrame(self.UDS_REQ_ID, frame)
+            return True
+        except Exception as ex:
+            self.FailUdsPending("UDS 发送失败：%s" % ex)
+            return False
+
+    def SendUdsConsecutiveFrames(self, block_size, stmin_sec):
+        sent_in_block = 0
+        while self.FUdsTxOffset < len(self.FUdsTxPayload):
+            if block_size > 0 and sent_in_block >= block_size:
+                self.FUdsTxState = "wait_fc"
+                self.FUdsPending["last_activity"] = time.time()
+                self.FUdsStatusText = "等待 ISO-TP 下一帧流控"
+                self.FUdsDirty = True
+                return
+            chunk = self.FUdsTxPayload[
+                self.FUdsTxOffset:self.FUdsTxOffset + 7]
+            frame = [0x20 | (self.FUdsTxSeq & 0x0F)] + chunk
+            self.SendStdCanFrame(self.UDS_REQ_ID, frame)
+            self.FUdsTxOffset += len(chunk)
+            self.FUdsTxSeq = (self.FUdsTxSeq + 1) & 0x0F
+            sent_in_block += 1
+            if self.FUdsTxOffset < len(self.FUdsTxPayload) and stmin_sec > 0:
+                time.sleep(stmin_sec)
+        self.FUdsTxState = "wait_response"
+        self.FUdsPending["last_activity"] = time.time()
+        self.FUdsStatusText = "等待 UDS 响应"
+        self.FUdsDirty = True
+
+    def CompleteUdsResponse(self, response):
+        pending = self.FUdsPending
+        if pending is None:
+            return
+        response = [int(value) & 0xFF for value in response]
+
+        if len(response) >= 3 and response[0] == 0x7F and response[2] == 0x78:
+            pending["last_activity"] = time.time()
+            self.FUdsTxState = None
+            self.FUdsRxBuffer = []
+            self.FUdsRxExpected = 0
+            self.AddUdsTrace("RX", response, "ResponsePending (0x78)")
+            self.FUdsStatusText = "ECU 响应挂起 0x78，继续等待"
+            self.FUdsDirty = True
+            return
+
+        self.FUdsPending = None
+        self.FUdsTxState = None
+        self.FUdsTxPayload = []
+        self.FUdsTxOffset = 0
+        self.FUdsRxBuffer = []
+        self.FUdsRxExpected = 0
+        self.FUdsRxNextSeq = 1
+
+        note = pending.get("note", "")
+        if len(response) >= 3 and response[0] == 0x7F:
+            note = "NRC 0x%02X %s" % (
+                response[2], UDS_NRC_NAMES.get(response[2], "Unknown"))
+        self.AddUdsTrace("RX", response, note)
+        self.FUdsStatusText = "UDS 通信正常"
+        self.FUdsDirty = True
+        if pending.get("callback") is not None:
+            pending["callback"](response)
+
+    def HandleUdsCanFrame(self, data):
+        if self.FUdsPending is None:
+            return
+        pci = data[0] & 0xF0
+
+        if self.FUdsTxState == "wait_fc" and pci == 0x30:
+            self.FUdsPending["last_activity"] = time.time()
+            flow_status = data[0] & 0x0F
+            if flow_status == 0:
+                block_size = int(data[1])
+                stmin_sec = stmin_to_seconds(data[2])
+                self.FUdsTxState = "sending_cf"
+                try:
+                    self.SendUdsConsecutiveFrames(block_size, stmin_sec)
+                except Exception as ex:
+                    self.FailUdsPending("ISO-TP 连续帧发送失败：%s" % ex)
+            elif flow_status == 1:
+                self.FUdsStatusText = "ECU 请求继续等待流控"
+                self.FUdsDirty = True
+            else:
+                self.FailUdsPending("ISO-TP 流控溢出或非法状态 0x%X" % flow_status)
+            return
+
+        if pci == 0x00:
+            length = data[0] & 0x0F
+            if length == 0 or length > 7:
+                self.FailUdsPending("ISO-TP 单帧长度非法")
+                return
+            self.CompleteUdsResponse(data[1:1 + length])
+            return
+
+        if pci == 0x10:
+            if self.FUdsTxState == "wait_fc":
+                self.FailUdsPending("多帧请求未完成时收到异常响应")
+                return
+            length = ((data[0] & 0x0F) << 8) | data[1]
+            if length <= 7:
+                self.FailUdsPending("ISO-TP 首帧长度非法")
+                return
+            self.FUdsRxBuffer = data[2:8]
+            self.FUdsRxExpected = length
+            self.FUdsRxNextSeq = 1
+            self.FUdsTxState = "rx_multi"
+            self.FUdsPending["last_activity"] = time.time()
+            try:
+                self.SendStdCanFrame(self.UDS_REQ_ID, [0x30, 0x00, 0x00])
+            except Exception as ex:
+                self.FailUdsPending("ISO-TP 流控帧发送失败：%s" % ex)
+                return
+            self.FUdsStatusText = "接收 ISO-TP 多帧响应（%d 字节）" % length
+            self.FUdsDirty = True
+            return
+
+        if pci == 0x20:
+            if self.FUdsRxExpected <= 0:
+                self.FailUdsPending("收到无效的 ISO-TP 连续帧")
+                return
+            sequence = data[0] & 0x0F
+            if sequence != self.FUdsRxNextSeq:
+                self.FailUdsPending(
+                    "ISO-TP 序号错误：期望 %d，收到 %d" % (
+                        self.FUdsRxNextSeq, sequence))
+                return
+            self.FUdsRxBuffer.extend(data[1:8])
+            self.FUdsRxNextSeq = (self.FUdsRxNextSeq + 1) & 0x0F
+            self.FUdsPending["last_activity"] = time.time()
+            if len(self.FUdsRxBuffer) >= self.FUdsRxExpected:
+                response = self.FUdsRxBuffer[:self.FUdsRxExpected]
+                self.CompleteUdsResponse(response)
+            else:
+                self.FUdsDirty = True
+
+    def RefreshUdsUi(self):
+        if hasattr(self, "lblUdsState"):
+            self.lblUdsState.Caption = self.FUdsStatusText
+            if "失败" in self.FUdsStatusText or "超时" in self.FUdsStatusText:
+                self.lblUdsState.Font.Color = COLOR_RED
+            elif "等待" in self.FUdsStatusText:
+                self.lblUdsState.Font.Color = COLOR_BLUE
+            elif "正常" in self.FUdsStatusText or "在线" in self.FUdsStatusText:
+                self.lblUdsState.Font.Color = COLOR_GREEN
+            else:
+                self.lblUdsState.Font.Color = COLOR_MUTED
+        if hasattr(self, "lblUdsSession"):
+            self.lblUdsSession.Caption = self.FUdsSessionText
+        if hasattr(self, "lblUdsSecurity"):
+            self.lblUdsSecurity.Caption = self.FUdsSecurityText
+            self.lblUdsSecurity.Font.Color = COLOR_GREEN \
+                if self.FUdsSecurityUnlocked else COLOR_TEXT
+        if hasattr(self, "lblUdsResult"):
+            self.lblUdsResult.Caption = self.FUdsLastResult
+
+        if hasattr(self, "grdUdsDtc"):
+            wanted_rows = max(6, min(10, len(self.FUdsDtcRows) + 1))
+            if self.grdUdsDtc.RowCount != wanted_rows:
+                self.grdUdsDtc.RowCount = wanted_rows
+            for row in range(1, wanted_rows):
+                item = self.FUdsDtcRows[row - 1] if row - 1 < len(self.FUdsDtcRows) else None
+                self.grdUdsDtc.SetCell(0, row, "" if item is None else "0x%06X" % item[0])
+                self.grdUdsDtc.SetCell(1, row, "" if item is None else "0x%02X" % item[1])
+                self.grdUdsDtc.SetCell(2, row, "" if item is None else item[2])
+                self.grdUdsDtc.SetCell(3, row, "" if item is None else item[3])
+
+        if hasattr(self, "grdUdsTrace"):
+            visible = self.FUdsTrace[-9:]
+            wanted_rows = max(6, min(10, len(visible) + 1))
+            if self.grdUdsTrace.RowCount != wanted_rows:
+                self.grdUdsTrace.RowCount = wanted_rows
+            for row in range(1, wanted_rows):
+                item = visible[row - 1] if row - 1 < len(visible) else None
+                self.grdUdsTrace.SetCell(0, row, "" if item is None else str(item[0]))
+                self.grdUdsTrace.SetCell(1, row, "" if item is None else item[1])
+                self.grdUdsTrace.SetCell(2, row, "" if item is None else item[2])
+                self.grdUdsTrace.SetCell(3, row, "" if item is None else item[3])
+
+    def OnUdsTestClick(self, sender):
+        self.SendUdsRequest(
+            [0x3E, 0x00],
+            self.HandleUdsTestResponse,
+            "TesterPresent 检测在线")
+
+    def OnUdsTesterPresentClick(self, sender):
+        self.SendUdsRequest(
+            [0x3E, 0x00],
+            self.HandleUdsTestResponse,
+            "TesterPresent 0x3E 00")
+
+    def HandleUdsTestResponse(self, response):
+        if self.UdsIsPositive(response, 0x3E):
+            self.FUdsLastResult = "ECU 响应 TesterPresent，UDS 通信正常"
+            self.FUdsStatusText = "UDS ECU 在线"
+            self.log_ok("UDS ECU 在线")
+            self.FUdsDirty = True
+        else:
+            message = self.UdsErrorText(response)
+            self.FUdsLastResult = message
+            self.FUdsStatusText = "UDS 检测失败"
+            self.log_error(message)
+            self.FUdsDirty = True
+
+    def SendUdsSession(self, session):
+        self.SendUdsRequest(
+            [0x10, session],
+            lambda response, s=session: self.HandleUdsSessionResponse(s, response),
+            "DiagnosticSessionControl 0x%02X" % session)
+
+    def OnUdsDefaultSessionClick(self, sender):
+        self.SendUdsSession(0x01)
+
+    def OnUdsExtendedSessionClick(self, sender):
+        self.SendUdsSession(0x03)
+
+    def HandleUdsSessionResponse(self, session, response):
+        if not self.UdsIsPositive(response, 0x10) or len(response) < 2 \
+                or response[1] != session:
+            message = self.UdsErrorText(response)
+            self.FUdsLastResult = message
+            self.FUdsStatusText = "会话切换失败"
+            self.log_error(message)
+            self.FUdsDirty = True
+            return
+        names = {0x01: "Default", 0x02: "Programming", 0x03: "Extended"}
+        self.FUdsSessionText = "当前会话：%s (0x%02X)" % (
+            names.get(session, "Unknown"), session)
+        self.FUdsSecurityUnlocked = False
+        self.FUdsSecurityText = "安全访问：未解锁"
+        self.FUdsLastResult = "会话切换成功：%s" % names.get(session, "Unknown")
+        self.FUdsStatusText = "UDS 通信正常"
+        self.FUdsDirty = True
+
+    def OnUdsReadDidClick(self, sender):
+        did = parse_hex_uint(self.edtUdsDid.Text)
+        if did is None or did < 0 or did > 0xFFFF:
+            message = "DID 必须是 16 位十六进制数，例如 F190"
+            self.UdsSetResult(message, "DID 参数错误")
+            self.log_error(message)
+            return
+        self.SendUdsRequest(
+            [0x22, (did >> 8) & 0xFF, did & 0xFF],
+            self.HandleUdsReadDidResponse,
+            "ReadDataByIdentifier 0x%04X" % did)
+
+    def HandleUdsReadDidResponse(self, response):
+        if not self.UdsIsPositive(response, 0x22) or len(response) < 3:
+            message = self.UdsErrorText(response)
+            self.UdsSetResult(message, "读取 DID 失败")
+            self.log_error(message)
+            return
+        did = (response[1] << 8) | response[2]
+        data = response[3:]
+        hex_text = bytes_to_hex(data)
+        if data and all(32 <= value <= 126 for value in data):
+            value_text = "ASCII: %s" % "".join(chr(value) for value in data)
+        elif 0 < len(data) <= 4:
+            numeric = 0
+            for value in data:
+                numeric = (numeric << 8) | value
+            value_text = "数值: %d (0x%X)" % (numeric, numeric)
+        else:
+            value_text = "HEX: %s" % hex_text
+        result = "DID 0x%04X 长度 %d\n%s\nHEX: %s" % (
+            did, len(data), value_text, hex_text)
+        self.UdsSetResult(result, "UDS 通信正常")
+        self.lblUdsDidResult.Caption = result
+        self.FUdsDirty = True
+
+    def OnUdsRequestSeedClick(self, sender):
+        level = parse_hex_uint(self.edtUdsSecurityLevel.Text)
+        if level is None or level < 1 or level > 0x7E or (level & 1) == 0:
+            message = "请求种子等级必须是 1~0x7E 的奇数，例如 01"
+            self.UdsSetResult(message, "安全等级错误")
+            self.log_error(message)
+            return
+        self.FUdsSecurityLevel = level
+        self.SendUdsRequest(
+            [0x27, level],
+            lambda response, lv=level: self.HandleUdsRequestSeedResponse(lv, response),
+            "SecurityAccess RequestSeed level 0x%02X" % level)
+
+    def HandleUdsRequestSeedResponse(self, level, response):
+        if not self.UdsIsPositive(response, 0x27) or len(response) < 3 \
+                or response[1] != level:
+            message = self.UdsErrorText(response)
+            self.UdsSetResult(message, "请求种子失败")
+            self.log_error(message)
+            return
+        seed = response[2:]
+        self.FUdsLastSeed = seed
+        self.edtUdsSeed.Text = bytes_to_hex(seed)
+        default_key = compute_xor_key(seed, self.BOOT_DEFAULT_SECURITY_MASK)
+        self.edtUdsKey.Text = bytes_to_hex(default_key)
+        self.FUdsSecurityUnlocked = False
+        self.FUdsSecurityText = "安全访问：已获取种子，等待发送密钥"
+        self.UdsSetResult(
+            "Seed: %s\n已按占位算法 Seed XOR 0x%08X 生成 Key，可按实际算法覆盖后发送" % (
+                bytes_to_hex(seed), self.BOOT_DEFAULT_SECURITY_MASK),
+            "UDS 通信正常")
+        self.log_hint("已读取 SecurityAccess Seed")
+
+    def OnUdsSendKeyClick(self, sender):
+        level = parse_hex_uint(self.edtUdsSecurityLevel.Text)
+        key = parse_hex_bytes(self.edtUdsKey.Text)
+        if level is None or level < 1 or level > 0x7E or (level & 1) == 0:
+            message = "SecurityAccess 请求等级必须是奇数"
+            self.UdsSetResult(message, "安全等级错误")
+            self.log_error(message)
+            return
+        if not key:
+            message = "Key 必须是偶数位十六进制字节串"
+            self.UdsSetResult(message, "Key 格式错误")
+            self.log_error(message)
+            return
+        self.FUdsSecurityLevel = level
+        self.SendUdsRequest(
+            [0x27, level + 1] + key,
+            lambda response, lv=level: self.HandleUdsSendKeyResponse(lv, response),
+            "SecurityAccess SendKey level 0x%02X" % (level + 1))
+
+    def HandleUdsSendKeyResponse(self, level, response):
+        if not self.UdsIsPositive(response, 0x27) or len(response) < 2 \
+                or response[1] != level + 1:
+            self.FUdsSecurityUnlocked = False
+            self.FUdsSecurityText = "安全访问：未解锁"
+            message = self.UdsErrorText(response)
+            self.UdsSetResult(message, "发送密钥失败")
+            self.log_error(message)
+            return
+        self.FUdsSecurityUnlocked = True
+        self.FUdsSecurityText = "安全访问：已解锁（Level %d）" % level
+        self.UdsSetResult("安全访问已解锁", "UDS 通信正常")
+        self.log_ok("UDS SecurityAccess 解锁成功")
+
+    def OnUdsReadDtcClick(self, sender):
+        self.SendUdsRequest(
+            [0x19, 0x02, 0xFF],
+            self.HandleUdsReadDtcResponse,
+            "ReadDTCInformation reportDTCByStatusMask")
+
+    def HandleUdsReadDtcResponse(self, response):
+        if not self.UdsIsPositive(response, 0x19) or len(response) < 3 \
+                or response[1] != 0x02:
+            message = self.UdsErrorText(response)
+            self.UdsSetResult(message, "读取 DTC 失败")
+            self.log_error(message)
+            return
+        availability = response[2]
+        payload = response[3:]
+        rows = []
+        if len(payload) % 4 != 0:
+            message = "0x19 02 响应的 DTC 记录长度不是 4 的整数倍"
+            self.UdsSetResult(message, "DTC 响应格式错误")
+            self.log_error(message)
+            return
+        for idx in range(0, len(payload), 4):
+            dtc = (payload[idx] << 16) | (payload[idx + 1] << 8) | payload[idx + 2]
+            status = payload[idx + 3]
+            rows.append((
+                dtc,
+                status,
+                dtc_status_bits_text(status),
+                "DTC 0x%06X" % dtc,
+            ))
+        self.FUdsDtcRows = rows
+        if rows:
+            self.FUdsLastResult = "读取 DTC 成功：%d 条，当前状态掩码 0x%02X" % (
+                len(rows), availability)
+        else:
+            self.FUdsLastResult = "读取 DTC 成功：无匹配 DTC，当前状态掩码 0x%02X" % availability
+        self.FUdsStatusText = "UDS 通信正常"
+        self.FUdsDirty = True
+
+    def OnUdsClearDtcClick(self, sender):
+        if not self.chkUdsClearSafe.Checked:
+            message = "清除 DTC 前必须确认：高压断开、未充电、车辆静止"
+            self.UdsSetResult(message, "清除 DTC 被阻止")
+            self.log_error(message)
+            return
+        if not self.FUdsSecurityUnlocked:
+            message = "清除 DTC 前必须先通过 SecurityAccess 解锁"
+            self.UdsSetResult(message, "清除 DTC 被阻止")
+            self.log_error(message)
+            return
+        self.SendUdsRequest(
+            [0x14, 0xFF, 0xFF, 0xFF],
+            self.HandleUdsClearDtcResponse,
+            "ClearDiagnosticInformation")
+
+    def HandleUdsClearDtcResponse(self, response):
+        if not self.UdsIsPositive(response, 0x14):
+            message = self.UdsErrorText(response)
+            self.UdsSetResult(message, "清除 DTC 失败")
+            self.log_error(message)
+            return
+        self.FUdsDtcRows = []
+        self.UdsSetResult("历史 DTC 已清除；3 级物理锁存故障不会由此清除",
+                          "UDS 通信正常")
+        self.log_ok("UDS 清除 DTC 成功")
+
+    # ------------------------------------------------------------------
+    # UDS Bootloader download client
+    # ------------------------------------------------------------------
+
+    def BootSetStep(self, index, status, note=None):
+        if index < 0 or index >= len(self.FBootStepStates):
+            return
+        old_status, old_note = self.FBootStepStates[index]
+        self.FBootStepStates[index] = (
+            status, old_note if note is None else note)
+        self.FBootDirty = True
+
+    def BootSetProgress(self, sent_bytes, total_bytes):
+        if total_bytes <= 0:
+            self.FBootProgress = 0
+        else:
+            self.FBootProgress = max(
+                0, min(100, int(sent_bytes * 100 / total_bytes)))
+        self.FBootDirty = True
+
+    def BootOnRequestError(self, message):
+        self.FBootFail(message)
+
+    def BootFail(self, message):
+        self.FBootUpgradeActive = False
+        if 0 <= self.FBootStep < len(self.FBootStepStates):
+            self.FBootStepStates[self.FBootStep] = (
+                "失败", str(message)[:100])
+        self.FBootStatusText = str(message)
+        self.FBootStatusColor = COLOR_RED
+        self.FBootDirty = True
+        self.log_error("Bootloader: " + str(message))
+
+    def BootComplete(self, message):
+        self.FBootUpgradeActive = False
+        self.FBootProgress = 100
+        self.FBootStatusText = message
+        self.FBootStatusColor = COLOR_GREEN
+        self.FBootDirty = True
+        self.log_ok("Bootloader: " + message)
+
+    def OnBootLoadFileClick(self, sender):
+        path = self.edtBootFile.Text.strip().strip('"')
+        if not path:
+            self.log_error("请输入 .bin 固件文件路径")
+            return
+        if not os.path.isfile(path):
+            self.log_error("固件文件不存在：%s" % path)
+            return
+        if os.path.splitext(path)[1].lower() != ".bin":
+            self.log_error("当前升级页只接受原始 .bin 镜像")
+            return
+        try:
+            with open(path, "rb") as stream:
+                image = stream.read()
+        except Exception as ex:
+            self.log_error("读取固件失败：%s" % ex)
+            return
+        if not image:
+            self.log_error("固件文件为空")
+            return
+        self.FBootImage = image
+        self.FBootFileName = os.path.basename(path)
+        self.FBootCrc32 = zlib.crc32(image) & 0xFFFFFFFF
+        self.FBootLoaded = True
+        self.FBootProgress = 0
+        self.FBootStatusText = "镜像已加载，等待开始升级"
+        self.FBootStatusColor = COLOR_BLUE
+        self.FBootDirty = True
+        self.log_ok("已加载固件：%s（%d 字节，CRC32=0x%08X）" % (
+            self.FBootFileName, len(image), self.FBootCrc32))
+
+    def ReadBootParameters(self):
+        address = parse_hex_uint(self.edtBootAddress.Text)
+        block_size = parse_uint(self.edtBootBlockSize.Text)
+        security_level = parse_uint(self.edtBootSecurityLevel.Text)
+        security_mask = parse_hex_uint(self.edtBootKeyMask.Text)
+        timeout_ms = parse_uint(self.edtBootTimeout.Text)
+
+        if address is None or address < 0 or address > 0xFFFFFFFF:
+            raise ValueError("写入地址必须是 32 位十六进制数")
+        if block_size is None or block_size < 16 or block_size > 1024:
+            raise ValueError("数据块大小必须在 16~1024 字节之间")
+        if security_level is None or security_level < 0 or security_level > 0x7E \
+                or (security_level != 0 and (security_level & 1) == 0):
+            raise ValueError("安全等级必须为 0（跳过）或 1~0x7E 的奇数")
+        if security_mask is None or security_mask < 0 or security_mask > 0xFFFFFFFF:
+            raise ValueError("Key Mask 必须是 32 位十六进制数")
+        if timeout_ms is None or timeout_ms < 100 or timeout_ms > 60000:
+            raise ValueError("UDS 超时必须在 100~60000 ms 之间")
+        return address, block_size, security_level, security_mask, timeout_ms
+
+    def OnBootStartClick(self, sender):
+        if not app.is_connected():
+            self.log_error("请先启动总线采集，再开始 Bootloader 升级")
+            return
+        if self.FBootUpgradeActive:
+            self.log_error("Bootloader 升级已在运行")
+            return
+        if self.FUdsPending is not None or self.FUdsTxState is not None:
+            self.log_error("UDS 仍有请求在进行中，等待完成后再升级")
+            return
+        if not self.chkBootSafe.Checked:
+            message = "升级前必须确认：高压断开、未充电、车辆静止"
+            self.FBootStatusText = message
+            self.FBootStatusColor = COLOR_RED
+            self.FBootDirty = True
+            self.log_error(message)
+            return
+        if not self.FBootLoaded:
+            self.log_error("请先读取 .bin 固件镜像")
+            return
+        try:
+            address, block_size, security_level, security_mask, timeout_ms = \
+                self.ReadBootParameters()
+        except ValueError as ex:
+            self.log_error(str(ex))
+            return
+
+        self.FBootAddress = address
+        self.FBootConfiguredBlockSize = block_size
+        self.FBootSecurityLevel = security_level
+        self.FBootSecurityMask = security_mask
+        self.FBootTimeoutSec = timeout_ms / 1000.0
+        self.FBootUpgradeActive = True
+        self.FBootStep = -1
+        self.FBootStepStates = [("待执行", "") for _ in self.BOOT_STEPS]
+        self.FBootProgress = 0
+        self.FBootSecuritySubstep = 0
+        self.FBootOffset = 0
+        self.FBootNextOffset = 0
+        self.FBootSequence = 1
+        self.FBootLastSequence = 0
+        self.FBootExpectedTotal = len(self.FBootImage)
+        self.FBootStatusText = "Bootloader 升级进行中"
+        self.FBootStatusColor = COLOR_AMBER
+        self.FBootDirty = True
+        self.log_hint("开始 UDS Bootloader 升级流程")
+        self.BootStartStep(0)
+
+    def BootStartStep(self, step):
+        if not self.FBootUpgradeActive:
+            return
+        self.FBootStep = step
+
+        if step == 2 and self.FBootSecurityLevel == 0:
+            self.FBootStepStates[step] = (
+                "跳过", "Security Level = 0（仅开发模式）")
+            self.FBootDirty = True
+            self.BootStartStep(3)
+            return
+
+        self.BootSetStep(step, "进行中")
+
+        if step == 0:
+            self.BootSendRequest(
+                [0x10, 0x03], step, "Bootloader: 进入扩展会话")
+            return
+
+        if step == 1:
+            self.BootSendRequest(
+                [0x10, 0x02], step, "Bootloader: 进入编程会话")
+            return
+
+        if step == 2:
+            if self.FBootSecuritySubstep == 0:
+                self.BootSendRequest(
+                    [0x27, self.FBootSecurityLevel & 0xFF],
+                    step,
+                    "Bootloader: SecurityAccess RequestSeed")
+            else:
+                self.BootSendRequest(
+                    [0x27, (self.FBootSecurityLevel + 1) & 0xFF]
+                    + list(self.FBootSecurityKey),
+                    step,
+                    "Bootloader: SecurityAccess SendKey")
+            return
+
+        if step == 3:
+            image_size = len(self.FBootImage)
+            addr = self.FBootAddress
+            payload = [
+                0x34, 0x00, 0x44,
+                (addr >> 24) & 0xFF,
+                (addr >> 16) & 0xFF,
+                (addr >> 8) & 0xFF,
+                addr & 0xFF,
+                (image_size >> 24) & 0xFF,
+                (image_size >> 16) & 0xFF,
+                (image_size >> 8) & 0xFF,
+                image_size & 0xFF,
+            ]
+            self.BootSendRequest(
+                payload, step, "Bootloader: RequestDownload 0x%08X / %d B" % (
+                    addr, image_size))
+            return
+
+        if step == 4:
+            if self.FBootOffset >= len(self.FBootImage):
+                self.BootStartStep(5)
+                return
+            chunk = self.FBootImage[
+                self.FBootOffset:self.FBootOffset + self.FBootChunkSize]
+            sequence = self.FBootSequence & 0xFF
+            self.FBootLastSequence = sequence
+            self.FBootNextOffset = self.FBootOffset + len(chunk)
+            payload = [0x36, sequence] + list(chunk)
+            self.BootSendRequest(
+                payload,
+                step,
+                "Bootloader: TransferData 0x%02X (%d/%d)" % (
+                    sequence, self.FBootNextOffset, len(self.FBootImage)))
+            return
+
+        if step == 5:
+            self.BootSendRequest(
+                [0x37], step, "Bootloader: RequestTransferExit")
+            return
+
+        if step == 6:
+            if not self.chkBootReset.Checked:
+                self.FBootStepStates[step] = (
+                    "跳过", "未请求 ECU Reset，请手动重新上电")
+                self.BootComplete("固件传输完成，等待手动复位和启动校验")
+                return
+            self.BootSendRequest(
+                [0x11, 0x01], step, "Bootloader: ECU Reset")
+
+    def BootSendRequest(self, payload, step, note):
+        ok = self.SendUdsRequest(
+            payload,
+            lambda response, current_step=step:
+                self.BootHandleResponse(current_step, response),
+            note=note,
+            timeout=self.FBootTimeoutSec,
+            on_error=self.BootOnRequestError)
+        if not ok:
+            self.BootFail("UDS 请求发送失败")
+
+    def BootHandleResponse(self, step, response):
+        if not self.FBootUpgradeActive:
+            return
+        if len(response) >= 3 and response[0] == 0x7F:
+            self.BootFail(self.UdsErrorText(response))
+            return
+
+        if step == 0:
+            if len(response) < 2 or response[0] != 0x50 or response[1] != 0x03:
+                self.BootFail(self.UdsErrorText(response))
+                return
+            self.FUdsSessionText = "当前会话：Extended (0x03)"
+            self.FUdsSecurityUnlocked = False
+            self.FUdsSecurityText = "安全访问：未解锁"
+            self.BootSetStep(step, "完成")
+            self.BootStartStep(1)
+            return
+
+        if step == 1:
+            if len(response) < 2 or response[0] != 0x50 or response[1] != 0x02:
+                self.BootFail(self.UdsErrorText(response))
+                return
+            self.FUdsSessionText = "当前会话：Programming (0x02)"
+            self.FUdsSecurityUnlocked = False
+            self.FUdsSecurityText = "安全访问：未解锁"
+            self.BootSetStep(step, "完成")
+            self.BootStartStep(2)
+            return
+
+        if step == 2:
+            if self.FBootSecuritySubstep == 0:
+                if len(response) < 2 or response[0] != 0x67 \
+                        or response[1] != self.FBootSecurityLevel:
+                    self.BootFail(self.UdsErrorText(response))
+                    return
+                seed = response[2:]
+                if not seed:
+                    self.BootFail("Bootloader 返回空 Seed")
+                    return
+                self.FBootSecurityKey = compute_xor_key(
+                    seed, self.FBootSecurityMask)
+                self.FBootSecuritySubstep = 1
+                self.BootSetStep(
+                    step, "进行中", "Seed=%s，发送 Key" % bytes_to_hex(seed))
+                self.BootStartStep(2)
+                return
+
+            if len(response) < 2 or response[0] != 0x67 \
+                    or response[1] != self.FBootSecurityLevel + 1:
+                self.BootFail(self.UdsErrorText(response))
+                return
+            self.FUdsSecurityUnlocked = True
+            self.FUdsSecurityText = "安全访问：已解锁（Level %d）" % \
+                self.FBootSecurityLevel
+            self.BootSetStep(step, "完成", "SecurityAccess OK")
+            self.BootStartStep(3)
+            return
+
+        if step == 3:
+            if len(response) < 3 or response[0] != 0x74:
+                self.BootFail(self.UdsErrorText(response))
+                return
+            length_format = response[1]
+            max_block_length = 0
+            byte_count = (length_format >> 4) & 0x0F
+            if byte_count < 1 or byte_count > 4 or len(response) < 2 + byte_count:
+                self.BootFail("RequestDownload 响应的 maxNumberOfBlockLength 非法")
+                return
+            for value in response[2:2 + byte_count]:
+                max_block_length = (max_block_length << 8) | value
+            if max_block_length <= 2:
+                self.BootFail("Bootloader 返回的 maxNumberOfBlockLength 太小")
+                return
+            data_limit = max_block_length - 2
+            self.FBootChunkSize = min(
+                self.FBootConfiguredBlockSize, data_limit)
+            self.FBootOffset = 0
+            self.FBootSequence = 1
+            self.BootSetStep(
+                step, "进行中", "maxBlock=%d，实际块=%d" % (
+                    max_block_length, self.FBootChunkSize))
+            self.BootStartStep(4)
+            return
+
+        if step == 4:
+            if len(response) < 2 or response[0] != 0x76 \
+                    or response[1] != self.FBootLastSequence:
+                self.BootFail(self.UdsErrorText(response))
+                return
+            self.FBootOffset = self.FBootNextOffset
+            self.FBootSequence = (self.FBootSequence + 1) & 0xFF
+            self.BootSetProgress(
+                self.FBootOffset, len(self.FBootImage))
+            self.BootSetStep(
+                step, "进行中", "%d/%d B" % (
+                    self.FBootOffset, len(self.FBootImage)))
+            if self.FBootOffset < len(self.FBootImage):
+                self.BootStartStep(4)
+            else:
+                self.BootSetStep(step, "完成", "全部数据块已确认")
+                self.BootStartStep(5)
+            return
+
+        if step == 5:
+            if not self.UdsIsPositive(response, 0x37):
+                self.BootFail(self.UdsErrorText(response))
+                return
+            self.BootSetStep(step, "完成")
+            if self.chkBootReset.Checked:
+                self.BootStartStep(6)
+            else:
+                self.BootComplete("固件传输完成，等待手动复位和启动校验")
+            return
+
+        if step == 6:
+            if len(response) < 2 or response[0] != 0x51 or response[1] != 0x01:
+                self.BootFail(self.UdsErrorText(response))
+                return
+            self.FUdsSessionText = "当前会话：未知（ECU复位）"
+            self.FUdsSecurityUnlocked = False
+            self.FUdsSecurityText = "安全访问：未解锁"
+            self.BootSetStep(step, "完成")
+            self.BootComplete("升级流程结束，ECU 正在复位并启动新固件")
+
+    def OnBootCancelClick(self, sender):
+        if not self.FBootUpgradeActive:
+            self.log_hint("当前没有正在执行的 Bootloader 升级")
+            return
+        if 0 <= self.FBootStep < len(self.FBootStepStates):
+            self.FBootStepStates[self.FBootStep] = ("已取消", "")
+        self.FBootUpgradeActive = False
+        self.UdsResetTransport("Bootloader 升级已停止")
+        self.FBootStatusText = (
+            "升级已停止；若已开始擦写，请勿直接复位或断电，"
+            "让 ECU 保持 Bootloader 后重新刷写完整镜像")
+        self.FBootStatusColor = COLOR_RED
+        self.FBootDirty = True
+        self.log_hint("Bootloader 升级已停止")
+
+    def RefreshBootUi(self):
+        if hasattr(self, "lblBootTopState"):
+            self.lblBootTopState.Caption = self.FBootStatusText
+            self.lblBootTopState.Font.Color = self.FBootStatusColor
+        if hasattr(self, "lblBootStatus"):
+            self.lblBootStatus.Caption = self.FBootStatusText
+            self.lblBootStatus.Font.Color = self.FBootStatusColor
+        if hasattr(self, "bootProgressFill"):
+            self.bootProgressFill.Width = int(
+                928 * max(0, min(100, self.FBootProgress)) / 100)
+            if self.FBootStatusColor == COLOR_GREEN:
+                self.bootProgressFill.Color = COLOR_GREEN
+            elif self.FBootStatusColor == COLOR_RED:
+                self.bootProgressFill.Color = COLOR_RED
+            else:
+                self.bootProgressFill.Color = COLOR_BLUE
+        if hasattr(self, "lblBootProgress"):
+            self.lblBootProgress.Caption = "%d%%" % self.FBootProgress
+        if hasattr(self, "lblBootFileInfo"):
+            if self.FBootLoaded:
+                self.lblBootFileInfo.Caption = (
+                    "文件：%s  ·  %d 字节  ·  CRC32 0x%08X" % (
+                        self.FBootFileName, len(self.FBootImage),
+                        self.FBootCrc32))
+            else:
+                self.lblBootFileInfo.Caption = "未加载镜像"
+        if hasattr(self, "grdBootSteps"):
+            for idx, (stage, service) in enumerate(self.BOOT_STEPS):
+                row = idx + 1
+                status, note = self.FBootStepStates[idx]
+                self.grdBootSteps.SetCell(0, row, str(idx + 1))
+                self.grdBootSteps.SetCell(1, row, stage)
+                self.grdBootSteps.SetCell(2, row, service)
+                self.grdBootSteps.SetCell(3, row, status)
+                self.grdBootSteps.SetCell(4, row, note)
 
 
 if __name__ == "__main__":

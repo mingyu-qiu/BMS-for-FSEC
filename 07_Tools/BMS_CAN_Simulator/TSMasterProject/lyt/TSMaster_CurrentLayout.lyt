@@ -214,7 +214,7 @@ UIFilter=
 Zoom=1
 
 [ChannelMappings]
-CANChnCount=2
+CANChnCount=1
 CAN0=0,0,3,0,0,13,0,500,2000,TSMaster,TC1013
 CAN1=1,0,3,0,1,13,0,500,2000,TSMaster,TC1013
 LINChnCount=0
